@@ -1,0 +1,1301 @@
+
+---
+import projects from "../Data/Projects.json";
+
+interface Props {
+  initialSlug?: string;
+}
+
+const { initialSlug = "" } = Astro.props;
+const publishedProjects = projects.filter(p => p.published);
+---
+
+<dialog
+  class="project-showcase"
+  data-project-showcase
+  data-projects={JSON.stringify(publishedProjects)}
+  data-initial-slug={initialSlug}
+  aria-labelledby="showcase-title"
+>
+
+  <!-- VIEWER HEADER -->
+
+  <header class="showcase-header">
+
+    <div class="showcase-project-info">
+
+      <div class="project-avatar">D</div>
+
+      <div class="project-heading">
+        <h2 id="showcase-title" data-title></h2>
+        <p data-meta></p>
+      </div>
+
+    </div>
+
+    <div class="showcase-actions">
+
+      <button
+        type="button"
+        class="share-button"
+        data-share
+        aria-label="Copy project link"
+      >
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M10 13A5 5 0 0 0 17 13L21 9A5 5 0 0 0 14 2L11 5M14 11A5 5 0 0 0 7 11L3 15A5 5 0 0 0 10 22L13 19"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span data-share-label>Share</span>
+      </button>
+
+      <button
+        type="button"
+        class="close-button"
+        data-close
+        aria-label="Close case study"
+        autofocus
+      >
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- CASE STUDY SCROLL AREA -->
+
+  <div class="showcase-scroll" data-scroll>
+
+    <div class="showcase-content">
+
+      <div
+        class="demo-notice"
+        data-demo
+        hidden
+      >
+        Demo project — case study preview
+      </div>
+
+      <div
+        class="showcase-artwork"
+        data-artwork
+      ></div>
+
+      <div
+        class="showcase-end"
+        data-end
+      >
+        <p>Thanks for viewing.</p>
+
+        <button
+          type="button"
+          class="next-project-button"
+          data-next
+        >
+          Next project
+
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M5 19L19 5M5 5H19V19"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PREVIOUS PROJECT -->
+
+  <button
+    class="project-navigation previous-project"
+    type="button"
+    data-previous
+    aria-label="Previous project"
+  >
+    <svg viewBox="0 0 24 24" fill="none">
+      <path
+        d="M15 5L8 12L15 19"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+
+  <!-- NEXT PROJECT -->
+
+  <button
+    class="project-navigation next-project"
+    type="button"
+    data-next
+    aria-label="Next project"
+  >
+    <svg viewBox="0 0 24 24" fill="none">
+      <path
+        d="M9 5L16 12L9 19"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+
+  <div
+    class="showcase-status"
+    data-status
+    role="status"
+    aria-live="polite"
+    hidden
+  ></div>
+
+</dialog>
+
+
+<style>
+
+  /* ===== FULL SCREEN VIEWER ===== */
+
+  .project-showcase {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    max-width: none;
+    max-height: none;
+
+    padding: 0;
+    margin: 0;
+
+    border: 0;
+
+    background: rgba(18, 18, 18, .94);
+    color: #ffffff;
+
+    font-family: var(--font-primary, "Plus Jakarta Sans", sans-serif);
+
+    overflow: hidden;
+  }
+
+  .project-showcase[open] {
+    display: flex;
+    flex-direction: column;
+
+    animation: viewer-enter 250ms ease both;
+  }
+
+  .project-showcase::backdrop {
+  background: transparent;
+}
+
+  @keyframes viewer-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+
+  /* ===== VIEWER HEADER ===== */
+
+  .showcase-header {
+    width: calc(100% - 140px);
+    max-width: 1240px;
+
+    margin: 0 auto;
+    padding: 20px 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .showcase-project-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+  }
+
+  .project-avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+    background: #fd853a;
+
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+  }
+
+  .project-heading {
+    min-width: 0;
+  }
+
+  .project-heading h2 {
+    margin: 0 0 5px;
+
+    color: #ffffff;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+  }
+
+  .project-heading p {
+    margin: 0;
+
+    color: #bdbdbd;
+
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+
+  /* ===== HEADER ACTIONS ===== */
+
+  .showcase-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:focus-visible {
+    outline: 2px solid #fd853a;
+    outline-offset: 4px;
+  }
+
+  .showcase-actions button,
+  .project-navigation {
+    border: none;
+
+    background: #383838;
+    color: #ffffff;
+
+    transition:
+      background-color 250ms ease,
+      transform 250ms ease;
+  }
+
+  .showcase-actions button:hover,
+  .project-navigation:hover {
+    background: #fd853a;
+  }
+
+  .showcase-actions svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+  }
+
+  .share-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    height: 42px;
+    padding: 0 18px;
+
+    border-radius: 50px;
+
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .close-button {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+  }
+
+
+  /* ===== SCROLL CONTAINER ===== */
+
+  .showcase-scroll {
+    flex: 1;
+    min-height: 0;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-color: #666666 #252525;
+    scrollbar-width: thin;
+
+    padding: 0 70px 40px;
+  }
+
+  .showcase-content {
+    width: 100%;
+    max-width: 1240px;
+
+    margin: 0 auto;
+  }
+
+
+  /* ===== CONTINUOUS IMAGE MODE ===== */
+
+  .showcase-artwork {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0;
+
+    width: 100%;
+  }
+
+  .showcase-artwork :global(.showcase-image) {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+
+    object-fit: contain;
+  }
+
+
+  /* ===== A4 / PAGE-BY-PAGE MODE ===== */
+
+  .showcase-artwork.pages {
+    max-width: 900px;
+
+    margin: 0 auto;
+
+    gap: 16px;
+  }
+
+  .showcase-artwork :global(.pdf-document) {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    gap: 16px;
+  }
+
+  .showcase-artwork :global(.pdf-page) {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    background: #ffffff;
+  }
+
+  .showcase-artwork :global(.pdf-canvas) {
+    display: block;
+
+    width: 100%;
+    height: auto;
+  }
+
+
+  /* ===== PREVIOUS / NEXT BUTTONS ===== */
+
+  .project-navigation {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+  }
+
+  .project-navigation svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .previous-project {
+    left: 15px;
+  }
+
+  .next-project {
+    right: 15px;
+  }
+
+  button[hidden] {
+    display: none;
+  }
+
+
+  /* ===== END OF CASE STUDY ===== */
+
+  .showcase-end {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 48px 20px 30px;
+  }
+
+  .showcase-end p {
+    margin: 0;
+
+    font-size: 25px;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .next-project-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    padding: 14px 26px;
+
+    border: 0;
+    border-radius: 60px;
+
+    background: #fd853a;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .next-project-button svg {
+    width: 22px;
+    height: 22px;
+
+    transition: transform 744ms
+      cubic-bezier(.22,1,.36,1);
+  }
+
+  .next-project-button:hover svg {
+    transform: translate(4px, -4px);
+  }
+
+
+  /* ===== LOADING AND FEEDBACK ===== */
+
+  .demo-notice {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+
+    background: #343434;
+    color: #e2e2e2;
+
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .demo-notice[hidden],
+  .showcase-status[hidden] {
+    display: none;
+  }
+
+  .showcase-artwork :global(.viewer-message) {
+    width: 100%;
+    padding: 40px 20px;
+
+    background: #292929;
+    color: #dddddd;
+
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .showcase-artwork :global(.pdf-download) {
+    align-self: center;
+
+    margin: 12px 0;
+    color: #fd853a;
+
+    font-size: 14px;
+    text-decoration: underline;
+  }
+
+  .showcase-status {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #ffffff;
+    color: #171717;
+
+    padding: 12px 22px;
+    border-radius: 50px;
+
+    font-size: 13px;
+  }
+
+
+  /* ===== MOBILE RESPONSIVE ===== */
+
+  @media (max-width: 680px) {
+
+    .showcase-header {
+      width: 100%;
+      padding: 14px;
+
+      box-sizing: border-box;
+      gap: 10px;
+    }
+
+    .project-avatar {
+      width: 34px;
+      height: 34px;
+      font-size: 16px;
+    }
+
+    .project-heading h2 {
+      font-size: 13px;
+    }
+
+    .project-heading p {
+      font-size: 10px;
+    }
+
+    .share-button,
+    .close-button {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    .share-button span {
+      display: none;
+    }
+
+    .showcase-scroll {
+      padding: 0 12px 30px;
+    }
+
+    .showcase-artwork.pages,
+    .showcase-artwork :global(.pdf-document) {
+      gap: 10px;
+    }
+
+    .project-navigation {
+      display: none;
+    }
+
+    .showcase-end {
+      padding: 36px 16px;
+    }
+
+    .showcase-end p {
+      font-size: 22px;
+    }
+  }
+
+
+  /* ===== REDUCED MOTION ===== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .project-showcase[open] {
+      animation: none;
+    }
+
+    .project-showcase button,
+    .project-showcase button svg {
+      transition: none;
+    }
+
+    .next-project-button:hover svg {
+      transform: none;
+    }
+  }
+
+</style>
+
+
+<script>
+  import {
+    getWebsiteProjects,
+    projectHref
+  } from "../lib/websiteProjects";
+
+
+  import workerUrl from
+    "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+  interface Asset {
+    type: string;
+    src: string;
+    alt?: string;
+  }
+
+  interface Project {
+    id: number;
+    slug: string;
+    title: string;
+    name: string;
+    category: string;
+    date: string;
+    thumbnail: string;
+    demo?: boolean;
+    showcase?: {
+      mode: string;
+      allowDownload?: boolean;
+      assets: Asset[];
+    };
+  }
+
+
+  async function initializeShowcase() {
+
+    const dialog =
+      document.querySelector<HTMLDialogElement>(
+        "[data-project-showcase]"
+      );
+
+    if (!dialog || dialog.dataset.initialized) return;
+
+    dialog.dataset.initialized = "true";
+
+
+    let projectData;
+
+    try {
+      projectData = await getWebsiteProjects();
+    } catch (error) {
+      console.warn("Project CMS unavailable", error);
+
+      const notice = document.createElement("p");
+      notice.setAttribute("role", "status");
+      notice.textContent = "Projects are unavailable. Please refresh.";
+      document.querySelector("main")?.append(notice);
+
+      return;
+    }
+
+    const projects = projectData.projects;
+    const draft = projectData.mode === "draft";
+
+    const shareButton =
+      dialog.querySelector<HTMLButtonElement>("[data-share]");
+
+    if (shareButton) {
+      shareButton.hidden = draft;
+    }
+
+    const artwork =
+      dialog.querySelector<HTMLElement>("[data-artwork]")!;
+
+    const scrollArea =
+      dialog.querySelector<HTMLElement>("[data-scroll]")!;
+
+    const title =
+      dialog.querySelector<HTMLElement>("[data-title]")!;
+
+    const meta =
+      dialog.querySelector<HTMLElement>("[data-meta]")!;
+
+    const demo =
+      dialog.querySelector<HTMLElement>("[data-demo]")!;
+
+    const status =
+      dialog.querySelector<HTMLElement>("[data-status]")!;
+
+    const initialSlug =
+      new URLSearchParams(window.location.search)
+        .get("project") ||
+      dialog.dataset.initialSlug ||
+      "";
+
+    if (initialSlug && !projects.some(p => p.slug === initialSlug)) {
+
+      const notice = document.createElement("p");
+
+      notice.setAttribute("role", "status");
+      notice.textContent = "This project is unavailable.";
+
+      document.querySelector("main")?.append(notice);
+
+      return;
+
+    }
+
+    if (!projects.length) return;
+
+
+    let currentIndex = 0;
+    let renderVersion = 0;
+    let previousOverflow = "";
+    let previousFocus: HTMLElement | null = null;
+    let statusTimer: number | undefined;
+
+    let pdfCleanup: (() => void)[] = [];
+
+
+    /* ===== STOP OLD PDF RENDERING ===== */
+
+    function cancelRendering() {
+      renderVersion++;
+
+      pdfCleanup.forEach(cleanup => cleanup());
+      pdfCleanup = [];
+    }
+
+
+    /* ===== FEEDBACK MESSAGE ===== */
+
+    function showStatus(message: string) {
+
+      status.textContent = message;
+      status.hidden = false;
+
+      window.clearTimeout(statusTimer);
+
+      statusTimer = window.setTimeout(() => {
+        status.hidden = true;
+      }, 2500);
+
+    }
+
+
+    function createMessage(message: string) {
+
+      const element = document.createElement("div");
+
+      element.className = "viewer-message";
+      element.textContent = message;
+
+      return element;
+
+    }
+
+
+    /* ===== IMAGE RENDERING ===== */
+
+    function renderImage(asset: Asset) {
+
+      const image = new Image();
+
+      image.className = "showcase-image";
+      image.src = asset.src;
+      image.alt = asset.alt || "Project case study";
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      image.addEventListener("error", () => {
+
+        image.replaceWith(
+          createMessage("This case study image is unavailable.")
+        );
+
+      }, { once: true });
+
+      artwork.append(image);
+
+    }
+
+
+    /* ===== PDF PAGE-BY-PAGE RENDERING ===== */
+
+    async function renderPdf(
+      asset: Asset,
+      version: number,
+      allowDownload: boolean
+    ) {
+
+      const container = document.createElement("div");
+
+      container.className = "pdf-document";
+
+      const loading = createMessage("Loading case study PDF…");
+
+      container.append(loading);
+      artwork.append(container);
+
+      try {
+
+        const pdfjs = await import("pdfjs-dist");
+
+        if (version !== renderVersion) return;
+
+        pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+
+        const task = pdfjs.getDocument({
+          url: asset.src,
+          isEvalSupported: false
+        });
+
+        pdfCleanup.push(() => {
+          void task.destroy().catch(() => {});
+        });
+
+        const pdf = await task.promise;
+
+        if (version !== renderVersion) return;
+
+        loading.remove();
+
+
+        if (allowDownload) {
+
+          const download = document.createElement("a");
+
+          download.href = asset.src;
+          download.download = "";
+          download.className = "pdf-download";
+          download.textContent = "Download PDF";
+
+          container.append(download);
+
+        }
+
+
+        /* Render all pages in their original order */
+
+        for (
+          let pageNumber = 1;
+          pageNumber <= pdf.numPages;
+          pageNumber++
+        ) {
+
+          if (version !== renderVersion) return;
+
+          const page = await pdf.getPage(pageNumber);
+
+          if (version !== renderVersion) return;
+
+          const original =
+            page.getViewport({ scale: 1 });
+
+          const availableWidth =
+            container.clientWidth || 900;
+
+          const pixelRatio =
+            Math.min(window.devicePixelRatio || 1, 2);
+
+          const scale = Math.min(
+            availableWidth * pixelRatio / original.width,
+            2400 / original.width,
+            3200 / original.height
+          );
+
+          const viewport =
+            page.getViewport({ scale });
+
+          const pageWrapper =
+            document.createElement("div");
+
+          pageWrapper.className = "pdf-page";
+
+          const canvas =
+            document.createElement("canvas");
+
+          canvas.className = "pdf-canvas";
+
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+
+          canvas.setAttribute(
+            "aria-label",
+            `Case study page ${pageNumber} of ${pdf.numPages}`
+          );
+
+          const context = canvas.getContext("2d");
+
+          if (!context) continue;
+
+          await page.render({
+            canvas,
+            canvasContext: context,
+            viewport
+          }).promise;
+
+          if (version !== renderVersion) return;
+
+          pageWrapper.append(canvas);
+          container.append(pageWrapper);
+
+          page.cleanup();
+
+        }
+
+      } catch (error) {
+
+        if (version !== renderVersion) return;
+
+        console.error("Case study PDF error:", error);
+
+        loading.remove();
+
+        container.append(
+          createMessage(
+            "Unable to load the PDF. Please try again."
+          )
+        );
+
+      }
+
+    }
+
+
+    /* ===== DISPLAY SELECTED PROJECT ===== */
+
+    async function displayProject(index: number) {
+
+      cancelRendering();
+
+      const version = renderVersion;
+
+      currentIndex =
+        (index + projects.length) % projects.length;
+
+      const project = projects[currentIndex];
+
+      title.textContent = project.title;
+
+      meta.textContent =
+        `${project.category} · ${project.date}`;
+
+      demo.hidden = !project.demo;
+
+      artwork.replaceChildren();
+
+      artwork.classList.toggle(
+        "pages",
+        project.showcase?.mode === "pages"
+      );
+
+      scrollArea.scrollTop = 0;
+
+
+      const assets = project.showcase?.assets || [];
+
+      if (!assets.length) {
+
+        artwork.append(
+          createMessage(
+            "Case study content will be available soon."
+          )
+        );
+
+        return;
+
+      }
+
+
+      /* Display assets in CMS upload order */
+
+      for (const asset of assets) {
+
+        if (version !== renderVersion) return;
+
+        if (asset.type === "image") {
+
+          renderImage(asset);
+
+        } else if (asset.type === "pdf") {
+
+          await renderPdf(
+            asset,
+            version,
+            Boolean(project.showcase?.allowDownload)
+          );
+
+        }
+
+      }
+
+    }
+
+
+    /* ===== OPEN VIEWER ===== */
+
+    function openProject(slug: string) {
+
+      const index = projects.findIndex(
+        project => project.slug === slug
+      );
+
+      if (index < 0) return false;
+
+      if (!dialog.open) {
+
+        previousFocus =
+          document.activeElement instanceof HTMLElement
+            ? document.activeElement
+            : null;
+
+        previousOverflow =
+          document.body.style.overflow;
+
+        dialog.showModal();
+
+        document.body.style.overflow = "hidden";
+
+      }
+
+      void displayProject(index);
+
+      return true;
+
+    }
+
+
+    /* ===== CLOSE VIEWER ===== */
+
+    dialog.querySelector("[data-close]")
+      ?.addEventListener("click", () => {
+        dialog.close();
+      });
+
+
+    dialog.addEventListener("close", () => {
+
+      cancelRendering();
+
+      artwork.replaceChildren();
+
+      document.body.style.overflow =
+        previousOverflow;
+
+      if (initialSlug) {
+
+        window.location.assign(
+          draft
+            ? "/projects/?cms-preview=draft"
+            : "/projects/"
+        );
+        return;
+
+      }
+
+      previousFocus?.focus({
+        preventScroll: true
+      });
+
+    });
+
+
+    /* ===== CLOSE BY CLICKING EMPTY SPACE ===== */
+
+    scrollArea.addEventListener("click", event => {
+
+      if (event.target === scrollArea) {
+        dialog.close();
+      }
+
+    });
+
+
+    /* ===== NEXT AND PREVIOUS PROJECT ===== */
+
+    const nextButtons =
+      dialog.querySelectorAll<HTMLButtonElement>(
+        "[data-next]"
+      );
+
+    const previousButtons =
+      dialog.querySelectorAll<HTMLButtonElement>(
+        "[data-previous]"
+      );
+
+    nextButtons.forEach(button => {
+
+      button.hidden = projects.length < 2;
+
+      button.addEventListener("click", () => {
+        void displayProject(currentIndex + 1);
+      });
+
+    });
+
+    previousButtons.forEach(button => {
+
+      button.hidden = projects.length < 2;
+
+      button.addEventListener("click", () => {
+        void displayProject(currentIndex - 1);
+      });
+
+    });
+
+
+    /* ===== KEYBOARD NAVIGATION ===== */
+
+    dialog.addEventListener("keydown", event => {
+
+      if (projects.length < 2) return;
+
+      if (event.key === "ArrowRight") {
+
+        event.preventDefault();
+
+        void displayProject(currentIndex + 1);
+
+      }
+
+      if (event.key === "ArrowLeft") {
+
+        event.preventDefault();
+
+        void displayProject(currentIndex - 1);
+
+      }
+
+    });
+
+
+    /* ===== COPY SHAREABLE PROJECT URL ===== */
+
+    dialog.querySelector("[data-share]")
+      ?.addEventListener("click", async () => {
+
+        const project = projects[currentIndex];
+
+        if (draft) return;
+
+        const url = new URL(
+          projectHref(project.slug),
+          window.location.origin
+        ).href;
+
+        try {
+
+          await navigator.clipboard.writeText(url);
+
+          showStatus("Project link copied!");
+
+        } catch {
+
+          window.prompt("Copy project link:", url);
+
+        }
+
+      });
+
+
+    /* ===== CONNECT EXISTING PROJECT CARD LINKS ===== */
+
+    document.addEventListener("click", event => {
+
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) return;
+
+      if (!(event.target instanceof Element)) return;
+
+      const link =
+        event.target.closest<HTMLAnchorElement>(
+          "a[href]"
+        );
+
+      if (!link) return;
+
+      if (link.target && link.target !== "_self") return;
+
+      const url = new URL(
+        link.href,
+        window.location.origin
+      );
+
+      if (url.origin !== window.location.origin) return;
+
+      const match = url.pathname.match(
+        /^\/projects\/([^/]+)\/?$/
+      );
+
+      const querySlug =
+        /^\/projects\/?$/.test(url.pathname)
+          ? url.searchParams.get("project")
+          : null;
+
+      if (!match && !querySlug) return;
+
+      const linkDraft =
+        url.searchParams.get("cms-preview") === "draft";
+
+      if (linkDraft !== draft) return;
+
+      let slug = "";
+
+      try {
+        slug = querySlug ||
+          decodeURIComponent(match?.[1] || "");
+      } catch {
+        return;
+      }
+
+      if (openProject(slug)) {
+        event.preventDefault();
+      }
+
+    });
+
+
+    /* ===== DIRECT PROJECT LINK ===== */
+
+    if (initialSlug) {
+
+      openProject(initialSlug);
+
+    }
+
+  }
+
+  void initializeShowcase();
+
+</script>

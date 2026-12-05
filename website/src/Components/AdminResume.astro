@@ -1,0 +1,875 @@
+
+---
+---
+
+<section id="admin-resume" class="dashboard-content" hidden>
+
+  <form id="resume-admin-form">
+
+    <div class="page-heading">
+      <div>
+        <h1>Resume</h1>
+        <p>Manage your professional resume.</p>
+      </div>
+
+      <button id="ar-save" type="submit"
+        class="button ar-primary" disabled>
+        Save draft
+      </button>
+    </div>
+
+    <div id="ar-message" role="status" hidden></div>
+
+    <fieldset id="ar-fields" disabled>
+
+      <section class="panel ar-panel">
+
+        <div class="panel-heading">
+          <h2>Resume document</h2>
+        </div>
+
+        <div class="ar-body">
+
+          <div class="ar-document">
+
+            <div class="ar-file-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M5 3H14L19 8V21H5ZM14 3V8H19M8 13H16M8 17H16"/>
+              </svg>
+            </div>
+
+            <div class="ar-document-info">
+              <strong id="ar-current-name">
+                Existing website resume
+              </strong>
+              <p id="ar-current-type" class="muted">
+                Current document
+              </p>
+            </div>
+
+            <a id="ar-preview"
+              class="button secondary"
+              href="/resume/"
+              target="_blank"
+              rel="noopener noreferrer">
+              Preview
+            </a>
+
+          </div>
+
+          <div class="ar-grid">
+
+            <label class="ar-full">
+              Select resume file
+
+              <select name="original_path" id="ar-original">
+                <option value="">
+                  Keep existing website resume
+                </option>
+              </select>
+
+              <small class="muted">
+                Supports PDF, DOC and DOCX documents.
+              </small>
+            </label>
+
+            <label class="ar-full">
+              PDF preview file
+
+              <select name="preview_path" id="ar-pdf">
+                <option value="">
+                  Use original PDF if available
+                </option>
+              </select>
+
+              <small class="muted">
+                For Word documents, select a separate PDF
+                for the website preview.
+              </small>
+            </label>
+
+          </div>
+
+          <button id="ar-media"
+            class="button secondary ar-media-button"
+            type="button">
+            + Open Media Library
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <section class="panel ar-panel">
+
+        <div class="panel-heading">
+          <h2>Resume settings</h2>
+        </div>
+
+        <div class="ar-body ar-grid">
+
+          <label>
+            Display file name
+            <input name="file_name"
+              value="My Resume.pdf"
+              maxlength="150"
+              required/>
+          </label>
+
+          <label>
+            Last updated
+            <input name="updated"
+              placeholder="December 2026"
+              maxlength="100"/>
+          </label>
+
+          <label class="ar-full">
+            Resume heading
+            <input name="heading"
+              value="My Resume"
+              maxlength="150"/>
+          </label>
+
+          <label class="ar-full">
+            Description
+            <textarea name="description"
+              rows="4"
+              placeholder="Professional resume and career information."></textarea>
+          </label>
+
+          <label class="ar-check ar-full">
+            <input name="allow_download"
+              type="checkbox" checked/>
+            Enable resume download
+          </label>
+
+        </div>
+
+      </section>
+
+    </fieldset>
+
+    <div class="ar-notice">
+      Resume changes are saved as drafts.
+      Your existing public resume remains unchanged
+      until website publishing is integrated.
+    </div>
+
+    <div class="ar-footer">
+
+      <button id="ar-reload"
+        class="button secondary"
+        type="button">
+        Reload saved details
+      </button>
+
+      <button id="ar-save-bottom"
+        class="button ar-primary"
+        type="submit" disabled>
+        Save draft
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<style is:global>
+
+  #admin-resume .ar-primary {
+    background: #fd853a;
+    color: #182230;
+    border: 0;
+    font-weight: 600;
+  }
+
+  #admin-resume .ar-primary:hover {
+    background: #f47527;
+  }
+
+  #admin-resume button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  #ar-fields {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .ar-panel {
+    margin-bottom: 24px;
+  }
+
+  .ar-body {
+    padding: 24px;
+  }
+
+  .ar-document {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    background: #f9fafb;
+    border: 1px solid #e4e7ec;
+    border-radius: 8px;
+  }
+
+  .ar-file-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    background: #fff0e5;
+    color: #b95012;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+
+  .ar-file-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .ar-document-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .ar-document-info p {
+    margin: 7px 0 0;
+  }
+
+  .ar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .ar-full {
+    grid-column: 1 / -1;
+  }
+
+  #admin-resume label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #344054;
+  }
+
+  #admin-resume input:not([type="checkbox"]),
+  #admin-resume textarea,
+  #admin-resume select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 11px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: white;
+    color: #182230;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  #admin-resume input:focus,
+  #admin-resume select:focus,
+  #admin-resume textarea:focus {
+    outline: 2px solid #fd853a;
+    outline-offset: 1px;
+  }
+
+  #admin-resume .ar-check {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ar-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: #fd853a;
+  }
+
+  .ar-media-button {
+    margin-top: 20px;
+  }
+
+  .ar-notice {
+    padding: 16px;
+    background: #fff7ed;
+    color: #92400e;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .ar-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  #ar-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #ecfdf3;
+    color: #067647;
+  }
+
+  #ar-message.error {
+    background: #fff1f0;
+    color: #b42318;
+  }
+
+  @media (max-width: 680px) {
+
+    .ar-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ar-body {
+      padding: 16px;
+    }
+
+    .ar-document {
+      flex-wrap: wrap;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  type Media = {
+    file_name: string;
+    file_path: string;
+    mime_type: string;
+  };
+
+  const panel = get("admin-resume");
+
+  const form =
+    get<HTMLFormElement>("resume-admin-form");
+
+  const fields =
+    get<HTMLFieldSetElement>("ar-fields");
+
+  const original =
+    get<HTMLSelectElement>("ar-original");
+
+  const pdf =
+    get<HTMLSelectElement>("ar-pdf");
+
+  const preview =
+    get<HTMLAnchorElement>("ar-preview");
+
+  const reload =
+    get<HTMLButtonElement>("ar-reload");
+
+  const saveButtons = [
+    get<HTMLButtonElement>("ar-save"),
+    get<HTMLButtonElement>("ar-save-bottom")
+  ];
+
+  const BUCKET = "portfolio-drafts";
+  const ITEM_KEY = "main-draft";
+
+  const allowedTypes = [
+    "application/pdf",
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+  ];
+
+  let media: Media[] = [];
+  let recordId: string | null = null;
+  let savedContent: Record<string, unknown> = {};
+  let busy = false;
+  let loaded = false;
+  let dirty = false;
+  let previewRequest = 0;
+
+  function text(id: string, value: string) {
+    get(id).textContent = value;
+  }
+
+  function notify(message: string, error = false) {
+    const box = get("ar-message");
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+  }
+
+  function setBusy(value: boolean) {
+    busy = value;
+    fields.disabled = value || !loaded;
+    reload.disabled = value;
+
+    saveButtons.forEach(button => {
+      button.disabled = value || !loaded;
+    });
+  }
+
+
+  /* LOAD DOCUMENTS FROM MEDIA LIBRARY */
+
+  async function loadMedia(
+    originalPath = "",
+    pdfPath = ""
+  ) {
+
+    const { data, error } = await supabase
+      .from("cms_media")
+      .select("file_name, file_path, mime_type")
+      .eq("bucket", BUCKET)
+      .in("mime_type", allowedTypes)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    media = (data || []) as Media[];
+
+    original.replaceChildren(
+      new Option("Keep existing website resume", "")
+    );
+
+    pdf.replaceChildren(
+      new Option("Use original PDF if available", "")
+    );
+
+    for (const file of media) {
+
+      original.add(
+        new Option(file.file_name, file.file_path)
+      );
+
+      if (file.mime_type === "application/pdf") {
+
+        pdf.add(
+          new Option(file.file_name, file.file_path)
+        );
+
+      }
+
+    }
+
+    for (const [select, path] of [
+      [original, originalPath],
+      [pdf, pdfPath]
+    ] as const) {
+
+      if (path && !Array.from(select.options)
+        .some(option => option.value === path)) {
+
+        select.add(
+          new Option("Previously selected file", path)
+        );
+
+      }
+
+      select.value = path;
+
+    }
+
+    await updatePreview();
+
+  }
+
+
+  /* PRIVATE PREVIEW LINK */
+
+  async function updatePreview() {
+
+    const request = ++previewRequest;
+
+    preview.hidden = true;
+    preview.removeAttribute("href");
+
+    const document = media.find(
+      item => item.file_path === original.value
+    );
+
+    text(
+      "ar-current-name",
+      document?.file_name ||
+      (original.value
+        ? "Previously selected resume"
+        : "Existing website resume")
+    );
+
+    text(
+      "ar-current-type",
+      document?.mime_type === "application/pdf"
+        ? "PDF document"
+        : original.value
+          ? "Resume document"
+          : "Current website document"
+    );
+
+    const path = pdf.value ||
+      (document?.mime_type === "application/pdf"
+        ? document.file_path
+        : "");
+
+    if (!path) {
+
+      if (!original.value) {
+        preview.href = "/resume/";
+        preview.hidden = false;
+      }
+
+      return;
+
+    }
+
+    try {
+
+      const { data, error } =
+        await supabase.storage
+          .from(BUCKET)
+          .createSignedUrl(path, 300);
+
+      if (request !== previewRequest) return;
+      if (error) throw error;
+
+      preview.href = data.signedUrl;
+      preview.hidden = false;
+
+    } catch {
+
+      if (request === previewRequest) {
+        notify("Unable to preview this document.", true);
+      }
+
+    }
+
+  }
+
+
+  /* LOAD SAVED DRAFT */
+
+  async function loadResume() {
+
+    if (busy) return;
+
+    loaded = false;
+    setBusy(true);
+
+    get("ar-message").hidden = true;
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_content")
+        .select("id, content")
+        .eq("section", "resume")
+        .eq("item_key", ITEM_KEY)
+        .eq("status", "draft")
+        .maybeSingle();
+
+      if (error) throw error;
+
+      recordId = data?.id || null;
+      savedContent = data?.content || {};
+
+      form.reset();
+
+      for (const [key, value] of
+        Object.entries(savedContent)) {
+
+        const field = form.elements.namedItem(key);
+
+        if (field instanceof HTMLInputElement) {
+
+          if (field.type === "checkbox") {
+            field.checked = value === true;
+          } else {
+            field.value = String(value ?? "");
+          }
+
+        } else if (
+          field instanceof HTMLTextAreaElement
+        ) {
+
+          field.value = String(value ?? "");
+
+        }
+
+      }
+
+      await loadMedia(
+        String(savedContent.original_path || ""),
+        String(savedContent.preview_path || "")
+      );
+
+      loaded = true;
+      dirty = false;
+
+    } catch (error: any) {
+
+      notify(error.message || "Unable to load resume.", true);
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+
+
+  /* SAVE RESUME SETTINGS */
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (busy || !loaded) return;
+
+    const data = new FormData(form);
+
+    const content = {
+      ...savedContent,
+      ...Object.fromEntries(data),
+      allow_download: data.has("allow_download")
+    };
+
+    if (!String(data.get("file_name") || "").trim()) {
+      notify("Enter a file name.", true);
+      return;
+    }
+
+    if (original.value && !media.some(
+      file => file.file_path === original.value
+    )) {
+      notify("Select an available resume document.", true);
+      return;
+    }
+
+    if (pdf.value && !media.some(
+      file => file.file_path === pdf.value &&
+      file.mime_type === "application/pdf"
+    )) {
+      notify("Select an available PDF preview.", true);
+      return;
+    }
+
+    setBusy(true);
+
+    saveButtons.forEach(button => {
+      button.textContent = "Saving...";
+    });
+
+    try {
+
+      const payload = {
+        title: "Resume settings",
+        content,
+        status: "draft",
+        sort_order: 0
+      };
+
+      const result = recordId
+
+        ? await supabase
+            .from("cms_content")
+            .update(payload)
+            .eq("id", recordId)
+            .eq("section", "resume")
+            .eq("status", "draft")
+            .select("id")
+            .single()
+
+        : await supabase
+            .from("cms_content")
+            .insert({
+              ...payload,
+              section: "resume",
+              item_key: ITEM_KEY
+            })
+            .select("id")
+            .single();
+
+      if (result.error) throw result.error;
+
+      recordId = result.data.id;
+      savedContent = content;
+      dirty = false;
+
+      notify("Resume draft saved successfully.");
+
+    } catch (error: any) {
+
+      notify(error.message || "Unable to save resume.", true);
+
+    } finally {
+
+      saveButtons.forEach(button => {
+        button.textContent = "Save draft";
+      });
+
+      setBusy(false);
+
+    }
+
+  });
+
+
+  /* OPEN RESUME MODULE */
+
+  async function openResume() {
+
+    document.querySelectorAll<HTMLElement>(
+      ".workspace > .dashboard-content"
+    ).forEach(item => {
+      item.hidden = true;
+    });
+
+    panel.hidden = false;
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+
+    const nav = document.querySelector(
+      ".nav-item[data-open-resume]"
+    );
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb =
+      document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent = "Portfolio / Resume";
+    }
+
+    get("admin-app").classList.remove("mobile-open");
+    get("sidebar-overlay").hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+
+      get("sidebar").setAttribute("inert", "");
+
+      get("toggle-sidebar").setAttribute(
+        "aria-expanded", "false"
+      );
+
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (busy) return;
+
+    if (!dirty) {
+
+      await loadResume();
+
+    } else {
+
+      setBusy(true);
+
+      try {
+        await loadMedia(original.value, pdf.value);
+      } catch (error: any) {
+        notify(error.message || "Unable to load media.", true);
+      } finally {
+        setBusy(false);
+      }
+
+    }
+
+  }
+
+
+  /* EVENTS */
+
+  form.addEventListener("input", () => {
+    dirty = true;
+  });
+
+  [original, pdf].forEach(select => {
+
+    select.addEventListener("change", () => {
+
+      dirty = true;
+      void updatePreview();
+
+    });
+
+  });
+
+  reload.onclick = () => {
+
+    if (dirty && !confirm("Discard unsaved changes?")) {
+      return;
+    }
+
+    void loadResume();
+
+  };
+
+  get("ar-media").onclick = () => {
+
+    document.querySelector<HTMLButtonElement>(
+      ".nav-item[data-open-media]"
+    )?.click();
+
+  };
+
+  document.querySelectorAll("[data-open-resume]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+        void openResume();
+      });
+
+    });
+
+  document.querySelectorAll(
+    "[data-open-projects], " +
+    "[data-open-case-studies], " +
+    "[data-open-media], " +
+    "[data-open-profile], " +
+    "[data-open-career], " +
+    "[data-open-catalog]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+      panel.hidden = true;
+    }, { capture: true });
+
+  });
+
+  window.addEventListener("beforeunload", event => {
+
+    if (dirty || busy) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+
+  });
+
+</script>

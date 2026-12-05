@@ -1,0 +1,1200 @@
+
+---
+---
+
+<section id="admin-career" class="dashboard-content" hidden>
+
+  <div class="page-heading">
+    <div>
+      <h1 id="career-title">Work Experience</h1>
+      <p id="career-description">
+        Manage your professional career history.
+      </p>
+    </div>
+
+    <button id="career-add"
+      class="button career-primary" disabled>
+      + Add experience
+    </button>
+  </div>
+
+  <div id="career-message" role="status" hidden></div>
+
+  <div class="career-stats">
+    <article class="stat-card">
+      <p id="career-stat-label">Total experience records</p>
+      <strong id="career-total">—</strong>
+    </article>
+
+    <article class="stat-card">
+      <p>Draft records</p>
+      <strong id="career-drafts">—</strong>
+    </article>
+  </div>
+
+  <section class="panel">
+
+    <div class="career-toolbar">
+
+      <input
+        id="career-search"
+        type="search"
+        placeholder="Search records..."
+        aria-label="Search records"
+      />
+
+      <button id="career-refresh" class="button secondary">
+        Refresh
+      </button>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table class="career-table">
+
+        <thead>
+          <tr>
+            <th id="career-org-heading">Company</th>
+            <th id="career-role-heading">Designation</th>
+            <th>Duration</th>
+            <th>Order</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="career-rows"></tbody>
+
+      </table>
+
+    </div>
+
+    <div id="career-empty" class="empty-state">
+
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 7H21V21H3ZM8 7V3H16V7M3 13H21"/>
+        </svg>
+      </div>
+
+      <h3 id="career-empty-title">No records yet</h3>
+      <p>Add your first record to get started.</p>
+
+    </div>
+
+    <div class="career-table-footer" id="career-count">
+      0 records
+    </div>
+
+  </section>
+
+  <div class="career-notice">
+    Records are saved as private drafts.
+    Your public website will remain unchanged
+    until publishing is integrated.
+  </div>
+
+
+  <!-- ADD / EDIT DIALOG -->
+
+  <dialog id="career-editor"
+    class="career-dialog"
+    aria-labelledby="career-editor-title">
+
+    <form id="career-form">
+
+      <div class="panel-heading">
+
+        <h2 id="career-editor-title">Add experience</h2>
+
+        <button type="button"
+          id="career-close"
+          class="career-close"
+          aria-label="Close editor">
+          ×
+        </button>
+
+      </div>
+
+      <div class="career-form-body">
+
+        <div class="career-form-grid">
+
+          <label class="career-full">
+
+            <span id="career-org-label">Company name *</span>
+
+            <input
+              name="organization"
+              required
+              maxlength="150"
+              placeholder="Company name"
+            />
+
+          </label>
+
+          <label class="career-full">
+
+            <span id="career-role-label">Designation *</span>
+
+            <input
+              name="role"
+              required
+              maxlength="150"
+              placeholder="Designation"
+            />
+
+          </label>
+
+          <label>
+            Duration *
+            <input
+              name="period"
+              placeholder="Jan 2025 – Present"
+              required
+              maxlength="100"
+            />
+          </label>
+
+          <label>
+            Location
+            <input
+              name="location"
+              placeholder="Chennai, India"
+              maxlength="150"
+            />
+          </label>
+
+          <label class="career-full">
+            <span id="career-type-label">Employment type</span>
+            <select name="type" id="career-type"></select>
+          </label>
+
+          <label class="career-full">
+
+            <span id="career-details-label">Responsibilities</span>
+
+            <textarea
+              name="description"
+              rows="5"
+              maxlength="5000"
+              placeholder="Enter relevant details..."
+            ></textarea>
+
+          </label>
+
+          <label>
+            Display order
+            <input
+              name="sort_order"
+              type="number"
+              min="0"
+              max="100000"
+              step="1"
+              value="1"
+              required
+            />
+          </label>
+
+          <label class="career-checkbox">
+            <input type="checkbox" name="current" />
+            <span id="career-current-label">Currently working here</span>
+          </label>
+
+        </div>
+
+        <div id="career-form-error"
+          class="career-error"
+          role="alert" hidden>
+        </div>
+
+      </div>
+
+      <div class="career-dialog-footer">
+
+        <button
+          id="career-cancel"
+          type="button"
+          class="button secondary">
+          Cancel
+        </button>
+
+        <button
+          id="career-save"
+          type="submit"
+          class="button career-primary">
+          Save draft
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- DELETE CONFIRMATION -->
+
+  <dialog id="career-delete-dialog"
+    class="career-dialog career-small-dialog"
+    aria-labelledby="career-delete-title">
+
+    <div class="panel-heading">
+      <h2 id="career-delete-title">Delete record?</h2>
+    </div>
+
+    <div class="career-form-body">
+
+      <p id="career-delete-text"></p>
+
+      <p class="muted">
+        This permanently removes the selected draft record.
+      </p>
+
+      <div id="career-delete-error"
+        class="career-error"
+        role="alert" hidden>
+      </div>
+
+    </div>
+
+    <div class="career-dialog-footer">
+
+      <button
+        id="career-delete-cancel"
+        class="button secondary">
+        Cancel
+      </button>
+
+      <button
+        id="career-delete-confirm"
+        class="button career-danger">
+        Delete record
+      </button>
+
+    </div>
+
+  </dialog>
+
+</section>
+
+
+<style is:global>
+
+  #admin-career .career-primary {
+    background: #fd853a;
+    color: #182230;
+    border: 0;
+    font-weight: 600;
+  }
+
+  #admin-career .career-primary:hover {
+    background: #f47527;
+  }
+
+  #admin-career button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .career-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .career-stats p {
+    margin: 0 0 12px;
+  }
+
+  .career-stats strong {
+    font-size: 28px;
+    font-weight: 650;
+  }
+
+  .career-toolbar {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+
+  #admin-career input:not([type="checkbox"]),
+  #admin-career textarea,
+  #admin-career select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 11px 12px;
+    font: inherit;
+    font-size: 13px;
+    color: #344054;
+    background: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+  }
+
+  #admin-career input:focus,
+  #admin-career textarea:focus,
+  #admin-career select:focus {
+    outline: 2px solid #fd853a;
+    outline-offset: 1px;
+  }
+
+  #admin-career #career-search {
+    width: min(100%, 260px);
+  }
+
+  .career-table {
+    min-width: 680px;
+  }
+
+  .career-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .career-company-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: #fff0e5;
+    color: #b95012;
+    border-radius: 7px;
+    font-weight: 600;
+  }
+
+  .career-company strong {
+    display: block;
+    color: #182230;
+    font-size: 13px;
+  }
+
+  .career-company small {
+    display: block;
+    margin-top: 5px;
+    color: #667085;
+    font-size: 11px;
+  }
+
+  .career-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .career-actions button {
+    border: 1px solid #e4e7ec;
+    background: white;
+    color: #344054;
+    padding: 8px 11px;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  .career-actions button:hover {
+    background: #fff0e5;
+    color: #b95012;
+  }
+
+  .career-table-footer {
+    padding: 16px;
+    border-top: 1px solid #e4e7ec;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .career-notice {
+    margin-top: 24px;
+    padding: 16px;
+    background: #fff7ed;
+    color: #92400e;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #career-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #ecfdf3;
+    color: #067647;
+  }
+
+  #career-message.error,
+  .career-error {
+    background: #fff1f0;
+    color: #b42318;
+  }
+
+  .career-error {
+    padding: 12px;
+    margin-top: 16px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .career-dialog {
+    width: min(620px, 94vw);
+    max-height: 90svh;
+    padding: 0;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    background: white;
+    color: #182230;
+    overflow: auto;
+  }
+
+  .career-dialog::backdrop {
+    background: #18223080;
+  }
+
+  .career-small-dialog {
+    max-width: 440px;
+  }
+
+  .career-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 6px;
+    background: #f2f4f7;
+    color: #667085;
+    font-size: 22px;
+  }
+
+  .career-form-body {
+    padding: 24px;
+    line-height: 1.6;
+  }
+
+  .career-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .career-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .career-full {
+    grid-column: 1 / -1;
+  }
+
+  .career-form-grid .career-checkbox {
+    flex-direction: row;
+    align-items: center;
+    padding-top: 22px;
+  }
+
+  .career-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: #fd853a;
+  }
+
+  .career-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e4e7ec;
+  }
+
+  .career-danger {
+    background: #d92d20;
+    color: white;
+    border: 0;
+  }
+
+  @media (max-width: 680px) {
+
+    .career-form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .career-form-body {
+      padding: 18px;
+    }
+
+    .career-stats {
+      gap: 10px;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  type Section = "experience" | "education";
+
+  type CareerRecord = {
+    id: string;
+    item_key: string;
+    sort_order: number;
+    status: string;
+    content: {
+      organization?: string;
+      role?: string;
+      period?: string;
+      location?: string;
+      type?: string;
+      description?: string;
+      current?: boolean;
+    };
+  };
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  const panel = get("admin-career");
+  const editor = get<HTMLDialogElement>("career-editor");
+  const deleteDialog =
+    get<HTMLDialogElement>("career-delete-dialog");
+
+  const form = get<HTMLFormElement>("career-form");
+  const search = get<HTMLInputElement>("career-search");
+  const typeSelect = get<HTMLSelectElement>("career-type");
+  const addButton = get<HTMLButtonElement>("career-add");
+  const refreshButton = get<HTMLButtonElement>("career-refresh");
+
+  let section: Section = "experience";
+  let records: CareerRecord[] = [];
+  let editing: CareerRecord | null = null;
+  let removing: CareerRecord | null = null;
+
+  let busy = false;
+  let requestId = 0;
+
+  function text(id: string, value: string) {
+    get(id).textContent = value;
+  }
+
+  function field(name: string) {
+    return form.elements.namedItem(name) as
+      HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  }
+
+  function errorText(error: any) {
+    return error?.message || "Something went wrong.";
+  }
+
+  function notify(message: string, error = false) {
+
+    const box = get("career-message");
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+
+  }
+
+
+  /* SHARED MODULE NAVIGATION */
+
+  async function openCareer(next: Section) {
+
+    if (busy) return;
+
+    section = next;
+
+    const education = section === "education";
+    const title = education ? "Education" : "Work Experience";
+
+    document.querySelectorAll<HTMLElement>(
+      ".workspace > .dashboard-content"
+    ).forEach(item => {
+      item.hidden = true;
+    });
+
+    panel.hidden = false;
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+
+    const nav = document.querySelector(
+      `.nav-item[data-open-career="${section}"]`
+    );
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb = document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent = `Portfolio / ${title}`;
+    }
+
+    text("career-title", title);
+
+    text(
+      "career-description",
+      education
+        ? "Manage your academic qualifications."
+        : "Manage your professional career history."
+    );
+
+    text(
+      "career-add",
+      education ? "+ Add education" : "+ Add experience"
+    );
+
+    text(
+      "career-stat-label",
+      education ? "Total qualifications" : "Total experience records"
+    );
+
+    text("career-org-heading",
+      education ? "Institution" : "Company");
+
+    text("career-role-heading",
+      education ? "Qualification" : "Designation");
+
+    text("career-org-label",
+      education ? "Institution name *" : "Company name *");
+
+    text("career-role-label",
+      education ? "Qualification *" : "Designation *");
+
+    field("organization").setAttribute(
+      "placeholder",
+      education ? "College or institution" : "Company name"
+    );
+
+    field("role").setAttribute(
+      "placeholder",
+      education ? "Degree or qualification" : "Designation"
+    );
+
+    text("career-type-label",
+      education ? "Education type" : "Employment type");
+
+    text("career-details-label",
+      education ? "Academic details" : "Responsibilities");
+
+    text("career-current-label",
+      education ? "Currently studying here" : "Currently working here");
+
+    const options = education
+      ? ["", "School", "Diploma", "Undergraduate", "Postgraduate", "Certification", "Other"]
+      : ["", "Full-time", "Part-time", "Internship", "Freelance", "Contract", "Other"];
+
+    typeSelect.replaceChildren();
+
+    options.forEach(value => {
+
+      typeSelect.add(
+        new Option(value || "Select type", value)
+      );
+
+    });
+
+    get("admin-app").classList.remove("mobile-open");
+    get("sidebar-overlay").hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+
+      get("sidebar").setAttribute("inert", "");
+
+      get("toggle-sidebar").setAttribute(
+        "aria-expanded", "false"
+      );
+
+    }
+
+    search.value = "";
+    get("career-message").hidden = true;
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+
+    await loadRecords();
+
+  }
+
+
+  /* LOAD RECORDS */
+
+  async function loadRecords() {
+
+    const request = ++requestId;
+    const currentSection = section;
+
+    addButton.disabled = true;
+    refreshButton.disabled = true;
+
+    records = [];
+
+    get("career-rows").replaceChildren();
+    get("career-empty").hidden = false;
+
+    text("career-total", "—");
+    text("career-drafts", "—");
+    text("career-empty-title", "Loading records...");
+    text("career-count", "Loading...");
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_content")
+        .select("id, item_key, content, status, sort_order")
+        .eq("section", currentSection)
+        .eq("status", "draft")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: true });
+
+      if (request !== requestId) return;
+      if (error) throw error;
+
+      records = (data || []) as CareerRecord[];
+
+      text("career-total", String(records.length));
+      text("career-drafts", String(records.length));
+
+      renderRecords();
+
+      addButton.disabled = false;
+
+    } catch (error) {
+
+      if (request !== requestId) return;
+
+      text("career-empty-title", "Unable to load records");
+      text("career-count", "Records unavailable");
+
+      notify(errorText(error), true);
+
+    } finally {
+
+      if (request === requestId) {
+        refreshButton.disabled = false;
+      }
+
+    }
+
+  }
+
+
+  /* RENDER TABLE */
+
+  function renderRecords() {
+
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = records.filter(item => {
+
+      const content = item.content || {};
+
+      return [
+        content.organization,
+        content.role,
+        content.period,
+        content.location
+      ].join(" ").toLowerCase().includes(query);
+
+    });
+
+    const rows = get("career-rows");
+    rows.replaceChildren();
+
+    for (const item of filtered) {
+
+      const content = item.content || {};
+      const row = document.createElement("tr");
+
+      const company = document.createElement("td");
+      const companyInfo = document.createElement("div");
+
+      companyInfo.className = "career-company";
+
+      const icon = document.createElement("span");
+
+      icon.className = "career-company-icon";
+
+      icon.textContent =
+        (content.organization || "?").charAt(0).toUpperCase();
+
+      const info = document.createElement("div");
+
+      const name = document.createElement("strong");
+      name.textContent = content.organization || "Untitled";
+
+      const location = document.createElement("small");
+      location.textContent = content.location || "—";
+
+      info.append(name, location);
+      companyInfo.append(icon, info);
+      company.append(companyInfo);
+
+      row.append(company);
+
+      for (const value of [
+        content.role || "—",
+        content.period || "—",
+        String(item.sort_order)
+      ]) {
+
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+
+      }
+
+      const statusCell = document.createElement("td");
+      const badge = document.createElement("span");
+
+      badge.className = "status draft";
+      badge.textContent = "Draft";
+      statusCell.append(badge);
+
+      const actionsCell = document.createElement("td");
+      const actions = document.createElement("div");
+
+      actions.className = "career-actions";
+
+      const edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.disabled = busy;
+      edit.onclick = () => openEditor(item);
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.disabled = busy;
+      remove.onclick = () => openDelete(item);
+
+      actions.append(edit, remove);
+      actionsCell.append(actions);
+
+      row.append(statusCell, actionsCell);
+
+      rows.append(row);
+
+    }
+
+    get("career-empty").hidden = filtered.length > 0;
+
+    text(
+      "career-empty-title",
+      records.length ? "No matching records" : "No records yet"
+    );
+
+    text("career-count", `${filtered.length} records`);
+
+  }
+
+
+  /* ADD / EDIT RECORD */
+
+  function openEditor(item?: CareerRecord) {
+
+    if (busy) return;
+
+    editing = item || null;
+
+    form.reset();
+    get("career-form-error").hidden = true;
+
+    text(
+      "career-editor-title",
+      (item ? "Edit " : "Add ") +
+      (section === "education" ? "education" : "experience")
+    );
+
+    if (item) {
+
+      const content = item.content || {};
+
+      for (const key of [
+        "organization", "role", "period",
+        "location", "type", "description"
+      ]) {
+
+        field(key).value = String(
+          content[key as keyof typeof content] ?? ""
+        );
+
+      }
+
+      field("sort_order").value = String(item.sort_order);
+
+      (field("current") as HTMLInputElement).checked =
+        Boolean(content.current);
+
+    } else {
+
+      field("sort_order").value = String(
+        records.reduce(
+          (max, item) => Math.max(max, item.sort_order),
+          0
+        ) + 1
+      );
+
+    }
+
+    editor.showModal();
+
+  }
+
+  addButton.onclick = () => openEditor();
+
+  function closeEditor() {
+    if (!busy) editor.close();
+  }
+
+  get("career-close").onclick = closeEditor;
+  get("career-cancel").onclick = closeEditor;
+
+  editor.addEventListener("cancel", event => {
+    if (busy) event.preventDefault();
+  });
+
+
+  /* SAVE RECORD */
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (busy) return;
+
+    const content = {
+      organization: field("organization").value.trim(),
+      role: field("role").value.trim(),
+      period: field("period").value.trim(),
+      location: field("location").value.trim(),
+      type: field("type").value,
+      description: field("description").value.trim(),
+      current: (field("current") as HTMLInputElement).checked
+    };
+
+    const errorBox = get("career-form-error");
+    errorBox.hidden = true;
+
+    if (!content.organization || !content.role || !content.period) {
+
+      errorBox.textContent = "Complete all required fields.";
+      errorBox.hidden = false;
+      return;
+
+    }
+
+    const save = get<HTMLButtonElement>("career-save");
+
+    busy = true;
+    save.disabled = true;
+    save.textContent = "Saving...";
+
+    try {
+
+      const payload = {
+        title: content.role,
+        content,
+        sort_order: Number(field("sort_order").value),
+        status: "draft"
+      };
+
+      const result = editing
+
+        ? await supabase
+            .from("cms_content")
+            .update(payload)
+            .eq("id", editing.id)
+            .eq("section", section)
+            .eq("status", "draft")
+            .select("id")
+            .single()
+
+        : await supabase
+            .from("cms_content")
+            .insert({
+              ...payload,
+              section,
+              item_key: `draft-${crypto.randomUUID()}`
+            })
+            .select("id")
+            .single();
+
+      if (result.error) throw result.error;
+
+      editor.close();
+
+      notify(
+        editing
+          ? "Record updated successfully."
+          : "Record created successfully."
+      );
+
+      busy = false;
+
+      await loadRecords();
+
+    } catch (error) {
+
+      errorBox.textContent = errorText(error);
+      errorBox.hidden = false;
+
+    } finally {
+
+      busy = false;
+      save.disabled = false;
+      save.textContent = "Save draft";
+
+    }
+
+  });
+
+
+  /* DELETE RECORD */
+
+  function openDelete(item: CareerRecord) {
+
+    if (busy) return;
+
+    removing = item;
+
+    text(
+      "career-delete-text",
+      `Delete "${item.content?.organization || item.item_key}"?`
+    );
+
+    get("career-delete-error").hidden = true;
+
+    deleteDialog.showModal();
+
+  }
+
+  get("career-delete-cancel").onclick = () => {
+
+    if (!busy) deleteDialog.close();
+
+  };
+
+  deleteDialog.addEventListener("cancel", event => {
+
+    if (busy) event.preventDefault();
+
+  });
+
+  get("career-delete-confirm").onclick = async () => {
+
+    if (!removing || busy) return;
+
+    const button =
+      get<HTMLButtonElement>("career-delete-confirm");
+
+    busy = true;
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+
+      const { error } = await supabase
+        .from("cms_content")
+        .delete()
+        .eq("id", removing.id)
+        .eq("section", section)
+        .eq("status", "draft")
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      deleteDialog.close();
+
+      notify("Record deleted successfully.");
+
+      busy = false;
+      await loadRecords();
+
+    } catch (error) {
+
+      text("career-delete-error", errorText(error));
+      get("career-delete-error").hidden = false;
+
+    } finally {
+
+      busy = false;
+      button.disabled = false;
+      button.textContent = "Delete record";
+
+    }
+
+  };
+
+
+  /* EVENTS */
+
+  search.addEventListener("input", renderRecords);
+
+  refreshButton.onclick = () => {
+
+    if (!busy) {
+      get("career-message").hidden = true;
+      void loadRecords();
+    }
+
+  };
+
+  document.querySelectorAll<HTMLElement>("[data-open-career]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const next = button.dataset.openCareer;
+
+        if (next === "experience" || next === "education") {
+          void openCareer(next);
+        }
+
+      });
+
+    });
+
+  document.querySelectorAll(
+    "[data-open-projects], " +
+    "[data-open-case-studies], " +
+    "[data-open-media], " +
+    "[data-open-profile]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      panel.hidden = true;
+
+    }, { capture: true });
+
+  });
+
+  window.addEventListener("beforeunload", event => {
+
+    if (busy) {
+
+      event.preventDefault();
+      event.returnValue = "";
+
+    }
+
+  });
+
+</script>

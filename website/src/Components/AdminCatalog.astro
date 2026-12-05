@@ -1,0 +1,1112 @@
+
+---
+---
+
+<section id="admin-catalog" class="dashboard-content" hidden>
+
+  <div class="page-heading">
+    <div>
+      <h1 id="cat-title">Skills & Tools</h1>
+      <p id="cat-description">Manage your professional skills and tools.</p>
+    </div>
+    <button id="cat-add" class="button cat-primary" disabled>
+      + Add new
+    </button>
+  </div>
+
+  <div id="cat-message" role="status" hidden></div>
+
+  <div id="cat-tabs" class="cat-tabs">
+    <button class="cat-tab selected" data-cat-tab="skills">
+      Skills
+    </button>
+    <button class="cat-tab" data-cat-tab="tools">
+      Tools
+    </button>
+  </div>
+
+  <div class="cat-stats">
+    <article class="stat-card">
+      <p>Total records</p>
+      <strong id="cat-total">—</strong>
+    </article>
+    <article class="stat-card">
+      <p>Draft records</p>
+      <strong id="cat-drafts">—</strong>
+    </article>
+  </div>
+
+  <section class="panel">
+
+    <div class="cat-toolbar">
+      <input
+        id="cat-search"
+        type="search"
+        placeholder="Search records..."
+        aria-label="Search records"
+      />
+      <button id="cat-refresh" class="button secondary">
+        Refresh
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="cat-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Order</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cat-rows"></tbody>
+      </table>
+    </div>
+
+    <div id="cat-empty" class="empty-state">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 3L22 8L12 13L2 8ZM2 12L12 17L22 12M2 16L12 21L22 16"/>
+        </svg>
+      </div>
+      <h3 id="cat-empty-title">No records yet</h3>
+      <p>Add your first record to get started.</p>
+    </div>
+
+    <div id="cat-count" class="cat-table-footer">
+      0 records
+    </div>
+
+  </section>
+
+  <div class="cat-notice">
+    Records are saved privately as drafts.
+    Your public portfolio remains unchanged until
+    publishing is integrated.
+  </div>
+
+  <!-- EDITOR -->
+
+  <dialog id="cat-editor"
+    class="cat-dialog"
+    aria-labelledby="cat-editor-title">
+
+    <form id="cat-form">
+
+      <div class="panel-heading">
+        <h2 id="cat-editor-title">Add record</h2>
+        <button id="cat-close"
+          class="cat-close"
+          type="button"
+          aria-label="Close editor">×</button>
+      </div>
+
+      <div class="cat-body cat-form-grid">
+
+        <label class="cat-full">
+          Name *
+          <input name="name" required maxlength="150"
+            placeholder="Enter name"/>
+        </label>
+
+        <label>
+          Category
+          <input name="category" maxlength="100"
+            placeholder="Design"/>
+        </label>
+
+        <label>
+          Display order
+          <input name="sort_order" type="number"
+            min="0" max="100000" step="1"
+            value="1" required/>
+        </label>
+
+        <label class="cat-full">
+          Icon or image path
+          <input name="icon" list="cat-icon-options"
+            placeholder="/Images/Tools/figma.svg"/>
+
+          <datalist id="cat-icon-options">
+            {[
+              "figma", "illustrator", "adobe-xd",
+              "sketch", "vscode", "chatgpt", "claude"
+            ].map(name => (
+              <option value={`/Images/Tools/${name}.svg`}/>
+            ))}
+          </datalist>
+
+          <small class="muted">
+            Choose an existing tool icon or enter an image URL.
+          </small>
+        </label>
+
+        <label class="cat-full">
+          Description
+          <textarea name="description" rows="5"
+            maxlength="5000"
+            placeholder="Enter relevant details..."></textarea>
+        </label>
+
+        <div id="cat-form-error"
+          class="cat-error cat-full"
+          role="alert" hidden></div>
+
+      </div>
+
+      <div class="cat-dialog-footer">
+        <button id="cat-cancel"
+          type="button"
+          class="button secondary">Cancel</button>
+        <button id="cat-save"
+          type="submit"
+          class="button cat-primary">Save draft</button>
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <!-- DELETE DIALOG -->
+
+  <dialog id="cat-delete"
+    class="cat-dialog cat-small-dialog"
+    aria-labelledby="cat-delete-title">
+
+    <div class="panel-heading">
+      <h2 id="cat-delete-title">Delete record?</h2>
+    </div>
+
+    <div class="cat-body">
+      <p id="cat-delete-text"></p>
+      <p class="muted">
+        This permanently removes the selected draft.
+      </p>
+      <div id="cat-delete-error"
+        class="cat-error" role="alert" hidden></div>
+    </div>
+
+    <div class="cat-dialog-footer">
+      <button id="cat-delete-cancel"
+        class="button secondary">Cancel</button>
+      <button id="cat-delete-confirm"
+        class="button cat-danger">Delete record</button>
+    </div>
+
+  </dialog>
+
+</section>
+
+
+<style is:global>
+
+  #admin-catalog .cat-primary {
+    background: #fd853a;
+    color: #182230;
+    border: 0;
+    font-weight: 600;
+  }
+
+  #admin-catalog .cat-primary:hover {
+    background: #f47527;
+  }
+
+  #admin-catalog button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .cat-tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid #e4e7ec;
+    margin-bottom: 24px;
+  }
+
+  .cat-tab {
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    padding: 13px 24px;
+    color: #667085;
+    font-weight: 500;
+  }
+
+  .cat-tab.selected {
+    border-bottom-color: #fd853a;
+    color: #b95012;
+    background: #fff0e5;
+    border-radius: 6px 6px 0 0;
+  }
+
+  .cat-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .cat-stats p {
+    margin: 0 0 12px;
+  }
+
+  .cat-stats strong {
+    font-size: 28px;
+    font-weight: 650;
+  }
+
+  .cat-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+
+  #admin-catalog input,
+  #admin-catalog textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 11px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: white;
+    color: #344054;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  #admin-catalog input:focus,
+  #admin-catalog textarea:focus {
+    outline: 2px solid #fd853a;
+    outline-offset: 1px;
+  }
+
+  #admin-catalog textarea {
+    resize: vertical;
+    line-height: 1.6;
+  }
+
+  #admin-catalog #cat-search {
+    width: min(260px, 100%);
+  }
+
+  .cat-table {
+    min-width: 760px;
+  }
+
+  .cat-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 140px;
+    color: #182230;
+    font-weight: 600;
+  }
+
+  .cat-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #fff0e5;
+    color: #b95012;
+    border-radius: 7px;
+  }
+
+  .cat-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  .cat-description-cell {
+    max-width: 260px;
+    overflow-wrap: anywhere;
+  }
+
+  .cat-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .cat-actions button {
+    padding: 8px 11px;
+    background: white;
+    color: #344054;
+    border: 1px solid #e4e7ec;
+    border-radius: 5px;
+    font-size: 12px;
+  }
+
+  .cat-actions button:hover {
+    background: #fff0e5;
+    color: #b95012;
+  }
+
+  .cat-table-footer {
+    padding: 16px;
+    border-top: 1px solid #e4e7ec;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .cat-notice {
+    padding: 16px;
+    margin-top: 24px;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #cat-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #ecfdf3;
+    color: #067647;
+    border-radius: 6px;
+  }
+
+  #cat-message.error,
+  .cat-error {
+    background: #fff1f0;
+    color: #b42318;
+  }
+
+  .cat-error {
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  .cat-dialog {
+    width: min(620px, 94vw);
+    max-height: 90svh;
+    padding: 0;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    color: #182230;
+    background: white;
+    overflow: auto;
+  }
+
+  .cat-dialog::backdrop {
+    background: #18223080;
+  }
+
+  .cat-small-dialog {
+    max-width: 440px;
+  }
+
+  .cat-close {
+    width: 32px;
+    height: 32px;
+    background: #f2f4f7;
+    color: #667085;
+    border: 0;
+    border-radius: 6px;
+    font-size: 22px;
+  }
+
+  .cat-body {
+    padding: 24px;
+    line-height: 1.6;
+  }
+
+  .cat-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .cat-form-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .cat-full {
+    grid-column: 1 / -1;
+  }
+
+  .cat-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e4e7ec;
+  }
+
+  .cat-danger {
+    border: 0;
+    background: #d92d20;
+    color: white;
+  }
+
+  @media (max-width: 680px) {
+
+    .cat-form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cat-body {
+      padding: 16px;
+    }
+
+    .cat-stats {
+      gap: 10px;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  type Section = "skills" | "tools" | "services";
+
+  type CatalogRecord = {
+    id: string;
+    title: string;
+    sort_order: number;
+    content: {
+      name?: string;
+      category?: string;
+      icon?: string;
+      description?: string;
+    };
+  };
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  const panel = get("admin-catalog");
+  const form = get<HTMLFormElement>("cat-form");
+  const search = get<HTMLInputElement>("cat-search");
+
+  const editor =
+    get<HTMLDialogElement>("cat-editor");
+
+  const deleteDialog =
+    get<HTMLDialogElement>("cat-delete");
+
+  const add = get<HTMLButtonElement>("cat-add");
+  const refresh = get<HTMLButtonElement>("cat-refresh");
+  const save = get<HTMLButtonElement>("cat-save");
+
+  let section: Section = "skills";
+  let records: CatalogRecord[] = [];
+  let editing: CatalogRecord | null = null;
+  let removing: CatalogRecord | null = null;
+
+  let busy = false;
+  let loaded = false;
+  let requestId = 0;
+
+  const labels = {
+    skills: "skill",
+    tools: "tool",
+    services: "service"
+  };
+
+  function text(id: string, value: string) {
+    get(id).textContent = value;
+  }
+
+  function field(name: string) {
+    return form.elements.namedItem(name) as
+      HTMLInputElement | HTMLTextAreaElement;
+  }
+
+  function notify(message: string, error = false) {
+    const box = get("cat-message");
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+  }
+
+  function errorText(error: any) {
+    return error?.message || "Something went wrong.";
+  }
+
+  function safeIcon(value: string) {
+    if (!value) return "";
+
+    try {
+      const url = new URL(value, location.origin);
+
+      if (
+        url.protocol === "https:" ||
+        (
+          url.protocol === "http:" &&
+          url.origin === location.origin
+        )
+      ) return url.href;
+
+    } catch {}
+
+    return "";
+  }
+
+
+  /* NAVIGATION */
+
+  async function openCatalog(next: Section) {
+
+    if (busy) return;
+
+    section = next;
+
+    const services = section === "services";
+
+    document.querySelectorAll<HTMLElement>(
+      ".workspace > .dashboard-content"
+    ).forEach(item => {
+      item.hidden = true;
+    });
+
+    panel.hidden = false;
+
+    get("cat-tabs").hidden = services;
+
+    text("cat-title",
+      services ? "Services" : "Skills & Tools");
+
+    text("cat-description",
+      services
+        ? "Manage the services offered on your portfolio."
+        : "Manage your professional skills and design tools.");
+
+    text("cat-add", `+ Add ${labels[section]}`);
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+
+    const nav = document.querySelector(
+      `.nav-item[data-open-catalog="${services ? "services" : "skills"}"]`
+    );
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb =
+      document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent = services
+        ? "Portfolio / Services"
+        : "Portfolio / Skills & Tools";
+    }
+
+    document.querySelectorAll<HTMLElement>("[data-cat-tab]")
+      .forEach(tab => {
+        const active = tab.dataset.catTab === section;
+        tab.classList.toggle("selected", active);
+        tab.setAttribute("aria-pressed", String(active));
+      });
+
+    get("admin-app").classList.remove("mobile-open");
+    get("sidebar-overlay").hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+      get("sidebar").setAttribute("inert", "");
+      get("toggle-sidebar").setAttribute(
+        "aria-expanded", "false"
+      );
+    }
+
+    search.value = "";
+    get("cat-message").hidden = true;
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    await loadRecords();
+  }
+
+
+  /* LOAD DATABASE RECORDS */
+
+  async function loadRecords() {
+
+    const request = ++requestId;
+    const currentSection = section;
+
+    loaded = false;
+    records = [];
+
+    add.disabled = true;
+    refresh.disabled = true;
+
+    get("cat-rows").replaceChildren();
+    get("cat-empty").hidden = false;
+
+    text("cat-empty-title", "Loading records...");
+    text("cat-total", "—");
+    text("cat-drafts", "—");
+    text("cat-count", "Loading...");
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_content")
+        .select("id, title, content, sort_order")
+        .eq("section", currentSection)
+        .eq("status", "draft")
+        .order("sort_order")
+        .order("created_at");
+
+      if (request !== requestId) return;
+      if (error) throw error;
+
+      records = (data || []) as CatalogRecord[];
+
+      loaded = true;
+
+      text("cat-total", String(records.length));
+      text("cat-drafts", String(records.length));
+
+      renderRecords();
+
+      add.disabled = false;
+
+    } catch (error) {
+
+      if (request !== requestId) return;
+
+      text("cat-empty-title", "Unable to load records");
+      text("cat-count", "Records unavailable");
+
+      notify(errorText(error), true);
+
+    } finally {
+
+      if (request === requestId) {
+        refresh.disabled = false;
+      }
+
+    }
+
+  }
+
+
+  /* RENDER RECORDS */
+
+  function renderRecords() {
+
+    if (!loaded) return;
+
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = records.filter(record => {
+
+      const content = record.content || {};
+
+      return [
+        content.name,
+        content.category,
+        content.description
+      ].join(" ").toLowerCase().includes(query);
+
+    });
+
+    const rows = get("cat-rows");
+    rows.replaceChildren();
+
+    for (const record of filtered) {
+
+      const content = record.content || {};
+      const row = document.createElement("tr");
+
+      const name = content.name || record.title || "Untitled";
+
+      const nameCell = document.createElement("td");
+      const info = document.createElement("div");
+      info.className = "cat-name";
+
+      const icon = document.createElement("span");
+      icon.className = "cat-icon";
+      icon.textContent = name.charAt(0).toUpperCase();
+
+      const source = safeIcon(content.icon || "");
+
+      if (source) {
+        const image = document.createElement("img");
+        image.src = source;
+        image.alt = "";
+        image.loading = "lazy";
+        image.onerror = () => {
+          icon.textContent = name.charAt(0).toUpperCase();
+        };
+        icon.replaceChildren(image);
+      }
+
+      const label = document.createElement("span");
+      label.textContent = name;
+
+      info.append(icon, label);
+      nameCell.append(info);
+      row.append(nameCell);
+
+      const category = document.createElement("td");
+      category.textContent = content.category || "—";
+
+      const description = document.createElement("td");
+      description.className = "cat-description-cell";
+
+      const details = content.description || "";
+      description.textContent = details.length > 100
+        ? details.slice(0, 100) + "…"
+        : details || "—";
+
+      const order = document.createElement("td");
+      order.textContent = String(record.sort_order);
+
+      const status = document.createElement("td");
+      const badge = document.createElement("span");
+      badge.className = "status draft";
+      badge.textContent = "Draft";
+      status.append(badge);
+
+      const actionCell = document.createElement("td");
+      const actions = document.createElement("div");
+      actions.className = "cat-actions";
+
+      const edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.disabled = busy;
+      edit.onclick = () => openEditor(record);
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.disabled = busy;
+      remove.onclick = () => openDelete(record);
+
+      actions.append(edit, remove);
+      actionCell.append(actions);
+
+      row.append(
+        category, description, order, status, actionCell
+      );
+
+      rows.append(row);
+
+    }
+
+    get("cat-empty").hidden = filtered.length > 0;
+
+    text("cat-empty-title",
+      records.length
+        ? "No matching records"
+        : "No records yet");
+
+    text("cat-count", `${filtered.length} records`);
+
+  }
+
+
+  /* ADD AND EDIT */
+
+  function openEditor(record?: CatalogRecord) {
+
+    if (busy || !loaded) return;
+
+    editing = record || null;
+
+    form.reset();
+    get("cat-form-error").hidden = true;
+
+    text(
+      "cat-editor-title",
+      `${record ? "Edit" : "Add"} ${labels[section]}`
+    );
+
+    if (record) {
+
+      const content = record.content || {};
+
+      for (const key of [
+        "name", "category", "icon", "description"
+      ]) {
+
+        field(key).value = String(
+          content[key as keyof typeof content] ?? ""
+        );
+
+      }
+
+      field("sort_order").value =
+        String(record.sort_order);
+
+    } else {
+
+      field("sort_order").value = String(
+        records.reduce(
+          (max, item) => Math.max(max, item.sort_order),
+          0
+        ) + 1
+      );
+
+    }
+
+    editor.showModal();
+
+  }
+
+  add.onclick = () => openEditor();
+
+  function closeEditor() {
+    if (!busy) editor.close();
+  }
+
+  get("cat-close").onclick = closeEditor;
+  get("cat-cancel").onclick = closeEditor;
+
+  editor.addEventListener("cancel", event => {
+    if (busy) event.preventDefault();
+  });
+
+
+  /* SAVE DRAFT */
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (busy || !loaded) return;
+
+    const content = {
+      name: field("name").value.trim(),
+      category: field("category").value.trim(),
+      icon: field("icon").value.trim(),
+      description: field("description").value.trim()
+    };
+
+    const errorBox = get("cat-form-error");
+    errorBox.hidden = true;
+
+    if (!content.name) {
+      errorBox.textContent = "Name is required.";
+      errorBox.hidden = false;
+      return;
+    }
+
+    if (content.icon && !safeIcon(content.icon)) {
+      errorBox.textContent =
+        "Enter a valid image URL or local path.";
+      errorBox.hidden = false;
+      return;
+    }
+
+    busy = true;
+    save.disabled = true;
+    save.textContent = "Saving...";
+
+    try {
+
+      const payload = {
+        title: content.name,
+        content,
+        status: "draft",
+        sort_order: Number(field("sort_order").value)
+      };
+
+      const result = editing
+
+        ? await supabase
+            .from("cms_content")
+            .update(payload)
+            .eq("id", editing.id)
+            .eq("section", section)
+            .eq("status", "draft")
+            .select("id")
+            .single()
+
+        : await supabase
+            .from("cms_content")
+            .insert({
+              ...payload,
+              section,
+              item_key: `draft-${crypto.randomUUID()}`
+            })
+            .select("id")
+            .single();
+
+      if (result.error) throw result.error;
+
+      editor.close();
+
+      notify(
+        editing
+          ? "Record updated successfully."
+          : "Record created successfully."
+      );
+
+      await loadRecords();
+
+    } catch (error) {
+
+      errorBox.textContent = errorText(error);
+      errorBox.hidden = false;
+
+    } finally {
+
+      busy = false;
+      save.disabled = false;
+      save.textContent = "Save draft";
+
+      renderRecords();
+
+    }
+
+  });
+
+
+  /* DELETE RECORD */
+
+  function openDelete(record: CatalogRecord) {
+
+    if (busy) return;
+
+    removing = record;
+
+    text("cat-delete-text",
+      `Delete "${record.content?.name || record.title}"?`);
+
+    get("cat-delete-error").hidden = true;
+
+    deleteDialog.showModal();
+
+  }
+
+  get("cat-delete-cancel").onclick = () => {
+    if (!busy) deleteDialog.close();
+  };
+
+  deleteDialog.addEventListener("cancel", event => {
+    if (busy) event.preventDefault();
+  });
+
+  get("cat-delete-confirm").onclick = async () => {
+
+    if (!removing || busy) return;
+
+    const button =
+      get<HTMLButtonElement>("cat-delete-confirm");
+
+    busy = true;
+    button.disabled = true;
+    button.textContent = "Deleting...";
+
+    try {
+
+      const { error } = await supabase
+        .from("cms_content")
+        .delete()
+        .eq("id", removing.id)
+        .eq("section", section)
+        .eq("status", "draft")
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      deleteDialog.close();
+
+      notify("Record deleted successfully.");
+
+      await loadRecords();
+
+    } catch (error) {
+
+      text("cat-delete-error", errorText(error));
+      get("cat-delete-error").hidden = false;
+
+    } finally {
+
+      busy = false;
+      button.disabled = false;
+      button.textContent = "Delete record";
+
+      renderRecords();
+
+    }
+
+  };
+
+
+  /* EVENTS */
+
+  search.addEventListener("input", renderRecords);
+
+  refresh.onclick = () => {
+
+    if (!busy) {
+      get("cat-message").hidden = true;
+      void loadRecords();
+    }
+
+  };
+
+  document.querySelectorAll<HTMLElement>(
+    "[data-open-catalog], [data-cat-tab]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const next =
+        button.dataset.openCatalog ||
+        button.dataset.catTab;
+
+      if (
+        next === "skills" ||
+        next === "tools" ||
+        next === "services"
+      ) {
+        void openCatalog(next);
+      }
+
+    });
+
+  });
+
+  document.querySelectorAll(
+    "[data-open-projects], " +
+    "[data-open-case-studies], " +
+    "[data-open-media], " +
+    "[data-open-profile], " +
+    "[data-open-career]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+      panel.hidden = true;
+    }, { capture: true });
+
+  });
+
+  window.addEventListener("beforeunload", event => {
+
+    if (busy) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+
+  });
+
+</script>

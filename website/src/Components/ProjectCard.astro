@@ -1,0 +1,598 @@
+
+---
+interface Props {
+  project: {
+    id: number;
+    slug: string;
+    name: string;
+    title: string;
+    category: string;
+    date: string;
+    thumbnail: string;
+    author?: string;
+    demo?: boolean;
+  };
+}
+
+const { project } = Astro.props;
+
+const clipId = `project-clip-${project.id}`;
+
+const projectUrl = `/projects/${project.slug}`;
+
+const author =
+  project.author ||
+  (project.demo ? "Jayesh Patil" : "Dhanush S");
+---
+
+<article class="project-card">
+
+  <a
+    class="project-link"
+    href={projectUrl}
+    aria-label={`View project: ${project.title}`}
+  >
+
+    <!-- PROJECT THUMBNAIL -->
+
+    <div class="project-visual">
+
+      <!-- HOMEPAGE STYLE IMAGE CUTOUT -->
+
+      <svg
+        class="clip-definitions"
+        width="0"
+        height="0"
+        aria-hidden="true"
+      >
+
+        <defs>
+
+          <clipPath
+            id={clipId}
+            clipPathUnits="objectBoundingBox"
+          >
+
+            <path d="
+              M .038 0
+              H .962
+              Q 1 0 1 .065
+              V .630
+              Q 1 .695 .962 .695
+              H .925
+              Q .820 .695 .820 .875
+              V .935
+              Q .820 1 .782 1
+              H .038
+              Q 0 1 0 .935
+              V .065
+              Q 0 0 .038 0
+              Z
+            " />
+
+          </clipPath>
+
+        </defs>
+
+      </svg>
+
+
+      <div
+        class="project-image"
+        style={`clip-path: url(#${clipId});`}
+      >
+
+        <img
+          src={project.thumbnail}
+          alt={`${project.name} project preview`}
+          loading="lazy"
+          decoding="async"
+        />
+
+      </div>
+
+
+      <!-- HOMEPAGE STYLE ARROW -->
+
+      <span
+        class="project-arrow"
+        aria-hidden="true"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+
+          <path
+            d="M5 19L19 5M5 5H19V19"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+        </svg>
+
+      </span>
+
+    </div>
+
+
+    <!-- PROJECT CATEGORY -->
+
+    <div class="project-tags">
+
+      <span class="project-tag">
+        {project.category}
+      </span>
+
+    </div>
+
+
+    <!-- AUTHOR AND DATE -->
+
+    <div class="project-meta">
+
+      <span>
+
+        <i aria-hidden="true"></i>
+
+        {author}
+
+      </span>
+
+      <span>
+
+        <i aria-hidden="true"></i>
+
+        {project.date}
+
+      </span>
+
+    </div>
+
+
+    <!-- PROJECT TITLE -->
+
+    <h2 class="project-title">
+
+      {project.title}
+
+    </h2>
+
+  </a>
+
+</article>
+
+
+<style>
+
+  /* =====================================
+     01. PROJECT CARD
+  ===================================== */
+
+  .project-card {
+
+    width: 100%;
+
+    min-width: 0;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+  }
+
+
+  .project-link {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    width: 100%;
+
+    text-decoration: none;
+
+    color: inherit;
+
+    border-radius: 16px;
+
+  }
+
+
+  /* =====================================
+     02. LANDSCAPE THUMBNAIL
+
+     Same proportions as Homepage.
+  ===================================== */
+
+  .project-visual {
+
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 1.7;
+
+    isolation: isolate;
+
+  }
+
+
+  .clip-definitions {
+
+    position: absolute;
+
+    width: 0;
+
+    height: 0;
+
+    pointer-events: none;
+
+  }
+
+
+  .project-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background: #f2f4f7;
+
+  }
+
+
+  .project-image img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    transition:
+      transform 500ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+
+  /* =====================================
+     03. CIRCULAR ARROW BUTTON
+  ===================================== */
+
+  .project-arrow {
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 15.6%;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: #1d2939;
+
+    color: #ffffff;
+
+    display: grid;
+
+    place-items: center;
+
+    z-index: 2;
+
+    transition:
+      background-color 300ms ease,
+      transform 400ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+
+  .project-arrow svg {
+
+    display: block;
+
+    width: 45%;
+
+    height: 45%;
+
+    transition:
+      transform 744ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+
+  /* =====================================
+     04. CATEGORY CHIP
+  ===================================== */
+
+  .project-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 12px;
+
+  }
+
+
+  .project-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 32px;
+
+    padding: 7px 20px;
+
+    border-radius: 50px;
+
+    background: #f0f1f3;
+
+    color: #171717;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+  }
+
+
+  /* =====================================
+     05. AUTHOR AND DATE
+  ===================================== */
+
+  .project-meta {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px 20px;
+
+    margin-top: 12px;
+
+    color: #344054;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+  }
+
+
+  .project-meta span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+  }
+
+
+  .project-meta i {
+
+    display: block;
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #fd853a;
+
+    flex-shrink: 0;
+
+  }
+
+
+  /* =====================================
+     06. PROJECT TITLE
+  ===================================== */
+
+  .project-title {
+
+    margin: 12px 0 0;
+
+    color: #344054;
+
+    font-size:
+      clamp(18px, 1.45vw, 22px);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    letter-spacing: -.025em;
+
+    transition:
+      color 300ms ease;
+
+  }
+
+
+  /* =====================================
+     07. HOMEPAGE HOVER INTERACTION
+  ===================================== */
+
+  @media (hover: hover)
+  and (pointer: fine) {
+
+    .project-link:hover .project-arrow {
+
+      background: #fd853a;
+
+      transform: translateY(5px);
+
+    }
+
+
+    .project-link:hover .project-arrow svg {
+
+      transform: translate(2px, -2px);
+
+    }
+
+  }
+
+
+  /* KEYBOARD ACCESSIBILITY */
+
+  .project-link:focus-visible {
+
+    outline: 2px solid #fd853a;
+
+    outline-offset: 6px;
+
+  }
+
+
+  .project-link:focus-visible .project-arrow {
+
+    background: #fd853a;
+
+  }
+
+
+  /* =====================================
+     08. MOBILE RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 680px) {
+
+    .project-visual {
+
+      aspect-ratio: 1.7;
+
+    }
+
+
+    .project-tags {
+
+      margin-top: 12px;
+
+    }
+
+
+    .project-tag {
+
+      min-height: 30px;
+
+      padding: 6px 18px;
+
+      font-size: 13px;
+
+    }
+
+
+    .project-meta {
+
+      margin-top: 10px;
+
+      font-size: 13px;
+
+      gap: 8px 16px;
+
+    }
+
+
+    .project-title {
+
+      margin-top: 10px;
+
+      font-size: 21px;
+
+      line-height: 1.35;
+
+    }
+
+  }
+
+
+  /* =====================================
+     09. REDUCED MOTION
+  ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .project-image img,
+    .project-arrow,
+    .project-arrow svg,
+    .project-title {
+
+      transition: none;
+
+    }
+
+
+    .project-link:hover .project-arrow,
+    .project-link:hover .project-arrow svg {
+
+      transform: none;
+
+    }
+
+  }
+/* ===== SMOOTH PROJECT IMAGE ZOOM ===== */
+
+.project-image img {
+  transform: scale(1);
+  transform-origin: center center;
+
+  transition: transform 800ms
+    cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine)
+and (prefers-reduced-motion: no-preference) {
+
+  .project-link:hover .project-image img {
+    transform: scale(1.08);
+  }
+
+  .project-link:hover .project-arrow {
+    background: #fd853a;
+    transform: translateY(5px);
+  }
+
+  .project-link:hover .project-arrow svg {
+    transform: translate(2px, -2px);
+  }
+
+}
+</style>

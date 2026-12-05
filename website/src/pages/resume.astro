@@ -1,0 +1,2448 @@
+---
+import ScrollAnimation from "../Components/ScrollAnimation.astro";
+import PageTransition from "../Components/PageTransition.astro";
+import Header from "../Components/Header.astro";
+import "../Styles/fonts.css";
+import Footer from "../Components/Footer.astro";
+import resume from "../Data/Resume.json";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+
+const facts = [
+  {
+    label: "Current role",
+    value: resume.profile.role,
+    href: "",
+    icon: "M20 21v-2a8 8 0 0 0-16 0v2 M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  },
+  {
+    label: "Experience",
+    value: resume.profile.experience,
+    href: "",
+    icon: "M3 5H21V21H3Z M7 3V8M17 3V8M3 10H21",
+  },
+  {
+    label: "Location",
+    value: resume.profile.location,
+    href: "",
+    icon: "M20 10C20 16 12 22 12 22S4 16 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  },
+  {
+    label: "Email",
+    value: resume.profile.email,
+    href: `mailto:${resume.profile.email}`,
+    icon: "M3 5H21V19H3Z M3 6L12 13L21 6",
+  },
+  {
+    label: "Phone",
+    value: resume.profile.phone,
+    href: `tel:${resume.profile.phone.replace(/\s/g, "")}`,
+    icon: "M4 3H8L10 8L7 10C9 14 10 15 14 17L16 14L21 16V20C11 23 1 12 4 3Z",
+  },
+  {
+    label: "LinkedIn",
+    value: resume.profile.linkedin,
+    href: `https://${resume.profile.linkedin}`,
+    icon: "M3 9H7V21H3Z M3 3H7V7H3Z M10 9H14V11C16 7 21 9 21 13V21H17V14C17 11 14 11 14 14V21H10Z",
+  },
+];
+
+const arrowIcon =
+  "M5 19L19 5M5 5H19V19";
+
+const externalIcon =
+  "M15 3H21V9M21 3L10 14M18 13V19A2 2 0 0 1 16 21H5A2 2 0 0 1 3 19V8A2 2 0 0 1 5 6H11";
+
+const downloadIcon =
+  "M12 3V16M6 10L12 16L18 10M4 17V21H20V17";
+
+const metadata = [
+  resume.updated ? `Updated ${resume.updated}` : "",
+  resume.format,
+].filter(Boolean).join(" · ");
+---
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <meta name="description" content="View my professional resume, work experience, education and design skills." />
+
+  <title>Resume — Dhanush S | Product Designer</title>
+
+  <link rel="icon" href="/favicon.ico" />
+
+  <link rel="preconnect"
+    href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <PageTransition />
+</head>
+
+
+<body>
+
+  <!-- =====================================
+       01. HEADER NAVIGATION
+  ====================================== -->
+
+  <Header />
+
+
+  <main class="resume-page">
+
+    <!-- =====================================
+         02. RESUME INTRODUCTION
+    ====================================== -->
+
+    <section
+      class="resume-intro"
+      aria-labelledby="resume-title"
+    >
+
+      <div class="intro-content">
+
+        <h1 id="resume-title">
+          My <span>Resume</span>
+        </h1>
+
+        <p>
+
+          A one-page summary of my experience,
+          projects, skills and education.
+
+          <br />
+
+          <span id="resume-meta">{metadata}</span><span
+            id="resume-file-size"
+          >{resume.fileSize ? ` · ${resume.fileSize}` : ""}</span>
+
+        </p>
+
+      </div>
+
+
+      <!-- INTRO ACTION BUTTONS -->
+
+      <div class="intro-actions">
+
+        {resume.previewUrl && (
+
+          <a
+            href={resume.previewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="resume-button secondary-button"
+          >
+
+            View resume
+
+            <svg
+              class="external-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+
+              <path
+                d={externalIcon}
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+            </svg>
+
+          </a>
+
+        )}
+
+
+        <a
+          href={resume.originalUrl}
+          download={resume.fileName}
+          class="resume-button primary-button"
+        >
+
+          Download {resume.format}
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+
+            <path
+              d={downloadIcon}
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+          </svg>
+
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================
+         03. RESUME TWO COLUMN LAYOUT
+    ====================================== -->
+
+    <div class="resume-layout">
+
+
+      <!-- ===================================
+           LEFT SIDE — ORIGINAL PDF PREVIEW
+      ==================================== -->
+
+      <section
+        class="resume-stage"
+        aria-label="Resume document preview"
+        data-resume-viewer
+        data-pdf-url={resume.previewUrl || ""}
+        data-original-url={resume.originalUrl}
+        data-file-size={resume.fileSize || ""}
+      >
+
+        <div
+          class="pdf-pages"
+          data-pdf-pages
+          aria-busy={Boolean(resume.previewUrl)}
+        >
+
+          <div
+            class="pdf-loading"
+            role="status"
+          >
+
+            <span
+              class="loading-spinner"
+              aria-hidden="true"
+            ></span>
+
+            <p>Loading resume...</p>
+
+          </div>
+
+        </div>
+
+
+        <!-- PDF ERROR STATE -->
+
+        <div
+          class="pdf-error"
+          data-pdf-error
+          hidden
+        >
+
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M14 2H5V22H19V7L14 2ZM14 2V7H19M8 12H16M8 16H16"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linejoin="round"
+            />
+
+          </svg>
+
+          <h3>Resume preview unavailable</h3>
+
+          <p>
+            You can still open or download
+            the original resume.
+          </p>
+
+          <a
+            href={resume.previewUrl || resume.originalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="resume-button secondary-button"
+          >
+            Open resume
+          </a>
+
+        </div>
+
+
+        <noscript>
+
+          <style is:inline>
+            .pdf-loading {
+              display: none !important;
+            }
+          </style>
+
+          <p>
+            Enable JavaScript to view
+            the resume preview.
+          </p>
+
+          <a href={resume.previewUrl || resume.originalUrl}>
+            Open resume document
+          </a>
+
+        </noscript>
+
+      </section>
+
+
+      <!-- ===================================
+           RIGHT SIDE — FULL HEIGHT
+           STICKY AT A GLANCE SIDEBAR
+      ==================================== -->
+
+      <aside
+        class="resume-sidebar"
+        aria-labelledby="glance-title"
+      >
+
+        <h2 id="glance-title">
+          At a glance
+        </h2>
+
+
+        <!-- PROFILE INFORMATION -->
+
+        <div class="resume-facts">
+
+          {facts.map(fact => (
+
+            <div class="resume-fact">
+
+              <div
+                class="fact-icon"
+                aria-hidden="true"
+              >
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                >
+
+                  <path
+                    d={fact.icon}
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                </svg>
+
+              </div>
+
+
+              <div class="fact-content">
+
+                <span>{fact.label}</span>
+
+                {fact.href ? (
+
+                  <a
+                    href={fact.href}
+                    target={
+                      fact.href.startsWith("https")
+                        ? "_blank"
+                        : undefined
+                    }
+                    rel="noopener noreferrer"
+                  >
+
+                    {fact.value}
+
+                  </a>
+
+                ) : (
+
+                  <p>{fact.value}</p>
+
+                )}
+
+              </div>
+
+            </div>
+
+          ))}
+
+        </div>
+
+
+        <!-- BOTTOM ACTION AREA -->
+
+        <div class="sidebar-bottom">
+
+          <div
+            class="sidebar-divider"
+            aria-hidden="true"
+          ></div>
+
+
+          <div class="sidebar-actions">
+
+            <a
+              href={resume.originalUrl}
+              download={resume.fileName}
+              class="resume-button primary-button"
+            >
+
+              Download {resume.format}
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <path
+                  d={downloadIcon}
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+              </svg>
+
+            </a>
+
+
+            <a
+              href="/contact"
+              class="resume-button secondary-button"
+            >
+
+              Let's talk
+
+              <svg
+                class="talk-arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <path
+                  d={arrowIcon}
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+              </svg>
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  <!-- =====================================
+       04. EXISTING FOOTER
+  ====================================== -->
+
+  <Footer />
+
+  <ScrollAnimation />
+</body>
+</html>
+
+
+<style>
+
+  /* =====================================
+     01. GLOBAL DESIGN SYSTEM
+  ===================================== */
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    overflow: visible;
+  }
+
+  :global(body) {
+    margin: 0;
+
+    background: #ffffff;
+    color: #344054;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+
+    overflow: visible;
+  }
+
+
+  /* =====================================
+     02. HEADER NAVIGATION
+  ===================================== */
+
+  .resume-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 26px 20px 0;
+  }
+
+  .resume-header nav {
+    width: min(660px, 100%);
+    height: 66px;
+
+    padding: 8px;
+    gap: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #171717;
+
+    border-radius: 60px;
+  }
+
+  .resume-header nav a {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    text-decoration: none;
+
+    border-radius: 60px;
+
+    transition:
+      background-color 250ms ease;
+  }
+
+  .resume-header nav a.active {
+    background: #fd853a;
+    font-weight: 700;
+  }
+
+  .resume-header nav a:not(.active):hover {
+    background: rgba(255, 255, 255, .09);
+  }
+
+
+  /* =====================================
+     03. PAGE CONTAINER
+  ===================================== */
+
+  .resume-page {
+    width: 90%;
+    max-width: 1298px;
+
+    margin: 0 auto;
+
+    padding-bottom: 120px;
+
+    overflow: visible;
+  }
+
+
+  /* =====================================
+     04. INTRODUCTION SECTION
+  ===================================== */
+
+  .resume-intro {
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 40px;
+
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .intro-content {
+    flex: 1;
+
+    min-width: 0;
+    max-width: 700px;
+  }
+
+  .intro-content h1 {
+    margin: 0 0 20px;
+
+    color: #344054;
+
+    font-size:
+      clamp(42px, 4.45vw, 64px);
+
+    font-weight: 600;
+    line-height: 1.125;
+
+    letter-spacing: -.025em;
+  }
+
+  .intro-content h1 span {
+    color: #fd853a;
+  }
+
+  .intro-content p {
+    margin: 0;
+
+    color: #667085;
+
+    font-size:
+      clamp(16px, 1.39vw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.6;
+  }
+
+  .intro-actions {
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+    flex-shrink: 0;
+
+    gap: 16px;
+  }
+
+
+  /* =====================================
+     05. COMMON BUTTON DESIGN
+  ===================================== */
+
+  .resume-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 64px;
+
+    padding: 16px 34px;
+
+    border-radius: 60px;
+
+    font-size:
+      clamp(16px, 1.39vw, 20px);
+
+    font-weight: 400;
+    line-height: 1.4;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      color 300ms ease,
+      transform 300ms ease;
+  }
+
+  .resume-button svg {
+    display: block;
+
+    width: 24px;
+    height: 24px;
+
+    flex-shrink: 0;
+
+    transition:
+      transform 744ms
+      cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .resume-button .talk-arrow {
+    width: 28px;
+    height: 28px;
+  }
+
+  .primary-button {
+    background: #fd853a;
+
+    border: 1px solid #fd853a;
+
+    color: #ffffff;
+  }
+
+  .secondary-button {
+    background: #ffffff;
+
+    border: 1px solid #171717;
+
+    color: #344054;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .primary-button:hover {
+      background: #ec7027;
+      border-color: #ec7027;
+    }
+
+    .primary-button:hover svg {
+      transform: translateY(3px);
+    }
+
+    .secondary-button:hover {
+      background: #171717;
+      color: #ffffff;
+    }
+
+    .secondary-button:hover svg {
+      transform: translate(4px, -4px);
+    }
+
+  }
+
+  .resume-button:active {
+    transform: scale(.97);
+  }
+
+  a:focus-visible {
+    outline: 2px solid #fd853a;
+    outline-offset: 4px;
+  }
+
+
+  /* =====================================
+     06. TWO COLUMN MAIN LAYOUT
+
+     Figma:
+     Left column 856px
+     Right column 394px
+     Gap 48px
+  ===================================== */
+
+  .resume-layout {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 856fr)
+      minmax(0, 394fr);
+
+    gap:
+      clamp(24px, 3.33vw, 48px);
+
+    align-items: start;
+
+    overflow: visible;
+  }
+
+
+  /* =====================================
+     07. LEFT SIDE RESUME STAGE
+  ===================================== */
+
+  .resume-stage {
+    min-width: 0;
+
+    padding:
+      clamp(24px, 3.33vw, 48px);
+
+    background: #f2f4f7;
+
+    border: none;
+
+    border-radius: 50px;
+  }
+
+  .pdf-pages {
+    width: 100%;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+  }
+
+
+  /* =====================================
+     08. ORIGINAL PDF PAPER DESIGN
+  ===================================== */
+
+  .pdf-pages :global(.pdf-sheet) {
+    width: 100%;
+
+    background: #ffffff;
+
+    border: none;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+      0 12px 32px
+      rgba(16, 24, 40, .10);
+  }
+
+  .pdf-pages :global(canvas) {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    border: 0;
+    outline: 0;
+
+    background: #ffffff;
+  }
+
+
+  /* =====================================
+     09. PDF LOADING STATE
+  ===================================== */
+
+  .pdf-loading {
+    width: 100%;
+
+    aspect-ratio: 210 / 297;
+
+    min-height: 320px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+
+    color: #667085;
+
+    font-size: 15px;
+  }
+
+  .pdf-loading p {
+    margin: 0;
+  }
+
+  .loading-spinner {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    border: 3px solid #ffe7d5;
+
+    border-top-color: #fd853a;
+
+    border-radius: 50%;
+
+    animation:
+      resume-spin 800ms linear infinite;
+  }
+
+  @keyframes resume-spin {
+
+    to {
+      transform: rotate(360deg);
+    }
+
+  }
+
+
+  /* =====================================
+     10. PDF ERROR STATE
+  ===================================== */
+
+  .pdf-error {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 360px;
+
+    gap: 16px;
+
+    padding: 24px;
+
+    text-align: center;
+  }
+
+  .pdf-error[hidden],
+  .pdf-loading[hidden] {
+    display: none;
+  }
+
+  .pdf-error > svg {
+    color: #fd853a;
+  }
+
+  .pdf-error h3 {
+    margin: 0;
+
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .pdf-error p {
+    margin: 0;
+
+    color: #667085;
+  }
+
+
+  /* =====================================
+     11. FULL HEIGHT STICKY SIDEBAR
+
+     Equal top and bottom gap.
+     Sidebar holds during PDF scrolling.
+     Automatically releases before footer.
+  ===================================== */
+
+  .resume-sidebar {
+
+    --sticky-gap: 20px;
+
+    position: sticky;
+
+    top: var(--sticky-gap);
+
+    align-self: start;
+
+    width: 100%;
+    min-width: 0;
+
+    height: calc(
+      100vh - var(--sticky-gap) * 2
+    );
+
+    height: calc(
+      100dvh - var(--sticky-gap) * 2
+    );
+
+    max-height: calc(
+      100dvh - var(--sticky-gap) * 2
+    );
+
+    padding:
+      40px
+      clamp(22px, 2.5vw, 36px);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    border: 1px solid #e4e7ec;
+
+    border-radius: 35px;
+
+    background: #ffffff;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+      #d0d5dd transparent;
+
+    z-index: 5;
+
+  }
+
+
+  /* Sidebar heading */
+
+  .resume-sidebar h2 {
+    margin: 0;
+
+    color: #344054;
+
+    font-size: 30px;
+
+    font-weight: 500;
+
+    line-height: 1.3;
+
+    letter-spacing: -.02em;
+
+    flex-shrink: 0;
+  }
+
+
+  /* =====================================
+     12. EVENLY DISTRIBUTED PROFILE ROWS
+
+     Automatically fills available height.
+     Removes unused space below sidebar.
+  ===================================== */
+
+  .resume-facts {
+
+    flex: 1 0 auto;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+  }
+
+  .resume-fact {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    flex-shrink: 0;
+
+  }
+
+
+  /* Profile icons */
+
+  .fact-icon {
+
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+
+    place-items: center;
+
+    border-radius: 50%;
+
+    background: #ffead5;
+    color: #fd853a;
+
+    flex-shrink: 0;
+
+  }
+
+  .fact-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+
+  /* Profile information */
+
+  .fact-content {
+
+    min-width: 0;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+  }
+
+  .fact-content > span {
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 20px;
+
+    color: #667085;
+
+  }
+
+  .fact-content p,
+  .fact-content a {
+
+    margin: 0;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    color: #344054;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color 200ms ease;
+
+  }
+
+  .fact-content a:hover {
+    color: #a8440a;
+  }
+
+
+  /* =====================================
+     13. BOTTOM ALIGNED BUTTONS
+
+     Buttons always remain at bottom
+     of the full height sidebar.
+  ===================================== */
+
+  .sidebar-bottom {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    margin-top: auto;
+
+    flex-shrink: 0;
+
+  }
+
+  .sidebar-divider {
+
+    width: 100%;
+
+    height: 1px;
+
+    background: #e4e7ec;
+
+    flex-shrink: 0;
+
+  }
+
+  .sidebar-actions {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+  }
+
+  .sidebar-actions .resume-button {
+
+    width: 100%;
+
+    min-height: 64px;
+
+    padding-left: 18px;
+    padding-right: 18px;
+
+  }
+
+
+  /* =====================================
+     14. SMALL DESKTOP WIDTH
+  ===================================== */
+
+  @media (min-width: 1101px)
+  and (max-width: 1350px) {
+
+    .resume-intro {
+      gap: 24px;
+    }
+
+    .intro-actions {
+      gap: 12px;
+    }
+
+    .resume-button {
+
+      padding: 14px 24px;
+
+      min-height: 58px;
+
+    }
+
+    .resume-sidebar {
+
+      padding-left: 24px;
+      padding-right: 24px;
+
+    }
+
+    .resume-sidebar h2 {
+      font-size: 28px;
+    }
+
+  }
+
+
+  /* =====================================
+     15. LAPTOP HEIGHT OPTIMIZATION
+
+     Full viewport height.
+     No unnecessary bottom empty space.
+  ===================================== */
+
+  @media (min-width: 1101px)
+  and (max-height: 900px) {
+
+    .resume-sidebar {
+
+      --sticky-gap: 20px;
+
+      padding-top: 28px;
+      padding-bottom: 28px;
+
+      gap: 20px;
+
+    }
+
+    .resume-sidebar h2 {
+      font-size: 28px;
+    }
+
+    .resume-facts {
+      gap: 14px;
+    }
+
+    .resume-fact {
+      gap: 14px;
+    }
+
+    .fact-icon {
+
+      width: 42px;
+      height: 42px;
+
+    }
+
+    .sidebar-bottom {
+      gap: 18px;
+    }
+
+    .sidebar-actions {
+      gap: 12px;
+    }
+
+    .sidebar-actions .resume-button {
+
+      min-height: 54px;
+
+      padding-top: 12px;
+      padding-bottom: 12px;
+
+      font-size: 17px;
+
+    }
+
+  }
+
+
+  /* =====================================
+     16. SHORT LAPTOP VIEWPORT
+
+     Automatically compact the content
+     without changing the overall height.
+  ===================================== */
+
+  @media (min-width: 1101px)
+  and (max-height: 740px) {
+
+    .resume-sidebar {
+
+      padding-top: 24px;
+      padding-bottom: 24px;
+
+      gap: 16px;
+
+    }
+
+    .resume-sidebar h2 {
+      font-size: 26px;
+    }
+
+    .resume-facts {
+      gap: 10px;
+    }
+
+    .resume-fact {
+      gap: 12px;
+    }
+
+    .fact-icon {
+
+      width: 38px;
+      height: 38px;
+
+    }
+
+    .fact-icon svg {
+
+      width: 18px;
+      height: 18px;
+
+    }
+
+    .fact-content > span {
+
+      font-size: 13px;
+
+      line-height: 18px;
+
+    }
+
+    .fact-content p,
+    .fact-content a {
+
+      font-size: 15px;
+
+      line-height: 1.4;
+
+    }
+
+    .sidebar-bottom {
+      gap: 16px;
+    }
+
+    .sidebar-actions {
+      gap: 10px;
+    }
+
+    .sidebar-actions .resume-button {
+
+      min-height: 48px;
+
+      padding-top: 10px;
+      padding-bottom: 10px;
+
+      font-size: 16px;
+
+    }
+
+  }
+
+
+  /* =====================================
+     17. TABLET RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 1100px) {
+
+    .resume-intro {
+
+      flex-direction: column;
+
+      align-items: flex-start;
+
+      gap: 24px;
+
+      padding-bottom: 40px;
+
+    }
+
+    .resume-layout {
+
+      grid-template-columns:
+        minmax(0, 1fr);
+
+    }
+
+    .resume-stage {
+
+      max-width: 856px;
+
+      width: 100%;
+
+      margin: 0 auto;
+
+      border-radius: 35px;
+
+    }
+
+    /* Disable sticky on tablet */
+
+    .resume-sidebar {
+
+      position: static;
+
+      top: auto;
+
+      height: auto;
+      max-height: none;
+
+      overflow: visible;
+
+      padding: 32px;
+
+      gap: 24px;
+
+    }
+
+    .resume-facts {
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 24px;
+
+    }
+
+    .sidebar-bottom {
+      margin-top: 0;
+    }
+
+    .sidebar-actions {
+      flex-direction: row;
+    }
+
+    .sidebar-actions .resume-button {
+
+      flex: 1;
+
+      min-width: 0;
+
+    }
+
+    .resume-page {
+      padding-bottom: 80px;
+    }
+
+  }
+
+
+  /* =====================================
+     18. MOBILE RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 680px) {
+
+    .resume-header {
+      padding: 18px 14px 0;
+    }
+
+    .resume-header nav {
+
+      height: 54px;
+
+      padding: 5px;
+
+      gap: 2px;
+
+    }
+
+    .resume-header nav a {
+      font-size: 12px;
+    }
+
+    .resume-page {
+
+      width: calc(100% - 40px);
+
+      padding-bottom: 48px;
+
+    }
+
+    .resume-intro {
+
+      padding-top: 40px;
+
+      padding-bottom: 32px;
+
+    }
+
+    .intro-content h1 {
+
+      font-size: 44px;
+
+      margin-bottom: 16px;
+
+    }
+
+    .intro-content p {
+      font-size: 16px;
+    }
+
+    .intro-actions {
+
+      width: 100%;
+
+      gap: 10px;
+
+      flex-shrink: 1;
+
+    }
+
+    .resume-button {
+
+      flex: 1;
+
+      min-height: 52px;
+
+      padding: 12px 16px;
+
+      font-size: 15px;
+
+    }
+
+    .resume-button svg {
+
+      width: 20px;
+
+      height: 20px;
+
+    }
+
+    .resume-button .talk-arrow {
+
+      width: 24px;
+
+      height: 24px;
+
+    }
+
+    .resume-stage {
+
+      padding: 12px;
+
+      border-radius: 24px;
+
+    }
+
+    .pdf-pages {
+      gap: 12px;
+    }
+
+    .pdf-pages :global(.pdf-sheet) {
+      border-radius: 6px;
+    }
+
+    .resume-sidebar {
+
+      position: static;
+
+      height: auto;
+
+      max-height: none;
+
+      overflow: visible;
+
+      padding: 24px;
+
+      border-radius: 24px;
+
+      gap: 24px;
+
+    }
+
+    .resume-sidebar h2 {
+      font-size: 28px;
+    }
+
+    .resume-facts {
+
+      grid-template-columns: 1fr;
+
+      gap: 20px;
+
+    }
+
+    .sidebar-bottom {
+      gap: 20px;
+    }
+
+    .sidebar-actions {
+      flex-direction: column;
+    }
+
+    .sidebar-actions .resume-button {
+      min-height: 52px;
+    }
+
+  }
+
+
+  /* =====================================
+     19. ACCESSIBILITY
+  ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .resume-button,
+    .resume-button svg {
+
+      transition: none;
+
+    }
+
+    .resume-button:hover,
+    .resume-button:active,
+    .resume-button:hover svg {
+
+      transform: none;
+
+    }
+
+    .loading-spinner {
+
+      animation: none;
+
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  /* =====================================
+     01. PDF.JS DOCUMENT RENDERING
+  ===================================== */
+
+  import * as pdfjsLib from "pdfjs-dist";
+  import { getWebsiteContent } from "../lib/websiteContent";
+  import { publicWebsiteMedia } from "../lib/websiteMedia";
+  import { supabase } from "../lib/supabase";
+
+  import workerUrl
+    from "pdfjs-dist/build/pdf.worker.min.mjs?url";
+
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    workerUrl;
+
+
+  
+
+  async function applyResumeCMS(viewer: HTMLElement) {
+
+    const preview = new URLSearchParams(
+      window.location.search
+    ).get("cms-preview") === "draft";
+
+    function notice(message: string) {
+
+      if (!preview) return;
+
+      const bar = document.createElement("div");
+
+      Object.assign(bar.style, {
+        position: "fixed",
+        top: "12px",
+        right: "12px",
+        zIndex: "9999",
+        background: "#171717",
+        color: "#ffffff",
+        padding: "12px 16px",
+        borderRadius: "8px",
+        fontSize: "12px"
+      });
+
+      bar.textContent = message + "  ";
+
+      const exit = document.createElement("a");
+      exit.href = "/resume/";
+      exit.textContent = "Exit preview";
+      exit.style.color = "#fd853a";
+
+      bar.append(exit);
+      document.body.append(bar);
+
+    }
+
+    try {
+
+      const result = await getWebsiteContent();
+
+      if (
+        result.mode === "published" &&
+        result.version === null
+      ) return;
+
+      const resume = result.content.resume?.find(
+        item => item.item_key === "main-draft"
+      )?.content || {};
+
+      const profile = result.content.profile?.find(
+        item => item.item_key === "main-draft"
+      )?.content || {};
+
+      const settings = result.content.settings?.find(
+        item => item.item_key === "main-draft"
+      )?.content || {};
+
+      const text = (input: unknown) =>
+        typeof input === "string" ? input.trim() : "";
+
+      const allowDownload =
+        resume.allow_download !== false &&
+        settings.enable_resume_download !== false;
+
+      let pdfUrl = viewer.dataset.pdfUrl || "";
+      let originalUrl = viewer.dataset.originalUrl || "";
+      let downloadUrl = originalUrl;
+
+      const firstDownload =
+        document.querySelector<HTMLAnchorElement>(
+          ".resume-page a[download]"
+        );
+
+      let fileName =
+        firstDownload?.download || "Resume.pdf";
+
+      let format = "PDF";
+
+      async function sign(
+        path: string,
+        downloadName?: string
+      ) {
+
+        const { data, error } = await supabase
+          .storage
+          .from("portfolio-drafts")
+          .createSignedUrl(
+            path,
+            900,
+            downloadName
+              ? { download: downloadName }
+              : undefined
+          );
+
+        if (error) throw error;
+
+        if (!data?.signedUrl) {
+          throw new Error("Resume URL unavailable.");
+        }
+
+        return data.signedUrl;
+
+      }
+
+      // Private files are loaded only in admin preview.
+
+      if (result.mode === "draft") {
+
+        const originalPath =
+          text(resume.original_path);
+
+        const previewPath =
+          text(resume.preview_path);
+
+        if (originalPath) {
+
+          fileName =
+            text(resume.file_name) ||
+            originalPath.split("/").pop() ||
+            "Resume.pdf";
+
+          format = (
+            originalPath.split(".").pop() || "pdf"
+          ).toUpperCase();
+
+          originalUrl = await sign(originalPath);
+
+          downloadUrl = allowDownload
+            ? await sign(originalPath, fileName)
+            : "";
+
+          pdfUrl = previewPath
+            ? previewPath === originalPath
+              ? originalUrl
+              : await sign(previewPath)
+            : format === "PDF"
+              ? originalUrl
+              : "";
+
+          viewer.dataset.fileSize = "";
+
+        } else if (previewPath) {
+
+          pdfUrl = await sign(previewPath);
+
+        }
+
+      }
+
+      
+      // Public mode only reads the published release.
+
+      if (result.mode === "published") {
+
+        const publishedOriginal = publicWebsiteMedia(
+          result.media.resume_original_url,
+          "portfolio-documents"
+        );
+
+        const publishedPreview = publicWebsiteMedia(
+          result.media.resume_preview_url,
+          "portfolio-documents"
+        );
+
+        if (publishedOriginal) {
+
+          originalUrl = publishedOriginal;
+
+          format = (
+            text(result.media.resume_format) ||
+            "PDF"
+          ).toUpperCase();
+
+          fileName =
+            text(resume.file_name) ||
+            `Resume.${format.toLowerCase()}`;
+
+          const url = new URL(publishedOriginal);
+
+          url.searchParams.set(
+            "download",
+            fileName.replace(/[\\/\r\n]/g, "_")
+          );
+
+          downloadUrl = url.href;
+
+          pdfUrl = publishedPreview ||
+            (format === "PDF" ? publishedOriginal : "");
+
+          viewer.dataset.fileSize = "";
+
+        } else if (publishedPreview) {
+
+          pdfUrl = publishedPreview;
+          viewer.dataset.fileSize = "";
+
+        }
+
+      }
+
+      if (!viewer.isConnected) return;
+
+      viewer.dataset.pdfUrl = pdfUrl;
+      viewer.dataset.originalUrl = originalUrl;
+
+      // Resume heading: keep the existing accent style.
+
+      const heading = document.getElementById(
+        "resume-title"
+      );
+
+      const headingText = text(resume.heading);
+
+      if (heading && headingText) {
+
+        const words = headingText.split(/\s+/);
+        const accent = document.createElement("span");
+
+        accent.textContent = words.pop() || "";
+
+        heading.replaceChildren(
+          document.createTextNode(
+            words.length ? words.join(" ") + " " : ""
+          ),
+          accent
+        );
+
+      }
+
+      // Update description without removing metadata.
+
+      const intro = document.querySelector(
+        ".intro-content p"
+      );
+
+      const description = text(resume.description);
+
+      if (intro && description) {
+
+        const firstText = Array.from(
+          intro.childNodes
+        ).find(node =>
+          node.nodeType === Node.TEXT_NODE &&
+          Boolean(node.textContent?.trim())
+        );
+
+        if (firstText) {
+          firstText.textContent = description;
+        }
+
+      }
+
+      const metadata = document.getElementById(
+        "resume-meta"
+      );
+
+      const updated = text(resume.updated);
+
+      if (metadata) {
+
+        metadata.textContent = [
+          updated ? `Updated ${updated}` : "",
+          format
+        ].filter(Boolean).join(" · ");
+
+      }
+
+      // Update view and download links.
+
+      document.querySelectorAll<HTMLAnchorElement>(
+        ".resume-page a[download]"
+      ).forEach(link => {
+
+        link.hidden = !allowDownload;
+
+        if (!allowDownload) {
+          link.removeAttribute("href");
+          return;
+        }
+
+        link.href = downloadUrl;
+        link.download = fileName;
+        link.referrerPolicy = "no-referrer";
+
+        const label = Array.from(
+          link.childNodes
+        ).find(node =>
+          node.nodeType === Node.TEXT_NODE &&
+          Boolean(node.textContent?.trim())
+        );
+
+        if (label) {
+          label.textContent = `Download ${format} `;
+        }
+
+      });
+
+      const viewButton =
+        document.querySelector<HTMLAnchorElement>(
+          ".intro-actions .secondary-button"
+        );
+
+      if (viewButton) {
+
+        viewButton.hidden = !pdfUrl;
+
+        if (pdfUrl) {
+          viewButton.href = pdfUrl;
+          viewButton.referrerPolicy = "no-referrer";
+        } else {
+          viewButton.removeAttribute("href");
+        }
+
+      }
+
+      const fallback =
+        viewer.querySelector<HTMLAnchorElement>(
+          "[data-pdf-error] a"
+        );
+
+      if (fallback) {
+
+        const fallbackUrl =
+          pdfUrl || (allowDownload ? downloadUrl : "");
+
+        fallback.hidden = !fallbackUrl;
+
+        if (fallbackUrl) {
+          fallback.href = fallbackUrl;
+          fallback.referrerPolicy = "no-referrer";
+        } else {
+          fallback.removeAttribute("href");
+        }
+
+      }
+
+      // Update At a glance sidebar.
+
+      const role = [
+        text(profile.role),
+        text(profile.company)
+      ].filter(Boolean).join(", ");
+
+      const facts: Record<string, string> = {
+        "Current role": role,
+        "Experience": text(profile.experience),
+        "Location": text(profile.location),
+        "Email": text(profile.email),
+        "Phone": text(profile.phone),
+        "LinkedIn": text(profile.linkedin)
+      };
+
+      document.querySelectorAll(
+        ".resume-fact .fact-content"
+      ).forEach(row => {
+
+        const label =
+          row.querySelector("span")?.textContent?.trim();
+
+        if (!label || !facts[label]) return;
+
+        const value =
+          row.querySelector<HTMLElement>("a, p");
+
+        if (!value) return;
+
+        const updatedValue = facts[label];
+
+        value.textContent = updatedValue;
+
+        if (value instanceof HTMLAnchorElement) {
+
+          if (label === "Email") {
+
+            value.href = "mailto:" + updatedValue;
+
+          } else if (label === "Phone") {
+
+            value.href = "tel:" +
+              updatedValue.replace(/[^\d+]/g, "");
+
+          } else if (label === "LinkedIn") {
+
+            try {
+
+              const url = new URL(
+                updatedValue.startsWith("https://")
+                  ? updatedValue
+                  : "https://" + updatedValue
+              );
+
+              if (
+                url.protocol === "https:" &&
+                (
+                  url.hostname === "linkedin.com" ||
+                  url.hostname.endsWith(".linkedin.com")
+                )
+              ) {
+                value.href = url.href;
+              } else {
+                value.removeAttribute("href");
+              }
+
+            } catch {
+              value.removeAttribute("href");
+            }
+
+          }
+
+        }
+
+      });
+
+      notice("Draft preview - Resume");
+
+    } catch (error) {
+
+      console.warn("Resume CMS unavailable", error);
+
+      notice(
+        "Draft preview unavailable - original resume shown"
+      );
+
+    }
+
+  }
+
+
+  async function renderResume() {
+
+    const viewer =
+      document.querySelector<HTMLElement>(
+        "[data-resume-viewer]"
+      );
+
+    if (!viewer) return;
+
+    if (viewer.dataset.initialized) return;
+
+    viewer.dataset.initialized = "true";
+
+
+    const pages =
+      viewer.querySelector<HTMLElement>(
+        "[data-pdf-pages]"
+      );
+
+    const errorState =
+      viewer.querySelector<HTMLElement>(
+        "[data-pdf-error]"
+      );
+
+    if (!pages || !errorState) return;
+
+
+    await applyResumeCMS(viewer);
+
+    if (!viewer.isConnected) return;
+
+    const pdfUrl = viewer.dataset.pdfUrl;
+
+
+    /* No uploaded preview document */
+
+    if (!pdfUrl) {
+
+      pages.replaceChildren();
+
+      pages.setAttribute(
+        "aria-busy",
+        "false"
+      );
+
+      errorState.hidden = false;
+
+      return;
+
+    }
+
+
+    let disposed = false;
+
+    let loadingTask:
+      ReturnType<typeof pdfjsLib.getDocument>
+      | undefined;
+
+
+    try {
+
+      /* Load uploaded PDF */
+
+      loadingTask = pdfjsLib.getDocument({
+
+        url: pdfUrl,
+
+        isEvalSupported: false,
+
+        useSystemFonts: true
+
+      });
+
+
+      document.addEventListener(
+
+        "astro:before-swap",
+
+        () => {
+
+          disposed = true;
+
+          if (loadingTask) {
+
+            void loadingTask.destroy()
+              .catch(() => {});
+
+          }
+
+        },
+
+        { once: true }
+
+      );
+
+
+      const pdf = await loadingTask.promise;
+
+      const fragment =
+        document.createDocumentFragment();
+
+
+      /* ===================================
+         02. RENDER EVERY PDF PAGE
+      ==================================== */
+
+      for (
+
+        let pageNumber = 1;
+
+        pageNumber <= pdf.numPages;
+
+        pageNumber++
+
+      ) {
+
+        if (disposed || !viewer.isConnected) {
+          return;
+        }
+
+
+        const page =
+          await pdf.getPage(pageNumber);
+
+
+        const baseViewport =
+          page.getViewport({
+            scale: 1
+          });
+
+
+        /* High resolution rendering */
+
+        const renderScale = Math.min(
+
+          2.8,
+
+          1800 / baseViewport.width,
+
+          2600 / baseViewport.height
+
+        );
+
+
+        const viewport =
+          page.getViewport({
+
+            scale: renderScale
+
+          });
+
+
+        /* Create PDF sheet */
+
+        const sheet =
+          document.createElement("div");
+
+        sheet.className = "pdf-sheet";
+
+
+        const canvas =
+          document.createElement("canvas");
+
+
+        const context =
+          canvas.getContext("2d");
+
+
+        if (!context) {
+
+          throw new Error(
+            "Canvas rendering unavailable"
+          );
+
+        }
+
+
+        canvas.width =
+          Math.ceil(viewport.width);
+
+        canvas.height =
+          Math.ceil(viewport.height);
+
+
+        canvas.setAttribute(
+          "role",
+          "img"
+        );
+
+        canvas.setAttribute(
+
+          "aria-label",
+
+          `Resume document, page ${pageNumber} of ${pdf.numPages}`
+
+        );
+
+
+        await page.render({
+
+          canvas,
+
+          canvasContext: context,
+
+          viewport,
+
+          background: "#ffffff"
+
+        }).promise;
+
+
+        sheet.appendChild(canvas);
+
+        fragment.appendChild(sheet);
+
+        page.cleanup();
+
+      }
+
+
+      /* Display all completed pages */
+
+      if (disposed || !viewer.isConnected) {
+        return;
+      }
+
+
+      pages.replaceChildren(fragment);
+
+      pages.setAttribute(
+        "aria-busy",
+        "false"
+      );
+
+      errorState.hidden = true;
+
+
+      /* ===================================
+         03. AUTOMATIC FILE SIZE
+      ==================================== */
+
+      if (
+
+        !viewer.dataset.fileSize &&
+
+        viewer.dataset.pdfUrl ===
+          viewer.dataset.originalUrl
+
+      ) {
+
+        try {
+
+          const info =
+            await pdf.getDownloadInfo();
+
+
+          const fileSize =
+            document.getElementById(
+              "resume-file-size"
+            );
+
+
+          if (fileSize && !disposed) {
+
+            const kilobytes = Math.max(
+
+              1,
+
+              Math.round(info.length / 1024)
+
+            );
+
+
+            fileSize.textContent =
+              ` · ${kilobytes} KB`;
+
+          }
+
+        } catch {
+
+          /* File size is optional */
+
+        }
+
+      }
+
+    } catch (error) {
+
+      if (disposed || !viewer.isConnected) {
+        return;
+      }
+
+
+      console.error(
+
+        "Resume rendering failed:",
+
+        error
+
+      );
+
+
+      pages.replaceChildren();
+
+      pages.setAttribute(
+        "aria-busy",
+        "false"
+      );
+
+      errorState.hidden = false;
+
+    } finally {
+
+      if (loadingTask && !disposed) {
+
+        await loadingTask.destroy()
+          .catch(() => {});
+
+      }
+
+    }
+
+  }
+
+
+  renderResume();
+
+
+  document.addEventListener(
+
+    "astro:page-load",
+
+    renderResume
+
+  );
+
+</script>
+
+<style>
+  .resume-page a[hidden] {
+    display: none !important;
+  }
+</style>

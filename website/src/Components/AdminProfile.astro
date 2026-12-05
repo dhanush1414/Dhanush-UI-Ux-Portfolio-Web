@@ -1,0 +1,864 @@
+
+---
+const fields = [
+  { name: "full_name", label: "Full name", value: "Dhanush S" },
+  { name: "designation", label: "Designation", value: "Product Designer" },
+  { name: "experience", label: "Experience", value: "1.5 Years" },
+  { name: "location", label: "Location", value: "Chennai, Tamil Nadu, India" },
+  { name: "company", label: "Current company", value: "NMW Internet Technologies" },
+  { name: "role", label: "Current role", value: "UI/Growth Designer" }
+];
+
+const socials = [
+  { name: "email", label: "Email address", type: "email" },
+  { name: "phone", label: "Phone number", type: "tel" },
+  { name: "linkedin", label: "LinkedIn URL", type: "url" },
+  { name: "behance", label: "Behance URL", type: "url" },
+  { name: "dribbble", label: "Dribbble URL", type: "url" },
+  { name: "instagram", label: "Instagram URL", type: "url" }
+];
+---
+
+<section id="admin-profile" class="dashboard-content" hidden>
+
+  <form id="profile-form">
+
+    <div class="page-heading">
+      <div>
+        <h1>Profile</h1>
+        <p>Manage your personal information and website content.</p>
+      </div>
+
+      <button
+        id="profile-save"
+        class="button pf-primary"
+        type="submit"
+        disabled
+      >
+        Save draft
+      </button>
+    </div>
+
+    <div id="profile-message" role="status" hidden></div>
+
+    <fieldset id="profile-fields" disabled>
+
+      <!-- PERSONAL INFORMATION -->
+
+      <section class="panel pf-panel">
+
+        <div class="panel-heading">
+          <h2>Personal information</h2>
+        </div>
+
+        <div class="pf-body">
+
+          <div class="pf-image-row">
+
+            <img
+              id="profile-preview"
+              src="/Images/Demo%20Profile%20Image.png"
+              alt="Profile image preview"
+            />
+
+            <div class="pf-image-details">
+
+              <label for="profile-image">
+                Profile image
+              </label>
+
+              <select id="profile-image" name="portrait_path">
+                <option value="">
+                  Existing website image
+                </option>
+              </select>
+
+              <button
+                type="button"
+                id="profile-media"
+                class="button secondary"
+              >
+                Open Media Library
+              </button>
+
+              <p class="muted">
+                Upload your portrait in Media Library
+                and select it here.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="pf-grid">
+
+            {fields.map(field => (
+              <label>
+                {field.label}
+                <input
+                  name={field.name}
+                  value={field.value}
+                  maxlength="200"
+                  required={["full_name", "designation"].includes(field.name)}
+                />
+              </label>
+            ))}
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- HERO SECTION -->
+
+      <section class="panel pf-panel">
+
+        <div class="panel-heading">
+          <h2>Home — Hero section</h2>
+        </div>
+
+        <div class="pf-body pf-grid">
+
+          <label>
+            Greeting
+            <input name="greeting" value="Hello!" />
+          </label>
+
+          <label>
+            Hero display name
+            <input name="hero_name" value="Dhanush" />
+          </label>
+
+          <label class="pf-full">
+            Hero designation
+            <input
+              name="hero_designation"
+              value="Product Designer"
+            />
+          </label>
+
+          <label class="pf-full">
+            Introduction
+            <textarea name="introduction" rows="4">I design intuitive and visually engaging digital experiences that make complex interactions feel simple and effortless.</textarea>
+          </label>
+
+          <label>
+            Experience counter
+            <input
+              name="experience_counter"
+              value="1.5 Years"
+            />
+          </label>
+
+          <label>
+            Experience label
+            <input
+              name="experience_label"
+              value="Experience"
+            />
+          </label>
+
+        </div>
+
+      </section>
+
+
+      <!-- ABOUT PAGE -->
+
+      <section class="panel pf-panel">
+
+        <div class="panel-heading">
+          <h2>About me</h2>
+        </div>
+
+        <div class="pf-body pf-grid">
+
+          <label class="pf-full">
+            About heading
+            <input name="about_heading" value="About me" />
+          </label>
+
+          <label class="pf-full">
+            Professional biography
+            <textarea name="biography" rows="6">I'm Dhanush S, a UI/UX Designer in Chennai with 1.5 years of experience designing web and mobile products. I turn business requirements into clear user flows, wireframes, interactive prototypes and responsive interfaces.</textarea>
+          </label>
+
+          <label class="pf-full">
+            Additional description
+            <textarea name="about_description" rows="4">I work closely with developers, and a working knowledge of HTML and CSS helps me keep designs practical to build.</textarea>
+          </label>
+
+        </div>
+
+      </section>
+
+
+      <!-- CONTACT & SOCIAL LINKS -->
+
+      <section class="panel pf-panel">
+
+        <div class="panel-heading">
+          <h2>Contact & social links</h2>
+        </div>
+
+        <div class="pf-body pf-grid">
+
+          {socials.map(field => (
+            <label>
+              {field.label}
+              <input
+                name={field.name}
+                type={field.type}
+                placeholder={`Enter ${field.label.toLowerCase()}`}
+              />
+            </label>
+          ))}
+
+        </div>
+
+      </section>
+
+    </fieldset>
+
+    <div class="pf-notice">
+      Changes are saved privately as a draft.
+      Your public website will remain unchanged until
+      publishing is integrated.
+    </div>
+
+    <div class="pf-footer">
+
+      <button
+        id="profile-reload"
+        class="button secondary"
+        type="button"
+      >
+        Reload saved details
+      </button>
+
+      <button
+        id="profile-save-bottom"
+        class="button pf-primary"
+        type="submit"
+        disabled
+      >
+        Save draft
+      </button>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<style is:global>
+
+  #admin-profile .pf-primary {
+    background: #fd853a;
+    color: #182230;
+    font-weight: 600;
+    border: 0;
+  }
+
+  #admin-profile .pf-primary:hover {
+    background: #f47527;
+  }
+
+  #admin-profile button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  #profile-fields {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .pf-panel {
+    margin-bottom: 24px;
+  }
+
+  .pf-body {
+    padding: 24px;
+  }
+
+  .pf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .pf-full {
+    grid-column: 1 / -1;
+  }
+
+  #admin-profile label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #344054;
+  }
+
+  #admin-profile input,
+  #admin-profile textarea,
+  #admin-profile select {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 13px;
+    color: #182230;
+    background: #fff;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+  }
+
+  #admin-profile textarea {
+    resize: vertical;
+    line-height: 1.7;
+  }
+
+  #admin-profile input:focus,
+  #admin-profile textarea:focus,
+  #admin-profile select:focus {
+    outline: 2px solid #fd853a;
+    outline-offset: 1px;
+  }
+
+  .pf-image-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+
+  #profile-preview {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: #fff0e5;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  .pf-image-details {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+  }
+
+  .pf-image-details select {
+    margin: 10px 0;
+  }
+
+  .pf-image-details p {
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  #profile-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    color: #067647;
+    background: #ecfdf3;
+    overflow-wrap: anywhere;
+  }
+
+  #profile-message.error {
+    color: #b42318;
+    background: #fff1f0;
+  }
+
+  .pf-notice {
+    background: #fff7ed;
+    color: #92400e;
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .pf-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 680px) {
+
+    .pf-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pf-body {
+      padding: 16px;
+    }
+
+    .pf-image-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pf-image-details {
+      width: 100%;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  const section = get("admin-profile");
+
+  const form =
+    get<HTMLFormElement>("profile-form");
+
+  const fields =
+    get<HTMLFieldSetElement>("profile-fields");
+
+  const image =
+    get<HTMLImageElement>("profile-preview");
+
+  const imageSelect =
+    get<HTMLSelectElement>("profile-image");
+
+  const reload =
+    get<HTMLButtonElement>("profile-reload");
+
+  const saveButtons = [
+    get<HTMLButtonElement>("profile-save"),
+    get<HTMLButtonElement>("profile-save-bottom")
+  ];
+
+  const fallbackImage =
+    "/Images/Demo%20Profile%20Image.png";
+
+  const ITEM_KEY = "main-draft";
+
+  let loaded = false;
+  let busy = false;
+  let dirty = false;
+  let previewRequest = 0;
+
+  function notify(message: string, error = false) {
+
+    const box = get("profile-message");
+
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+
+  }
+
+  function errorText(error: unknown) {
+
+    if (
+      typeof error === "object" &&
+      error !== null &&
+      "message" in error
+    ) {
+      return String(error.message);
+    }
+
+    return "Something went wrong. Please try again.";
+
+  }
+
+  function setBusy(value: boolean) {
+
+    busy = value;
+
+    fields.disabled = value || !loaded;
+    reload.disabled = value;
+
+    saveButtons.forEach(button => {
+
+      button.disabled = value || !loaded;
+
+    });
+
+  }
+
+
+  /* OPEN PROFILE */
+
+  async function openProfile() {
+
+    document.querySelectorAll<HTMLElement>(
+      ".workspace > .dashboard-content"
+    ).forEach(panel => {
+
+      panel.hidden = true;
+
+    });
+
+    section.hidden = false;
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+
+      });
+
+    const nav = document.querySelector(
+      ".nav-item[data-open-profile]"
+    );
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb =
+      document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent = "Portfolio / Profile";
+    }
+
+    get("admin-app").classList.remove("mobile-open");
+    get("sidebar-overlay").hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+
+      get("sidebar").setAttribute("inert", "");
+
+      get("toggle-sidebar").setAttribute(
+        "aria-expanded", "false"
+      );
+
+    }
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+
+    if (busy) return;
+
+    if (!dirty) {
+      await loadProfile();
+    } else {
+      try {
+        await loadImages(imageSelect.value);
+      } catch (error) {
+        notify(errorText(error), true);
+      }
+    }
+
+  }
+
+
+  /* LOAD PRIVATE PROFILE IMAGES */
+
+  async function loadImages(selected = "") {
+
+    const { data, error } = await supabase
+      .from("cms_media")
+      .select("file_name, file_path")
+      .eq("bucket", "portfolio-drafts")
+      .like("mime_type", "image/%")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    imageSelect.replaceChildren(
+      new Option("Existing website image", "")
+    );
+
+    for (const file of data || []) {
+
+      imageSelect.add(
+        new Option(file.file_name, file.file_path)
+      );
+
+    }
+
+    if (
+      selected &&
+      !Array.from(imageSelect.options)
+        .some(option => option.value === selected)
+    ) {
+
+      imageSelect.add(
+        new Option("Previously selected image", selected)
+      );
+
+    }
+
+    imageSelect.value = selected;
+
+    await updatePreview();
+
+  }
+
+
+  /* IMAGE PREVIEW */
+
+  async function updatePreview() {
+
+    const request = ++previewRequest;
+
+    const path = imageSelect.value;
+
+    image.src = fallbackImage;
+
+    if (!path) return;
+
+    try {
+
+      const { data, error } = await supabase.storage
+        .from("portfolio-drafts")
+        .createSignedUrl(path, 300);
+
+      if (request !== previewRequest) return;
+
+      if (error) throw error;
+
+      image.src = data.signedUrl;
+
+    } catch {
+
+      if (request === previewRequest) {
+        notify("Unable to preview the selected image.", true);
+      }
+
+    }
+
+  }
+
+  image.addEventListener("error", () => {
+
+    if (!image.src.endsWith(fallbackImage)) {
+      image.src = fallbackImage;
+    }
+
+  });
+
+
+  /* LOAD SAVED PROFILE */
+
+  async function loadProfile() {
+
+    if (busy) return;
+
+    loaded = false;
+    setBusy(true);
+
+    get("profile-message").hidden = true;
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_content")
+        .select("content")
+        .eq("section", "profile")
+        .eq("item_key", ITEM_KEY)
+        .eq("status", "draft")
+        .maybeSingle();
+
+      if (error) throw error;
+
+      form.reset();
+
+      const content = data?.content || {};
+
+      for (const [key, value] of Object.entries(content)) {
+
+        if (key === "portrait_path") continue;
+
+        const field = form.elements.namedItem(key);
+
+        if (
+          field instanceof HTMLInputElement ||
+          field instanceof HTMLTextAreaElement
+        ) {
+          field.value = String(value ?? "");
+        }
+
+      }
+
+      await loadImages(
+        String(content.portrait_path || "")
+      );
+
+      loaded = true;
+      dirty = false;
+
+    } catch (error) {
+
+      notify(errorText(error), true);
+
+    } finally {
+
+      setBusy(false);
+
+    }
+
+  }
+
+
+  /* SAVE PROFILE DRAFT */
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (busy || !loaded) return;
+
+    const content = Object.fromEntries(
+      new FormData(form)
+    );
+
+    if (
+      !String(content.full_name || "").trim() ||
+      !String(content.designation || "").trim()
+    ) {
+
+      notify("Name and designation are required.", true);
+      return;
+
+    }
+
+    setBusy(true);
+
+    saveButtons.forEach(button => {
+      button.textContent = "Saving...";
+    });
+
+    try {
+
+      const { error } = await supabase
+        .from("cms_content")
+        .upsert({
+
+          section: "profile",
+          item_key: ITEM_KEY,
+          title: "Profile and hero settings",
+          content,
+          status: "draft",
+          sort_order: 0
+
+        }, {
+          onConflict: "section,item_key"
+        })
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      dirty = false;
+
+      notify("Profile draft saved successfully.");
+
+    } catch (error) {
+
+      notify(errorText(error), true);
+
+    } finally {
+
+      saveButtons.forEach(button => {
+        button.textContent = "Save draft";
+      });
+
+      setBusy(false);
+
+    }
+
+  });
+
+
+  /* FORM INTERACTIONS */
+
+  form.addEventListener("input", () => {
+
+    dirty = true;
+
+  });
+
+  imageSelect.addEventListener("change", () => {
+
+    dirty = true;
+    void updatePreview();
+
+  });
+
+  reload.onclick = () => {
+
+    if (
+      dirty &&
+      !confirm("Discard unsaved profile changes?")
+    ) return;
+
+    void loadProfile();
+
+  };
+
+  get("profile-media").onclick = () => {
+
+    document.querySelector<HTMLButtonElement>(
+      ".nav-item[data-open-media]"
+    )?.click();
+
+  };
+
+
+  /* NAVIGATION */
+
+  document.querySelectorAll("[data-open-profile]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+        void openProfile();
+      });
+
+    });
+
+  document.querySelectorAll(
+    "[data-open-projects], " +
+    "[data-open-case-studies], " +
+    "[data-open-media]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      section.hidden = true;
+
+    }, { capture: true });
+
+  });
+
+  window.addEventListener("beforeunload", event => {
+
+    if (dirty || busy) {
+
+      event.preventDefault();
+      event.returnValue = "";
+
+    }
+
+  });
+
+</script>

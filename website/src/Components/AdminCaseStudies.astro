@@ -1,0 +1,931 @@
+
+---
+---
+
+<section id="admin-case-studies"
+  class="dashboard-content" hidden>
+
+  <div class="page-heading">
+    <div>
+      <h1>Case Studies</h1>
+      <p>Manage project artwork, images and PDF files.</p>
+    </div>
+
+    <button id="cs-save" class="button cs-primary" disabled>
+      Save changes
+    </button>
+  </div>
+
+  <div id="cs-message" role="status" hidden></div>
+
+  <section class="panel">
+
+    <div class="panel-heading">
+      <h2>Case study settings</h2>
+    </div>
+
+    <div class="cs-settings">
+
+      <label>
+        Select draft project
+        <select id="cs-project">
+          <option value="">Select project</option>
+        </select>
+      </label>
+
+      <label>
+        Display mode
+        <select id="cs-mode" disabled>
+          <option value="continuous">Continuous — seamless</option>
+          <option value="pages">Pages — with spacing</option>
+        </select>
+      </label>
+
+      <label class="cs-check">
+        <input type="checkbox" id="cs-download" disabled />
+        Show download option
+      </label>
+
+    </div>
+
+  </section>
+
+  <section class="panel cs-upload-panel">
+
+    <div class="panel-heading">
+      <h2>Case study assets</h2>
+      <span id="cs-count" class="muted">0 files</span>
+    </div>
+
+    <div class="cs-upload-zone">
+
+      <div class="cs-upload-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 16V3M7 8L12 3L17 8M3 16V21H21V16"/>
+        </svg>
+      </div>
+
+      <h3>Upload case study files</h3>
+
+      <p>JPG, PNG, WebP, AVIF, GIF and PDF</p>
+
+      <label class="cs-file-label">
+        Select files
+        <input
+          type="file"
+          id="cs-files"
+          accept="image/jpeg,image/png,image/webp,image/avif,image/gif,application/pdf"
+          multiple
+          disabled
+        />
+      </label>
+
+      <p class="muted">Maximum 50 MB per file</p>
+
+      <p id="cs-progress" role="status"></p>
+
+    </div>
+
+    <div id="cs-assets"></div>
+
+    <div class="cs-note">
+      Draft files are private. Select Save changes
+      after uploading or changing the file order.
+    </div>
+
+  </section>
+
+  <dialog id="cs-preview" class="cs-preview">
+    <div class="panel-heading">
+      <h2>Asset preview</h2>
+      <button id="cs-close" class="button secondary">
+        Close
+      </button>
+    </div>
+    <div id="cs-preview-body"></div>
+  </dialog>
+
+</section>
+
+
+<style is:global>
+
+  #admin-case-studies .cs-primary {
+    background: #fd853a;
+    color: #182230;
+    border: 0;
+    font-weight: 600;
+  }
+
+  #admin-case-studies button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .cs-settings {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .cs-settings label {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .cs-settings select {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    font: inherit;
+    color: #344054;
+  }
+
+  .cs-settings .cs-check {
+    flex-direction: row;
+    align-items: center;
+    grid-column: 1 / -1;
+  }
+
+  .cs-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: #fd853a;
+  }
+
+  .cs-upload-panel {
+    margin-top: 24px;
+  }
+
+  .cs-upload-zone {
+    text-align: center;
+    padding: 36px 20px;
+    margin: 24px;
+    border: 1px dashed #cdd3dc;
+    border-radius: 8px;
+    background: #f9fafb;
+  }
+
+  .cs-upload-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: auto;
+    border-radius: 12px;
+    background: #fff0e5;
+    color: #b95012;
+  }
+
+  .cs-upload-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .cs-upload-zone h3 {
+    font-size: 16px;
+    margin: 16px 0 8px;
+  }
+
+  .cs-upload-zone p {
+    color: #667085;
+    font-size: 13px;
+  }
+
+  .cs-file-label {
+    display: inline-block;
+    position: relative;
+    margin: 10px 0;
+    padding: 12px 24px;
+    background: #fd853a;
+    color: #182230;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .cs-file-label:focus-within {
+    outline: 2px solid #182230;
+    outline-offset: 3px;
+  }
+
+  .cs-file-label:has(input:disabled) {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .cs-file-label input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  #cs-assets {
+    padding: 0 24px 24px;
+  }
+
+  .cs-asset {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 1px solid #e4e7ec;
+    border-radius: 7px;
+  }
+
+  .cs-file-type {
+    min-width: 45px;
+    padding: 16px 8px;
+    border-radius: 6px;
+    background: #fff0e5;
+    color: #b95012;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .cs-asset-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cs-asset-info small {
+    display: block;
+    margin-top: 6px;
+    color: #667085;
+  }
+
+  .cs-asset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cs-asset-actions button {
+    padding: 8px 12px;
+    border: 1px solid #e4e7ec;
+    background: white;
+    color: #344054;
+    border-radius: 5px;
+  }
+
+  .cs-asset-actions button:hover {
+    background: #fff0e5;
+  }
+
+  .cs-note {
+    padding: 16px 24px;
+    background: #f8f9fa;
+    border-top: 1px solid #e4e7ec;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  #cs-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #ecfdf3;
+    color: #067647;
+  }
+
+  #cs-message.error {
+    background: #fff1f0;
+    color: #b42318;
+  }
+
+  .cs-preview {
+    width: min(1000px, 94vw);
+    max-height: 90svh;
+    padding: 0;
+    background: white;
+    border: 0;
+    border-radius: 10px;
+    overflow: auto;
+  }
+
+  .cs-preview::backdrop {
+    background: #18223099;
+  }
+
+  #cs-preview-body {
+    padding: 18px;
+  }
+
+  #cs-preview-body img {
+    display: block;
+    max-width: 100%;
+    margin: auto;
+  }
+
+  #cs-preview-body iframe {
+    width: 100%;
+    height: 68vh;
+    border: 0;
+  }
+
+  @media (max-width: 680px) {
+
+    .cs-settings {
+      grid-template-columns: 1fr;
+    }
+
+    .cs-asset {
+      flex-wrap: wrap;
+    }
+
+    .cs-asset-actions {
+      width: 100%;
+    }
+
+    .cs-upload-zone {
+      margin: 12px;
+    }
+
+    #cs-assets {
+      padding: 0 12px 12px;
+    }
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  type Asset = {
+    type: string;
+    bucket?: string;
+    path?: string;
+    name?: string;
+    src?: string;
+    alt?: string;
+  };
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  const section = get("admin-case-studies");
+  const project = get<HTMLSelectElement>("cs-project");
+  const mode = get<HTMLSelectElement>("cs-mode");
+  const download = get<HTMLInputElement>("cs-download");
+  const files = get<HTMLInputElement>("cs-files");
+  const save = get<HTMLButtonElement>("cs-save");
+  const preview = get<HTMLDialogElement>("cs-preview");
+
+  const BUCKET = "portfolio-drafts";
+
+  const extensions: Record<string, string> = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/avif": "avif",
+    "image/gif": "gif",
+    "application/pdf": "pdf"
+  };
+
+  let assets: Asset[] = [];
+  let selectedId = "";
+  let originalShowcase: Record<string, unknown> = {};
+  let busy = false;
+  let dirty = false;
+
+  function notify(message: string, error = false) {
+    const box = get("cs-message");
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+  }
+
+  function setBusy(value: boolean) {
+    busy = value;
+    project.disabled = value;
+    mode.disabled = value || !selectedId;
+    download.disabled = value || !selectedId;
+    files.disabled = value || !selectedId;
+    save.disabled = value || !selectedId || !dirty;
+    renderAssets();
+  }
+
+  function markDirty() {
+    dirty = true;
+    save.disabled = busy || !selectedId;
+  }
+
+
+  /* OPEN CASE STUDIES MODULE */
+
+  async function openCaseStudies() {
+
+    const dashboard = document.querySelector<HTMLElement>(
+      "main.dashboard-content"
+    );
+
+    if (dashboard) dashboard.hidden = true;
+
+    const projects = document.getElementById("admin-projects");
+
+    if (projects) projects.hidden = true;
+
+    section.hidden = false;
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+
+    const nav = document.querySelector(
+      "[data-open-case-studies]"
+    );
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb = document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent = "Portfolio / Case Studies";
+    }
+
+    document.getElementById("admin-app")
+      ?.classList.remove("mobile-open");
+
+    const overlay = document.getElementById("sidebar-overlay");
+
+    if (overlay) overlay.hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+      document.getElementById("sidebar")
+        ?.setAttribute("inert", "");
+
+      document.getElementById("toggle-sidebar")
+        ?.setAttribute("aria-expanded", "false");
+    }
+
+    window.scrollTo(0, 0);
+
+    if (!dirty && !busy) await loadProjects();
+  }
+
+
+  /* LOAD DRAFT PROJECTS */
+
+  async function loadProjects() {
+
+    setBusy(true);
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_projects")
+        .select("id, name")
+        .eq("status", "draft")
+        .order("sort_order");
+
+      if (error) throw error;
+
+      project.replaceChildren(
+        new Option("Select project", "")
+      );
+
+      for (const item of data || []) {
+        project.add(new Option(item.name, item.id));
+      }
+
+      selectedId = "";
+      assets = [];
+      originalShowcase = {};
+      dirty = false;
+
+      mode.value = "continuous";
+      download.checked = false;
+
+      if (!data?.length) {
+        notify("Create a draft in Projects before adding a case study.");
+      } else {
+        get("cs-message").hidden = true;
+      }
+
+    } catch (error) {
+      notify(
+        error instanceof Error
+          ? error.message
+          : String((error as any)?.message || error),
+        true
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+
+  /* LOAD SELECTED CASE STUDY */
+
+  project.addEventListener("change", async () => {
+
+    if (dirty && !confirm("Discard unsaved case study changes?")) {
+      project.value = selectedId;
+      return;
+    }
+
+    const id = project.value;
+
+    selectedId = "";
+    dirty = false;
+    assets = [];
+    originalShowcase = {};
+    mode.value = "continuous";
+    download.checked = false;
+
+    setBusy(true);
+
+    try {
+
+      if (!id) return;
+
+      const { data, error } = await supabase
+        .from("cms_projects")
+        .select("id, showcase")
+        .eq("id", id)
+        .eq("status", "draft")
+        .single();
+
+      if (error) throw error;
+
+      selectedId = data.id;
+      originalShowcase = data.showcase || {};
+
+      assets = Array.isArray(data.showcase?.assets)
+        ? data.showcase.assets
+        : [];
+
+      mode.value =
+        data.showcase?.mode === "pages"
+          ? "pages"
+          : "continuous";
+
+      download.checked =
+        Boolean(data.showcase?.allowDownload);
+
+      get("cs-message").hidden = true;
+
+    } catch (error: any) {
+      project.value = "";
+      notify(error.message || "Unable to load case study.", true);
+    } finally {
+      setBusy(false);
+    }
+  });
+
+
+  /* UPLOAD TO PRIVATE STORAGE */
+
+  files.addEventListener("change", async () => {
+
+    if (!selectedId || busy) return;
+
+    const selectedFiles = Array.from(files.files || []);
+
+    files.value = "";
+
+    if (!selectedFiles.length) return;
+
+    setBusy(true);
+
+    let uploaded = 0;
+
+    const failures: string[] = [];
+
+    try {
+
+      for (const file of selectedFiles) {
+
+        get("cs-progress").textContent =
+          `Uploading ${uploaded + failures.length + 1} of ${selectedFiles.length}: ${file.name}`;
+
+        try {
+
+          const extension = extensions[file.type];
+
+          if (!extension) {
+            throw new Error("Unsupported file type.");
+          }
+
+          if (file.size > 50 * 1024 * 1024) {
+            throw new Error("File exceeds 50 MB.");
+          }
+
+          const path =
+            `case-studies/${selectedId}/${crypto.randomUUID()}.${extension}`;
+
+          const { error: uploadError } =
+            await supabase.storage
+              .from(BUCKET)
+              .upload(path, file, {
+                contentType: file.type,
+                upsert: false
+              });
+
+          if (uploadError) throw uploadError;
+
+          const { error: mediaError } =
+            await supabase.from("cms_media").insert({
+              file_name: file.name,
+              bucket: BUCKET,
+              file_path: path,
+              mime_type: file.type,
+              file_size: file.size,
+              alt_text: ""
+            });
+
+          if (mediaError) {
+            throw new Error(
+              "File uploaded, but media record failed: " +
+              mediaError.message
+            );
+          }
+
+          assets.push({
+            type: file.type === "application/pdf"
+              ? "pdf"
+              : "image",
+            bucket: BUCKET,
+            path,
+            name: file.name,
+            alt: file.name
+          });
+
+          uploaded++;
+          markDirty();
+          renderAssets();
+
+        } catch (error: any) {
+
+          failures.push(
+            `${file.name}: ${error.message || "Upload failed"}`
+          );
+
+        }
+
+      }
+
+      notify(
+        failures.length
+          ? `${uploaded} uploaded. ${failures.join("; ")}`
+          : `${uploaded} file(s) uploaded. Save changes to attach them.`,
+        failures.length > 0
+      );
+
+    } finally {
+
+      get("cs-progress").textContent = "";
+      setBusy(false);
+
+    }
+  });
+
+
+  /* RENDER ASSET LIST */
+
+  function renderAssets() {
+
+    const container = get("cs-assets");
+
+    container.replaceChildren();
+
+    get("cs-count").textContent =
+      `${assets.length} files`;
+
+    for (const [index, asset] of assets.entries()) {
+
+      const row = document.createElement("div");
+      row.className = "cs-asset";
+
+      const type = document.createElement("div");
+      type.className = "cs-file-type";
+      type.textContent = asset.type === "pdf" ? "PDF" : "IMG";
+
+      const info = document.createElement("div");
+      info.className = "cs-asset-info";
+
+      const name = document.createElement("strong");
+      name.textContent =
+        asset.name || asset.alt || asset.path || "Existing asset";
+
+      const number = document.createElement("small");
+      number.textContent = `Position ${index + 1}`;
+
+      info.append(name, number);
+
+      const actions = document.createElement("div");
+      actions.className = "cs-asset-actions";
+
+      function action(
+        label: string,
+        callback: () => void,
+        disabled = false
+      ) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = label;
+        button.disabled = busy || disabled;
+        button.onclick = callback;
+
+        actions.append(button);
+      }
+
+      action("↑", () => moveAsset(index, -1), index === 0);
+      action("↓", () => moveAsset(index, 1),
+        index === assets.length - 1);
+
+      action("Preview", () => {
+        void previewAsset(asset);
+      });
+
+      action("Remove", () => {
+
+        if (!confirm("Remove this file from the case study?")) {
+          return;
+        }
+
+        assets.splice(index, 1);
+        markDirty();
+        renderAssets();
+
+      });
+
+      row.append(type, info, actions);
+      container.append(row);
+
+    }
+  }
+
+
+  function moveAsset(index: number, direction: number) {
+
+    const next = index + direction;
+
+    if (next < 0 || next >= assets.length) return;
+
+    [assets[index], assets[next]] =
+      [assets[next], assets[index]];
+
+    markDirty();
+    renderAssets();
+
+  }
+
+
+  /* PRIVATE ASSET PREVIEW */
+
+  async function previewAsset(asset: Asset) {
+
+    try {
+
+      let url = "";
+
+      if (asset.bucket && asset.path) {
+
+        const { data, error } = await supabase.storage
+          .from(asset.bucket)
+          .createSignedUrl(asset.path, 300);
+
+        if (error) throw error;
+
+        url = data.signedUrl;
+
+      } else if (asset.src) {
+
+        const parsed = new URL(asset.src, location.origin);
+
+        if (parsed.protocol !== "https:" &&
+            parsed.origin !== location.origin) {
+          throw new Error("Invalid asset URL.");
+        }
+
+        url = parsed.href;
+
+      }
+
+      if (!url) {
+        throw new Error("Preview unavailable.");
+      }
+
+      const body = get("cs-preview-body");
+      body.replaceChildren();
+
+      if (asset.type === "pdf") {
+
+        const frame = document.createElement("iframe");
+        frame.src = url;
+        frame.title = "PDF preview";
+        body.append(frame);
+
+      } else {
+
+        const image = document.createElement("img");
+        image.src = url;
+        image.alt = asset.alt || "Case study image";
+        body.append(image);
+
+      }
+
+      if (!preview.open) preview.showModal();
+
+    } catch (error: any) {
+      notify(error.message || "Unable to preview file.", true);
+    }
+
+  }
+
+  get("cs-close").onclick = () => preview.close();
+
+  preview.addEventListener("close", () => {
+    get("cs-preview-body").replaceChildren();
+  });
+
+
+  /* SAVE CASE STUDY */
+
+  mode.addEventListener("change", markDirty);
+  download.addEventListener("change", markDirty);
+
+  save.onclick = async () => {
+
+    if (!selectedId || !dirty || busy) return;
+
+    setBusy(true);
+    save.textContent = "Saving...";
+
+    try {
+
+      const { error } = await supabase
+        .from("cms_projects")
+        .update({
+          showcase: {
+            ...originalShowcase,
+            mode: mode.value,
+            allowDownload: download.checked,
+            assets
+          }
+        })
+        .eq("id", selectedId)
+        .eq("status", "draft")
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      dirty = false;
+
+      notify("Case study saved successfully.");
+
+    } catch (error: any) {
+      notify(error.message || "Unable to save case study.", true);
+    } finally {
+      save.textContent = "Save changes";
+      setBusy(false);
+    }
+
+  };
+
+
+  /* NAVIGATION */
+
+  document.querySelectorAll("[data-open-case-studies]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        void openCaseStudies();
+      });
+    });
+
+  document.querySelectorAll("[data-open-projects]")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        section.hidden = true;
+      }, { capture: true });
+    });
+
+  window.addEventListener("beforeunload", event => {
+    if (dirty || busy) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+  });
+
+</script>

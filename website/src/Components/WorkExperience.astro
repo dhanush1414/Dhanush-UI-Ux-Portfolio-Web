@@ -1,0 +1,519 @@
+
+---
+const experiences = [
+  {
+    company: "DLK Technologies",
+    date: "Aug 2022",
+    role: "Java Dev Intern",
+    description:
+      "Assisted with Java and MySQL application development, gaining foundational knowledge of software structure and development workflows.",
+  },
+  {
+    company: "Zuntra Digital Pvt. Ltd.",
+    date: "May 2025 – July 2025",
+    role: "UI/UX Designer Intern",
+    description:
+      "Created wireframes, interactive prototypes and responsive UI designs, refining interfaces through team feedback and reusable components.",
+  },
+  {
+    company: "NMW Internet Technologies",
+    date: "July 2025 – Present",
+    role: "UI/Growth Designer",
+    description:
+      "Designing web product interfaces and brand websites, turning business requirements into user flows, wireframes, prototypes and high-fidelity Figma designs.",
+  },
+];
+---
+
+<section class="work-experience" id="experience" aria-labelledby="experience-title">
+
+  <div class="experience-container">
+
+    <h2 id="experience-title" class="section-heading">
+      My <span>Work Experience</span>
+    </h2>
+
+    <div class="experience-timeline">
+
+      {experiences.map((item, index) => (
+
+        <article class="timeline-row">
+
+          <div class="company-details">
+            <h3>{item.company}</h3>
+            <p class="date">{item.date}</p>
+          </div>
+
+          <div class="timeline-marker" aria-hidden="true">
+            <div class:list={[
+              "outer-circle",
+              { "dark-marker": index === 1 }
+            ]}>
+              <div class="inner-circle"></div>
+            </div>
+          </div>
+
+          <div class="role-details">
+            <h3>{item.role}</h3>
+            <p class="description">
+              {item.description}
+            </p>
+          </div>
+
+        </article>
+
+      ))}
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+  /* ===== SECTION SETTINGS ===== */
+
+  .work-experience {
+    --orange: #fd853a;
+    --heading-color: #344054;
+    --muted-color: #667085;
+    --timeline-dark: #1d2939;
+
+    --row-gap: clamp(28px, 5svh, 60px);
+    --marker-size: clamp(36px, 3.333vw, 48px);
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(42px, 7svh, 85px) 0;
+
+    background: #ffffff;
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+  }
+
+
+  /* ===== SECTION CONTAINER ===== */
+
+  .experience-container {
+    width: 90%;
+    max-width: 1298px;
+
+    margin: 0 auto;
+  }
+
+
+  /* ===== SECTION HEADING ===== */
+
+  .section-heading {
+    margin: 0 0 clamp(42px, 9svh, 85px);
+
+    text-align: center;
+
+    font-size: clamp(36px, min(4.45vw, 7svh), 64px);
+    font-weight: 600;
+
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+
+    color: var(--heading-color);
+  }
+
+  .section-heading span {
+    color: var(--orange);
+  }
+
+
+  /* ===== TIMELINE LAYOUT ===== */
+
+  .experience-timeline {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--row-gap);
+  }
+
+  .timeline-row {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 512fr)
+      minmax(0, 342fr)
+      minmax(0, 444fr);
+
+    align-items: start;
+
+    min-height: clamp(110px, 17svh, 158px);
+  }
+
+
+  /* ===== COMPANY & ROLE HEADINGS ===== */
+
+  .company-details h3,
+  .role-details h3 {
+    margin: 0;
+
+    font-size: clamp(
+      24px,
+      min(2.7778vw, 4.5svh),
+      40px
+    );
+
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+
+    color: var(--heading-color);
+  }
+
+
+  /* ===== DATE ===== */
+
+  .date {
+    margin: 14px 0 0;
+
+    font-size: clamp(16px, 1.67vw, 24px);
+    font-weight: 400;
+    line-height: 1.35;
+
+    color: var(--muted-color);
+  }
+
+
+  /* ===== DESCRIPTION ===== */
+
+  .description {
+    margin: 14px 0 0;
+
+    font-size: clamp(15px, 1.39vw, 20px);
+    font-weight: 500;
+
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+
+    color: var(--muted-color);
+  }
+
+
+  /* =========================================
+     TIMELINE MARKER
+     Prevent stretching and misalignment
+  ========================================= */
+
+  .timeline-row > .timeline-marker {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-start;
+    align-self: stretch;
+
+    width: 100%;
+
+    height: auto;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+  }
+
+
+  /* =========================================
+     CONNECTING DASHED LINE
+
+     Starts at the current circle center.
+     Ends at the next circle center.
+  ========================================= */
+
+  .timeline-row:not(:last-child)
+  > .timeline-marker::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+
+    top: calc(var(--marker-size) / 2);
+
+    bottom: calc(
+      0px - var(--row-gap) - var(--marker-size) / 2
+    );
+
+    width: 0;
+
+    transform: translateX(-50%);
+
+    border-left: 2px dashed var(--heading-color);
+
+    pointer-events: none;
+
+    z-index: 0;
+  }
+
+
+  /* No line below the final circle */
+
+  .timeline-row:last-child
+  > .timeline-marker::after {
+    display: none;
+  }
+
+
+  /* =========================================
+     PERFECT ROUND OUTER CIRCLE
+  ========================================= */
+
+  .outer-circle {
+    position: relative;
+
+    width: var(--marker-size);
+    height: var(--marker-size);
+
+    min-width: var(--marker-size);
+    min-height: var(--marker-size);
+
+    flex: 0 0 var(--marker-size);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+
+    border: 2px dashed var(--timeline-dark);
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    z-index: 1;
+  }
+
+
+  /* ===== INNER COLORED CIRCLE ===== */
+
+  .inner-circle {
+    width: 78%;
+    height: 78%;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--orange);
+  }
+
+  .dark-marker .inner-circle {
+    background: var(--timeline-dark);
+  }
+
+
+  /* =========================================
+     TABLET RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 1024px) {
+
+    .work-experience {
+      min-height: auto;
+      padding: 70px 0;
+
+      --row-gap: 36px;
+      --marker-size: 38px;
+    }
+
+    .experience-container {
+      width: 90%;
+    }
+
+    .section-heading {
+      margin-bottom: 48px;
+
+      font-size: clamp(32px, 5vw, 48px);
+    }
+
+    .timeline-row {
+      grid-template-columns:
+        minmax(0, 1fr)
+        80px
+        minmax(0, 1fr);
+    }
+
+    .company-details h3,
+    .role-details h3 {
+      font-size: 24px;
+    }
+
+    .description,
+    .date {
+      font-size: 16px;
+    }
+  }
+
+
+  /* =========================================
+     MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    .work-experience {
+      padding: 56px 0;
+
+      --row-gap: 32px;
+      --marker-size: 32px;
+    }
+
+    .experience-container {
+      width: calc(100% - 40px);
+    }
+
+    .section-heading {
+      margin-bottom: 40px;
+
+      font-size: 34px;
+    }
+
+    .timeline-row {
+      grid-template-columns:
+        34px minmax(0, 1fr);
+
+      grid-template-areas:
+        "marker company"
+        "marker role";
+
+      column-gap: 18px;
+      row-gap: 16px;
+    }
+
+    .company-details {
+      grid-area: company;
+    }
+
+    .timeline-marker {
+      grid-area: marker;
+    }
+
+    .role-details {
+      grid-area: role;
+    }
+
+    .company-details h3 {
+      font-size: 23px;
+    }
+
+    .role-details h3 {
+      font-size: 19px;
+    }
+
+    .date {
+      margin-top: 6px;
+
+      font-size: 14px;
+    }
+
+    .description {
+      margin-top: 8px;
+
+      font-size: 14px;
+      line-height: 1.6;
+    }
+  }
+
+</style>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  async function connectWorkExperience() {
+    const section = document.querySelector<HTMLElement>(
+      ".work-experience"
+    );
+
+    const timeline = section?.querySelector(
+      ".experience-timeline"
+    );
+
+    const template = timeline?.querySelector(
+      ".timeline-row"
+    );
+
+    if (!section || !timeline || !template) return;
+
+    try {
+      const result = await getWebsiteContent();
+
+      // Preserve original content before first publish.
+      if (
+        result.mode === "published" &&
+        result.version === null
+      ) return;
+
+      const records = [
+        ...(result.content.experience || [])
+      ].sort(
+        (a, b) => a.sort_order - b.sort_order
+      );
+
+      const fragment = document.createDocumentFragment();
+
+      function value(input: unknown) {
+        return typeof input === "string"
+          ? input
+          : "";
+      }
+
+      records.forEach((record, index) => {
+        const item = record.content;
+        const row = template.cloneNode(true) as HTMLElement;
+
+        const fields = {
+          ".company-details h3": value(item.organization),
+          ".company-details .date": value(item.period),
+          ".role-details h3": value(item.role),
+          ".role-details .description": value(item.description)
+        };
+
+        for (const [selector, text] of Object.entries(fields)) {
+          const element = row.querySelector(selector);
+
+          if (element) {
+            element.textContent = text;
+          }
+        }
+
+        row.querySelector(".outer-circle")
+          ?.classList.toggle(
+            "dark-marker",
+            index % 2 === 1
+          );
+
+        fragment.append(row);
+      });
+
+      timeline.replaceChildren(fragment);
+      section.hidden = records.length === 0;
+
+    } catch (error) {
+      console.warn(
+        "Work Experience CMS unavailable",
+        error
+      );
+    }
+  }
+
+  void connectWorkExperience();
+</script>

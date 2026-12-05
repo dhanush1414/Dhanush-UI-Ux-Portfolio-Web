@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "slug": "music",
+    "name": "Music",
+    "title": "Design Unraveled: Behind the Scenes of UI/UX Magic",
+    "category": "UI/UX Design",
+    "author": "Jayesh Patil",
+    "date": "10 Nov, 2023",
+    "thumbnail": "/Images/project-01.png",
+    "featured": true,
+    "published": true,
+    "demo": true,
+    "showcase": {
+      "mode": "continuous",
+      "allowDownload": false,
+      "assets": [
+        {
+          "type": "image",
+          "src": "/Images/project-01.png",
+          "alt": "Demo case study cover"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "slug": "sugee",
+    "name": "Sugee",
+    "title": "Sugee: Loan Management System for Rural Sector.",
+    "category": "App Design",
+    "author": "Jayesh Patil",
+    "date": "09 Oct, 2023",
+    "thumbnail": "/Images/project-02.png",
+    "featured": true,
+    "published": true,
+    "demo": true,
+    "showcase": {
+      "mode": "pages",
+      "allowDownload": false,
+      "assets": [
+        {
+          "type": "image",
+          "src": "/Images/project-02.png",
+          "alt": "Demo case study page"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "slug": "cinetrade",
+    "name": "In Trade",
+    "title": "Cinetrade: Innovative way to invest in Digital Media",
+    "category": "App Design",
+    "author": "Jayesh Patil",
+    "date": "13 Aug, 2023",
+    "thumbnail": "/Images/project-03.png",
+    "featured": true,
+    "published": true,
+    "demo": true,
+    "showcase": {
+      "mode": "continuous",
+      "allowDownload": false,
+      "assets": [
+        {
+          "type": "image",
+          "src": "/Images/project-03.png",
+          "alt": "Demo case study cover"
+        }
+      ]
+    }
+  }
+]

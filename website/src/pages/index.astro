@@ -1,0 +1,1680 @@
+---
+import ScrollAnimation from "../Components/ScrollAnimation.astro";
+import PageTransition from "../Components/PageTransition.astro";
+import Header from "../Components/Header.astro";
+import "../Styles/fonts.css";
+import WorkExperience from "../Components/WorkExperience.astro";
+import SkillsMarquee from "../Components/SkillsMarquee.astro";
+import FeaturedProjects from "../Components/FeaturedProjects.astro";
+import ProjectEnquiry from "../Components/ProjectEnquiry.astro";
+import Services from "../Components/Services.astro";
+import WhyHireMe from "../Components/WhyHireMe.astro";
+import Footer from "../Components/Footer.astro";
+import HeroTools from "../Components/HeroTools.astro";
+import ProjectShowcase from "../Components/ProjectShowcase.astro";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+---
+
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <title>Dhanush S — UI/UX &amp; Product Designer</title>
+
+    <meta name="description" content="Explore the portfolio of Dhanush S, a UI/UX and Product Designer based in Chennai." />
+
+    <link rel="icon" href="/favicon.ico" />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <PageTransition />
+</head>
+
+  <body>
+
+    <main class="portfolio-main">
+
+      <!-- =====================================
+           01. HERO SCREEN
+      ====================================== -->
+
+      <div class="hero-screen">
+
+        <!-- HEADER -->
+
+        <Header />
+
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+        <HeroTools />
+
+          <span class="greeting">
+            Hello!
+          </span>
+
+          <h1>
+            I'm <span>Dhanush,</span><br />
+            Product Designer
+          </h1>
+
+
+          <!-- INTRODUCTION MESSAGE -->
+
+          <div class="intro">
+
+            <span class="quote">“</span>
+
+            <p>
+              I design intuitive and visually engaging
+              digital experiences that make complex
+              interactions feel simple and effortless.
+            </p>
+
+          </div>
+
+
+          <!-- EXPERIENCE COUNTER -->
+
+          <div class="experience">
+
+            <div
+              class="stars"
+              aria-hidden="true"
+            >
+              ★★★★★
+            </div>
+
+            <strong>1.5 Years</strong>
+
+            <span>Experience</span>
+
+          </div>
+
+
+          <!-- PROFILE IMAGE -->
+
+          <div class="portrait-area">
+
+            <div class="orange-arch"></div>
+
+            <img
+              src="/Images/Demo%20Profile%20Image.png"
+              alt="Demo portfolio portrait"
+              fetchpriority="high"
+            />
+
+          </div>
+
+        </section>
+
+      </div>
+
+
+      <!-- =====================================
+           02. WORK EXPERIENCE SCREEN
+      ====================================== -->
+
+      
+<div class="next-screen">
+
+  <WorkExperience />
+  <SkillsMarquee />
+  <FeaturedProjects />
+
+  <div class="services-overlap">
+
+    <div class="enquiry-sticky">
+      <ProjectEnquiry />
+    </div>
+
+    <Services />
+
+  </div>
+
+  <WhyHireMe />
+  <Footer />
+
+</div>
+
+
+    </main>
+
+
+    <!-- =====================================
+         03. PERMANENT FLOATING BUTTON
+         Outside all section wrappers
+    ====================================== -->
+
+    <div
+      class="hero-actions"
+      aria-label="Portfolio and contact actions"
+    >
+
+      
+<a class="primary" href="/projects">
+  <span>Portfolio</span>
+
+  <svg
+    class="portfolio-arrow"
+    width="28"
+    height="28"
+    viewBox="0 0 42 42"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M12.25 29.75 L29.75 12.25"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+
+    <path
+      d="M12.25 12.25 H29.75 V29.75"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</a>
+
+
+      <a
+        class="secondary"
+        href="mailto:s.dhanush1209@gmail.com"
+      >
+        Hire me
+      </a>
+
+    </div>
+
+    <ScrollAnimation />
+</body>
+
+</html>
+
+
+<style>
+
+  /* =========================================
+     01. GLOBAL DESIGN TOKENS
+  ========================================= */
+
+  :global(:root) {
+
+    --accent: #fd853a;
+    --peach: #feb273;
+    --dark: #171717;
+    --text-secondary: #344054;
+
+    --portfolio-width: min(
+      100vw,
+      1440px,
+      calc((100svh - 12px) * 1.420118)
+    );
+
+  }
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  :global(body) {
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+    color: var(--dark);
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+
+    overflow-x: clip;
+
+  }
+
+  .portfolio-main {
+    position: relative;
+    overflow: visible;
+  }
+
+
+  /* =========================================
+     02. HEADER & NAVIGATION
+  ========================================= */
+
+  .site-header {
+
+    position: relative;
+    z-index: 20;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+      calc(var(--portfolio-width) * .027778)
+      0
+      0;
+
+  }
+
+  .site-header nav {
+
+    display: grid;
+
+    grid-template-columns:
+      136fr 139fr 156fr 156fr 158fr;
+
+    align-items: center;
+
+    width: calc(var(--portfolio-width) * .621528);
+    height: calc(var(--portfolio-width) * .061111);
+
+    gap: 3.575%;
+    padding: calc(var(--portfolio-width) * .007639);
+
+    background: var(--dark);
+    border-radius: 60px;
+
+  }
+
+  .site-header nav a {
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+
+    border-radius: 60px;
+
+    font-size: calc(var(--portfolio-width) * .013889);
+    font-weight: 400;
+    letter-spacing: -.015em;
+
+    color: #ffffff;
+    background: transparent;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+
+  }
+
+
+  /* Active navigation */
+
+  .site-header nav a.active {
+
+    background: var(--accent);
+    color: #ffffff;
+
+    font-weight: 700;
+
+  }
+
+
+  /* Subtle hover interaction */
+
+  .site-header nav a:not(.active):hover {
+
+    background: rgba(255, 255, 255, .09);
+    color: #ffffff;
+
+  }
+
+  .site-header nav a.active:hover {
+    background: var(--accent);
+  }
+
+
+  /* =========================================
+     03. HERO SCREEN & VIEWPORT FIT
+  ========================================= */
+
+  .hero-screen {
+
+    position: relative;
+
+    width: 100%;
+
+    background: #ffffff;
+
+  }
+
+  .hero {
+
+    position: relative;
+    isolation: isolate;
+
+    container-type: inline-size;
+
+    width: var(--portfolio-width);
+    max-width: 1440px;
+
+    aspect-ratio: 1440 / 846;
+
+    height: auto;
+    min-height: 0;
+
+    margin: 8px auto 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    text-align: center;
+
+    overflow: visible;
+
+  }
+
+
+  /* =========================================
+     04. HELLO BADGE
+  ========================================= */
+
+  .greeting {
+
+    position: absolute;
+
+    top: 6.6194%;
+    left: 49.2222%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 7.2222%;
+    height: 5.3191%;
+
+    padding: 0;
+
+    font-size: 1.3889cqw;
+    font-weight: 600;
+    letter-spacing: -.015em;
+
+    border: 1px solid var(--dark);
+    border-radius: 50px;
+
+    background: #ffffff;
+    color: var(--dark);
+
+    z-index: 5;
+
+  }
+
+
+  /* Hello decorative strokes */
+
+  .greeting::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 1.91cqw;
+    height: 1.98cqw;
+
+    right: -1.6cqw;
+    top: -1.32cqw;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 34 35'%3E%3Cpath d='M0 18 C0 15 3 9 0 0 M7.5 21.5 C11.83 17.33 20.7 7.2 21.5 0 M10.5 28.5 C13.17 28.5 20.3 27.1 27.5 21.5' fill='none' stroke='%23FEB273' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    pointer-events: none;
+
+  }
+
+
+  /* =========================================
+     05. HERO MAIN HEADING
+  ========================================= */
+
+  .hero h1 {
+
+    position: absolute;
+
+    top: 13.1206%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 85%;
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: "Urbanist", sans-serif;
+
+    font-size: 6.63655cqw;
+    font-weight: 600;
+
+    line-height: 1;
+    letter-spacing: -.015em;
+
+    color: var(--dark);
+
+    text-align: center;
+
+    z-index: 1;
+
+  }
+
+  .hero h1 span {
+    color: var(--accent);
+  }
+
+
+  /* Heading decorative strokes */
+
+  .hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 20.4861%;
+    top: 32.2695%;
+
+    width: 4.993cqw;
+    height: 5.1736cqw;
+
+    transform: rotate(180deg);
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 34 35'%3E%3Cpath d='M0 18 C0 15 3 9 0 0 M7.5 21.5 C11.83 17.33 20.7 7.2 21.5 0 M10.5 28.5 C13.17 28.5 20.3 27.1 27.5 21.5' fill='none' stroke='%23FEB273' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+  }
+
+
+  /* =========================================
+     06. LEFT INTRODUCTION MESSAGE
+  ========================================= */
+
+  .intro {
+
+    position: absolute;
+
+    left: min(
+      4.9306%,
+      calc(
+        (100% - 100vw) / 2 +
+        clamp(32px, 8vw, 120px)
+      )
+    );
+
+    top: 44.0898%;
+
+    width: 28%;
+    max-width: 380px;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
+
+    color: var(--text-secondary);
+
+    z-index: 5;
+
+  }
+
+  .quote {
+
+    display: block;
+
+    width: 2.5cqw;
+    height: 2.5cqw;
+
+    font-family: Georgia, serif;
+
+    font-size: 4.3cqw;
+    font-weight: 700;
+
+    line-height: 1;
+
+    color: var(--text-secondary);
+
+  }
+
+  .intro p {
+
+    margin: 1.6667cqw 0 0;
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+
+    font-size: 1.6667cqw;
+    font-weight: 600;
+
+    line-height: 1.4;
+    letter-spacing: -.015em;
+
+    color: var(--text-secondary);
+
+  }
+
+
+  /* =========================================
+     07. RIGHT EXPERIENCE SECTION
+  ========================================= */
+
+  .experience {
+
+    position: absolute;
+
+    top: 44.9173%;
+
+    right: min(
+      5.5556%,
+      calc(
+        (100% - 100vw) / 2 +
+        clamp(32px, 8vw, 120px)
+      )
+    );
+
+    width: auto;
+
+    margin: 0;
+
+    text-align: right;
+
+    z-index: 5;
+
+  }
+
+
+  /* Rounded stars */
+
+  .stars {
+
+    display: block;
+
+    width: 11.111cqw;
+    height: 2.2222cqw;
+
+    margin-left: auto;
+    margin-bottom: 1.4583cqw;
+
+    font-size: 0;
+    line-height: 0;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L19.7 11.5 L28 12.7 L22 18.5 L23.4 27 L16 23 L8.6 27 L10 18.5 L4 12.7 L12.3 11.5 Z' fill='%23FD853A' stroke='%23FD853A' stroke-width='2.5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    background-size: 20% 100%;
+    background-position: left center;
+    background-repeat: repeat-x;
+
+  }
+
+
+  /* Experience number */
+
+  .experience strong {
+
+    display: block;
+
+    font-family: "Urbanist", sans-serif;
+
+    font-size: 3.2639cqw;
+    font-weight: 800;
+
+    line-height: 1;
+    letter-spacing: -.015em;
+
+    color: var(--dark);
+
+  }
+
+
+  /* Experience label */
+
+  .experience span {
+
+    display: block;
+
+    margin-top: .3472cqw;
+
+    font-size: 1.3889cqw;
+    font-weight: 600;
+
+    line-height: 1;
+    letter-spacing: -.015em;
+
+    color: var(--dark);
+
+  }
+
+
+  /* =========================================
+     08. PORTRAIT CONTAINER
+  ========================================= */
+
+  .portrait-area {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    transform: none;
+
+    pointer-events: none;
+
+    z-index: 3;
+
+  }
+
+
+  /* Original Figma semicircle */
+
+  .orange-arch {
+
+    position: absolute;
+
+    left: 22.7014%;
+    bottom: 0;
+
+    width: 56.375%;
+    height: auto;
+
+    aspect-ratio: 2 / 1;
+
+    transform: none;
+
+    background: var(--peach);
+
+    border-radius:
+      50% 50% 0 0 /
+      100% 100% 0 0;
+
+    z-index: 1;
+
+  }
+
+
+  /* Profile image */
+
+  .portrait-area img {
+
+    position: absolute;
+
+    left: 16.9306%;
+    top: 24.8227%;
+
+    bottom: auto;
+    right: auto;
+
+    width: 66.1389%;
+    height: 75.1773%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+
+    transform: none;
+
+    display: block;
+
+    object-fit: contain;
+    object-position: center bottom;
+
+    z-index: 2;
+
+  }
+
+
+  /* =========================================
+     09. PERMANENT FLOATING GLASS BUTTON
+  ========================================= */
+
+  .hero-actions {
+
+    position: fixed;
+
+    top: auto;
+
+    bottom: max(
+      16px,
+      env(safe-area-inset-bottom)
+    );
+
+    left: 50%;
+    right: auto;
+
+    transform: translateX(-50%);
+
+    width: 248px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 0;
+
+    padding: 6px;
+    gap: 6px;
+
+    background: rgba(180, 180, 180, .35);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 50px;
+
+    box-shadow:
+      0 4px 20px rgba(0, 0, 0, .08);
+
+    z-index: 9999;
+
+  }
+
+  .hero-actions a {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -.015em;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    border-radius: 50px;
+
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+
+  }
+
+
+  /* Portfolio button */
+
+  .hero-actions .primary {
+
+    flex: 1.6;
+
+    height: 100%;
+
+    background: var(--accent);
+    color: #ffffff;
+
+  }
+
+  .hero-actions .primary:hover {
+    background: #eb742b;
+  }
+
+
+  /* Hire me button */
+
+  .hero-actions .secondary {
+
+    flex: 1;
+
+    height: 100%;
+
+    background: transparent;
+    color: var(--dark);
+
+  }
+
+  .hero-actions .secondary:hover {
+    background: rgba(255, 255, 255, .4);
+  }
+
+
+  /* =========================================
+     10. STACKED SECTION SCROLL TRANSITION
+  ========================================= */
+
+  .next-screen {
+
+    position: relative;
+
+    width: 100%;
+
+    background: #ffffff;
+
+    z-index: 30;
+
+  }
+
+
+  /* Desktop overlap interaction */
+
+  @media (min-width: 1025px)
+  and (prefers-reduced-motion: no-preference) {
+
+    .hero-screen {
+
+      position: sticky;
+
+      top: 0;
+
+      min-height: 100svh;
+
+      z-index: 1;
+
+    }
+
+    .next-screen {
+
+      position: relative;
+
+      min-height: 100svh;
+
+      background: #ffffff;
+
+      z-index: 30;
+
+    }
+
+  }
+
+
+  /* Keep last section clear of floating button */
+
+  .next-screen :global(.work-experience) {
+
+    padding-bottom: max(88px, 7svh);
+
+  }
+
+
+  /* =========================================
+     11. TABLET & MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 1024px) {
+
+    .hero-screen,
+    .next-screen {
+
+      position: relative;
+      min-height: auto;
+
+    }
+
+
+    /* Navigation */
+
+    .site-header {
+      padding: 20px 16px 0;
+    }
+
+    .site-header nav {
+
+      display: flex;
+
+      justify-content: center;
+      flex-wrap: wrap;
+
+      width: min(100%, 650px);
+      height: auto;
+
+      gap: 6px;
+      padding: 8px;
+
+    }
+
+    .site-header nav a {
+
+      height: auto;
+
+      padding: 12px 16px;
+
+      font-size: 14px;
+
+    }
+
+
+    /* Hero section */
+
+    .hero {
+
+      width: 100%;
+      height: auto;
+
+      min-height: 0;
+
+      aspect-ratio: auto;
+
+      margin: 0 auto;
+      padding: 42px 20px 20px;
+
+      overflow: hidden;
+
+    }
+
+
+    /* Hello badge */
+
+    .greeting {
+
+      position: relative;
+
+      left: auto;
+      top: auto;
+
+      transform: none;
+
+      width: 90px;
+      height: 38px;
+
+      margin: 0 auto;
+
+      font-size: 15px;
+      font-weight: 600;
+
+    }
+
+    .greeting::after {
+
+      width: 23px;
+      height: 23px;
+
+      top: -14px;
+      right: -19px;
+
+    }
+
+
+    /* Main heading */
+
+    .hero h1 {
+
+      position: relative;
+
+      top: auto;
+      left: auto;
+
+      transform: none;
+
+      width: 100%;
+
+      margin: 20px auto 0;
+
+      font-size: clamp(38px, 8cqw, 76px);
+
+      line-height: 1.05;
+      letter-spacing: -.025em;
+
+    }
+
+    .hero::before {
+      display: none;
+    }
+
+
+    /* Introduction */
+
+    .intro {
+
+      position: relative;
+
+      left: auto;
+      top: auto;
+
+      width: 100%;
+      max-width: 440px;
+
+      margin: 24px auto 0;
+
+      text-align: center;
+
+    }
+
+    .quote {
+      display: none;
+    }
+
+    .intro p {
+
+      margin: 0;
+
+      font-size: 16px;
+      font-weight: 600;
+
+      line-height: 1.5;
+
+    }
+
+
+    /* Experience */
+
+    .experience {
+
+      position: relative;
+
+      right: auto;
+      top: auto;
+
+      margin: 22px auto 0;
+
+      text-align: center;
+
+    }
+
+    .stars {
+
+      width: 120px;
+      height: 24px;
+
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 8px;
+
+      font-size: 0;
+
+    }
+
+    .experience strong {
+
+      font-size: 30px;
+      font-weight: 800;
+
+    }
+
+    .experience span {
+
+      font-size: 15px;
+      font-weight: 600;
+
+      margin-top: 4px;
+
+    }
+
+
+    /* Profile image */
+
+    .portrait-area {
+
+      position: relative;
+
+      inset: auto;
+
+      width: min(100%, 680px);
+      height: auto;
+
+      aspect-ratio: 952.4 / 636;
+
+      margin: 16px auto 0;
+
+    }
+
+    .orange-arch {
+
+      left: 8.725%;
+      bottom: 0;
+
+      width: 85.2373%;
+      height: auto;
+
+      aspect-ratio: 2 / 1;
+
+    }
+
+    .portrait-area img {
+
+      position: absolute;
+
+      left: 0;
+      top: 0;
+
+      bottom: auto;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: contain;
+
+    }
+
+
+    /* Floating CTA */
+
+    .hero-actions {
+
+      width: min(248px, calc(100vw - 32px));
+
+      height: 56px;
+
+      bottom: max(
+        12px,
+        env(safe-area-inset-bottom)
+      );
+
+    }
+
+  }
+
+
+  /* =========================================
+     12. SMALL MOBILE
+  ========================================= */
+
+  @media (max-width: 480px) {
+
+    .site-header {
+      padding: 16px 12px 0;
+    }
+
+    .site-header nav {
+
+      gap: 2px;
+      padding: 6px;
+
+    }
+
+    .site-header nav a {
+
+      font-size: 12px;
+
+      padding: 10px 12px;
+
+    }
+
+    .hero {
+      padding: 36px 16px 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 9.5cqw, 44px);
+    }
+
+    .intro p {
+      font-size: 15px;
+    }
+
+    .experience strong {
+      font-size: 26px;
+    }
+
+    .experience span {
+      font-size: 14px;
+    }
+
+    .hero-actions a {
+      font-size: 15px;
+    }
+
+  }
+
+
+  /* =========================================
+     13. ACCESSIBILITY
+  ========================================= */
+
+  :global(a:focus-visible) {
+
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    .site-header nav a,
+    .hero-actions a {
+
+      transition: none;
+
+    }
+
+  }
+  
+  /* Floating CTA font weight */
+
+.hero-actions .primary {
+  font-weight: 700;
+}
+
+.hero-actions .secondary {
+  font-weight: 400;
+}
+/* ===== COMMON HEADER DESIGN ===== */
+
+.site-header,
+.about-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 26px 20px 0;
+  box-sizing: border-box;
+}
+
+.site-header nav,
+.about-header nav {
+  width: min(660px, 100%);
+  height: 66px;
+  padding: 8px;
+  gap: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+  background: #171717;
+  border-radius: 60px;
+}
+
+.site-header nav a,
+.about-header nav a {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  font-weight: 400;
+  color: #ffffff;
+
+  border-radius: 60px;
+  text-decoration: none;
+
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Active navigation */
+
+.site-header nav a.active,
+.about-header nav a.active {
+  background: #fd853a;
+  font-weight: 700;
+}
+
+/* Subtle hover interaction */
+
+.site-header nav a:not(.active):hover,
+.about-header nav a:not(.active):hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Mobile responsive */
+
+@media (max-width: 680px) {
+  .site-header,
+  .about-header {
+    padding: 18px 14px 0;
+  }
+
+  .site-header nav,
+  .about-header nav {
+    height: 54px;
+    padding: 5px;
+    gap: 2px;
+  }
+
+  .site-header nav a,
+  .about-header nav a {
+    font-size: 12px;
+  }
+}
+
+</style>
+
+
+<script>
+
+  /* =========================================
+     SINGLE-SCROLL SECTION TRANSITION
+  ========================================= */
+
+  const heroScreen =
+    document.querySelector(".hero-screen");
+
+  const nextScreen =
+    document.querySelector(".next-screen");
+
+  let locked = false;
+
+  let lastWheel = 0;
+
+  let unlockTimer = 0;
+
+
+  /* Release scroll lock after gesture ends */
+
+  function releaseLock() {
+
+    if (performance.now() - lastWheel < 180) {
+
+      unlockTimer =
+        window.setTimeout(releaseLock, 180);
+
+      return;
+
+    }
+
+    locked = false;
+
+  }
+
+
+  /* Desktop wheel interaction */
+
+  window.addEventListener("wheel", (event) => {
+
+    // Mobile and tablet normal scrolling
+
+    if (window.innerWidth < 1025) return;
+
+
+    // Reduced motion accessibility
+
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) return;
+
+
+    // Check required sections
+
+    if (!heroScreen || !nextScreen) return;
+
+
+    // Preserve browser zoom
+
+    if (event.ctrlKey) return;
+
+
+    // Preserve horizontal scrolling
+
+    if (
+      Math.abs(event.deltaX) >
+      Math.abs(event.deltaY)
+    ) return;
+
+
+    if (event.deltaY === 0) return;
+
+
+    lastWheel = performance.now();
+
+
+    // Prevent repeated animation
+
+    if (locked) {
+
+      event.preventDefault();
+
+      return;
+
+    }
+
+
+    const currentY = window.scrollY;
+
+    const nextY =
+      nextScreen.getBoundingClientRect().top
+      + currentY;
+
+    let target: number | null = null;
+
+
+    // Scroll down — Hero to Work Experience
+
+    if (
+      event.deltaY > 0 &&
+      currentY < nextY - 4
+    ) {
+
+      target = nextY;
+
+    }
+
+
+    // Scroll up — Work Experience to Hero
+
+    if (
+      event.deltaY < 0 &&
+      currentY > 4 &&
+      currentY <= nextY + 4
+    ) {
+
+      target = 0;
+
+    }
+
+
+    // Allow normal scrolling outside transition
+
+    if (target === null) return;
+
+
+    event.preventDefault();
+
+    locked = true;
+
+
+    // Smooth section movement
+
+    window.scrollTo({
+
+      top: target,
+
+      behavior: "smooth"
+
+    });
+
+
+    window.clearTimeout(unlockTimer);
+
+    unlockTimer = window.setTimeout(
+
+      releaseLock,
+
+      900
+
+    );
+
+  }, { passive: false });
+
+</script>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  async function connectHeroContent() {
+    const hero = document.querySelector(".hero");
+    if (!hero) return;
+
+    const isPreview = new URLSearchParams(
+      window.location.search
+    ).get("cms-preview") === "draft";
+
+    function previewNotice(message: string) {
+      const notice = document.createElement("div");
+
+      Object.assign(notice.style, {
+        position: "fixed",
+        top: "12px",
+        right: "12px",
+        zIndex: "9999",
+        background: "#171717",
+        color: "#ffffff",
+        padding: "10px 16px",
+        borderRadius: "8px",
+        fontSize: "12px",
+        display: "flex",
+        alignItems: "center",
+        gap: "16px"
+      });
+
+      const label = document.createElement("span");
+      label.textContent = message;
+
+      const exit = document.createElement("a");
+      exit.href = "/";
+      exit.textContent = "Exit preview";
+      exit.style.color = "#fd853a";
+
+      notice.append(label, exit);
+      document.body.append(notice);
+    }
+
+    try {
+      const result = await getWebsiteContent();
+
+      if (isPreview) {
+        previewNotice("Draft preview - Home hero");
+      }
+
+      const profile =
+        result.content.profile?.find(
+          item => item.item_key === "main-draft"
+        )?.content;
+
+      if (!profile) return;
+
+      function value(key: string) {
+        const text = profile?.[key];
+
+        return typeof text === "string"
+          ? text.trim()
+          : "";
+      }
+
+      function update(
+        selector: string,
+        key: string
+      ) {
+        const element = hero?.querySelector(selector);
+        const text = value(key);
+
+        if (element && text) {
+          element.textContent = text;
+        }
+      }
+
+      update(".greeting", "greeting");
+      update(".intro p", "introduction");
+      update(".experience strong", "experience_counter");
+      update(".experience > span", "experience_label");
+
+      const heading = hero.querySelector("h1");
+      const name = heading?.querySelector("span");
+
+      if (name && value("hero_name")) {
+        name.textContent =
+          value("hero_name").replace(/,+$/, "") + ",";
+      }
+
+      const br = heading?.querySelector("br");
+
+      if (br && value("hero_designation")) {
+        const node = br.nextSibling;
+
+        if (node?.nodeType === Node.TEXT_NODE) {
+          node.textContent =
+            value("hero_designation");
+        }
+      }
+
+    } catch (error) {
+      console.warn("CMS content unavailable", error);
+
+      if (isPreview) {
+        previewNotice(
+          "Preview unavailable - original content shown"
+        );
+      }
+    }
+  }
+
+  void connectHeroContent();
+</script>
+
+<script>
+  import { connectPortrait } from "../lib/websiteMedia";
+
+  void connectPortrait(".hero .portrait-area img");
+</script>

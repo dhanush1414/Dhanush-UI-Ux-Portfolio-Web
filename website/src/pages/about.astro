@@ -1,0 +1,1325 @@
+
+---
+import ScrollAnimation from "../Components/ScrollAnimation.astro";
+import PageTransition from "../Components/PageTransition.astro";
+import Header from "../Components/Header.astro";
+import "../Styles/fonts.css";
+import WorkExperience from "../Components/WorkExperience.astro";
+import Education from "../Components/Education.astro";
+import Footer from "../Components/Footer.astro";
+import SkillsTools from "../Components/SkillsTools.astro";
+import ResumeContact from "../Components/ResumeContact.astro";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+
+const rings = [
+  { size: 624, stroke: 1 },
+  { size: 590, stroke: 2 },
+  { size: 552, stroke: 3 },
+  { size: 506, stroke: 4 },
+  { size: 460, stroke: 5 },
+  { size: 410, stroke: 6 },
+];
+---
+
+<!doctype html>
+
+<html lang="en">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <meta name="description" content="Learn about my design experience, professional background, skills and tools." />
+
+    <title>About — Dhanush S | UI/UX Designer</title>
+
+    <link rel="icon" href="/favicon.ico" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <PageTransition />
+</head>
+
+
+  <body>
+
+    <!-- =====================================
+         01. HEADER NAVIGATION
+    ====================================== -->
+
+    <Header />
+
+
+
+
+    <main>
+
+      <!-- =====================================
+           02. ABOUT ME INTRODUCTION
+      ====================================== -->
+
+      <section
+        class="about-intro"
+        aria-labelledby="about-title"
+      >
+
+        <div class="about-container">
+
+          <!-- LEFT SIDE CONTENT -->
+
+          <div class="about-content">
+
+
+            <!-- HELLO BADGE -->
+
+            <div class="hello-wrapper">
+
+              <span class="hello-chip">
+                Hello!
+              </span>
+
+              <svg
+                class="hello-decoration"
+                viewBox="0 0 30 32"
+                fill="none"
+                aria-hidden="true"
+              >
+
+                <path
+                  d="M4 2C6 8 5 12 3 17
+                     M18 3C16 10 12 16 8 20
+                     M28 18C23 23 17 26 12 27"
+                  stroke="#FFAD70"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+
+              </svg>
+
+            </div>
+
+
+            <!-- MAIN HEADING -->
+
+            <h1 id="about-title">
+
+              About <span>me</span>
+
+            </h1>
+
+
+            <!-- PRIMARY DESCRIPTION -->
+
+            <p class="about-description">
+
+              I’m Dhanush S, a UI/UX Designer in
+              Chennai with 1.5 years of experience
+              designing web and mobile products.
+              I turn business requirements into
+              clear user flows, wireframes,
+              interactive prototypes and responsive
+              interfaces.
+
+            </p>
+
+
+            <!-- SECONDARY DESCRIPTION -->
+
+            <p class="about-secondary">
+
+              I work closely with developers,
+              and a working knowledge of HTML
+              and CSS helps me keep designs
+              practical to build.
+
+            </p>
+
+
+            <!-- =================================
+                 03. PERSONAL INFORMATION CHIPS
+            ================================== -->
+
+            <div class="about-facts">
+
+
+              <!-- LOCATION -->
+
+              <div class="fact-chip">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+
+                  <path
+                    d="M20 10C20 16 12 22 12 22
+                       C12 22 4 16 4 10
+                       A8 8 0 1 1 20 10Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+
+                  <circle
+                    cx="12"
+                    cy="10"
+                    r="2.5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+
+                </svg>
+
+                <span>Chennai, Tamil Nadu</span>
+
+              </div>
+
+
+              <!-- EXPERIENCE -->
+
+              <div class="fact-chip">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+
+                  <path
+                    d="M7 3V7M17 3V7M3 10H21"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+
+                </svg>
+
+                <span>1.5 years experience</span>
+
+              </div>
+
+
+              <!-- CURRENT ROLE -->
+
+              <div class="fact-chip">
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+
+                  <circle
+                    cx="12"
+                    cy="7"
+                    r="4"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                  />
+
+                  <path
+                    d="M4 21V19
+                       A8 8 0 0 1 20 19V21"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+
+                </svg>
+
+                <span>UI/Growth Designer, NMW</span>
+
+              </div>
+
+            </div>
+
+
+            <!-- =================================
+                 04. CTA BUTTONS
+            ================================== -->
+
+            <div class="about-actions">
+
+              <a
+                href="/resume"
+                class="about-button resume-button"
+              >
+
+                <span>Download resume</span>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+
+                  <path
+                    d="M12 3V16M6 10L12 16L18 10
+                       M4 17V21H20V17"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                </svg>
+
+              </a>
+
+
+              <a
+                href="/contact"
+                class="about-button contact-button"
+              >
+
+                <span>Let's talk</span>
+
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+
+                  <path
+                    d="M6 18L18 6M6 6H18V18"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                </svg>
+
+              </a>
+
+            </div>
+
+          </div>
+
+
+          <!-- =====================================
+               05. PROFILE IMAGE AND RING ANIMATION
+          ====================================== -->
+
+          <div class="about-visual">
+
+            <div class="portrait-rings" aria-hidden="true">
+
+              {rings.map((ring) => (
+
+                <span
+                  class="portrait-ring"
+                  style={`
+                    --ring-size: ${ring.size / 603 * 100}%;
+                    --ring-stroke: ${ring.stroke}px;
+                  `}
+                ></span>
+
+              ))}
+
+            </div>
+
+
+            <img
+              class="about-portrait"
+              src="/Images/hire-me.png"
+              alt="Portfolio profile illustration"
+              width="603"
+              height="600"
+              fetchpriority="high"
+              draggable="false"
+            />
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =====================================
+           06. EXISTING WORK EXPERIENCE
+      ====================================== -->
+
+      <WorkExperience />
+      <Education />
+      <SkillsTools />
+      <ResumeContact />
+
+
+      <!--
+        Skills & Tools
+        Education
+        Resume & Contact CTA
+        Additional components will be placed here.
+      -->
+
+
+    </main>
+
+
+    <!-- =====================================
+         07. EXISTING FOOTER
+    ====================================== -->
+
+    <Footer />
+
+    <ScrollAnimation />
+</body>
+
+</html>
+
+
+<style>
+
+  /* =====================================
+     01. GLOBAL DESIGN SYSTEM
+  ===================================== */
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+
+    margin: 0;
+
+    background: #ffffff;
+
+    color: #344054;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+
+  }
+
+
+  /* =====================================
+     02. HEADER NAVIGATION
+  ===================================== */
+
+  .about-header {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    padding: 26px 20px 0;
+
+  }
+
+  .about-header nav {
+
+    width: min(100%, 660px);
+
+    height: 66px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    padding: 8px;
+
+    background: #171717;
+
+    border-radius: 60px;
+
+  }
+
+  .about-header nav a {
+
+    display: flex;
+
+    flex: 1;
+
+    align-items: center;
+
+    justify-content: center;
+
+    height: 100%;
+
+    border-radius: 60px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: 400;
+
+    text-decoration: none;
+
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+
+  }
+
+  .about-header nav a.active {
+
+    background: #fd853a;
+
+    font-weight: 700;
+
+  }
+
+  .about-header nav a:not(.active):hover {
+
+    background: rgba(255,255,255,.09);
+
+  }
+
+
+  /* =====================================
+     03. ABOUT INTRO SECTION
+  ===================================== */
+
+  .about-intro {
+
+    width: 100%;
+
+    padding: 64px 0 40px;
+
+    min-height: calc(100svh - 92px);
+
+    display: flex;
+
+    align-items: center;
+
+    overflow: hidden;
+
+  }
+
+  .about-container {
+
+    width: 90%;
+
+    max-width: 1298px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 640fr)
+      minmax(0, 603fr);
+
+    align-items: center;
+
+    gap: clamp(28px, 3.33vw, 48px);
+
+  }
+
+
+  /* =====================================
+     04. LEFT CONTENT
+  ===================================== */
+
+  .about-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: clamp(18px, 2.5svh, 28px);
+
+    min-width: 0;
+
+  }
+
+
+  /* HELLO CHIP */
+
+  .hello-wrapper {
+
+    position: relative;
+
+    display: inline-flex;
+
+    margin-top: 14px;
+
+  }
+
+  .hello-chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 9px 24px;
+
+    border: 1px solid #171717;
+
+    border-radius: 50px;
+
+    color: #171717;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+  }
+
+  .hello-decoration {
+
+    position: absolute;
+
+    width: 26px;
+
+    height: 28px;
+
+    right: -25px;
+
+    top: -18px;
+
+  }
+
+
+  /* =====================================
+     05. TYPOGRAPHY
+  ===================================== */
+
+  .about-content h1 {
+
+    margin: 0;
+
+    color: #344054;
+
+    font-size: clamp(44px, 4.45vw, 64px);
+
+    font-weight: 700;
+
+    letter-spacing: -.025em;
+
+    line-height: 1.12;
+
+  }
+
+  .about-content h1 span {
+
+    color: #fd853a;
+
+  }
+
+  .about-description {
+
+    margin: 0;
+
+    color: #475467;
+
+    font-size: clamp(17px, 1.39vw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+  }
+
+  .about-secondary {
+
+    margin: 0;
+
+    color: #667085;
+
+    font-size: clamp(15px, 1.25vw, 18px);
+
+    line-height: 1.55;
+
+  }
+
+
+  /* =====================================
+     06. PERSONAL INFORMATION CHIPS
+  ===================================== */
+
+  .about-facts {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+
+    max-width: 580px;
+
+  }
+
+  .fact-chip {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    min-height: 44px;
+
+    background: #f2f4f7;
+
+    border-radius: 50px;
+
+    font-size: 16px;
+
+    font-weight: 500;
+
+    color: #344054;
+
+  }
+
+  .fact-chip svg {
+
+    width: 18px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+    color: #fd853a;
+
+  }
+
+
+  /* =====================================
+     07. ACTION BUTTONS
+  ===================================== */
+
+  .about-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+  }
+
+  .about-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 58px;
+
+    padding: 16px 28px;
+
+    border-radius: 60px;
+
+    font-size: 18px;
+
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+      background-color 250ms ease,
+      color 250ms ease,
+      transform 250ms ease;
+
+  }
+
+  .about-button svg {
+
+    width: 24px;
+
+    height: 24px;
+
+    flex-shrink: 0;
+
+    transition: transform 300ms ease;
+
+  }
+
+  .resume-button {
+
+    background: #fd853a;
+
+    color: #ffffff;
+
+    border: 1px solid #fd853a;
+
+  }
+
+  .resume-button:hover {
+
+    background: #ed7025;
+
+  }
+
+  .resume-button:hover svg {
+
+    transform: translateY(3px);
+
+  }
+
+  .contact-button {
+
+    background: #ffffff;
+
+    color: #344054;
+
+    border: 1px solid #171717;
+
+  }
+
+  .contact-button:hover {
+
+    color: #ffffff;
+
+    background: #171717;
+
+  }
+
+  .contact-button:hover svg {
+
+    transform: translate(3px, -3px);
+
+  }
+
+  .about-button:active {
+
+    transform: scale(.97);
+
+  }
+
+
+  /* =====================================
+     08. PROFILE IMAGE
+  ===================================== */
+
+  .about-visual {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    max-width: 603px;
+
+    aspect-ratio: 603 / 600;
+
+    justify-self: center;
+
+  }
+
+  .about-portrait {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    user-select: none;
+
+    transition:
+      transform 350ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+
+  /* =====================================
+     09. PROFILE RING INTERACTION
+  ===================================== */
+
+  .portrait-rings {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+  }
+
+  .portrait-ring {
+
+    position: absolute;
+
+    top: 42%;
+
+    left: 50%;
+
+    width: var(--ring-size);
+
+    aspect-ratio: 1;
+
+    border: var(--ring-stroke) solid #fd853a;
+
+    border-radius: 50%;
+
+    opacity: 0;
+
+    transform:
+      translate(-50%, -50%)
+      scale(.48);
+
+    transition:
+      transform 350ms
+      cubic-bezier(.22, 1, .36, 1),
+      opacity 250ms ease;
+
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .about-visual:hover .portrait-ring {
+
+      opacity: 1;
+
+      transform:
+        translate(-50%, -50%)
+        scale(1);
+
+    }
+
+    .about-visual:hover .about-portrait {
+
+      transform: translateY(10px);
+
+    }
+
+  }
+
+
+  /* =====================================
+     10. DESKTOP VIEWPORT FIT
+  ===================================== */
+
+  @media (min-width: 1025px)
+  and (min-height: 620px) {
+
+    .about-intro {
+
+      padding: 40px 0 64px;
+
+    }
+
+    .about-visual {
+
+      max-width: min(
+        603px,
+        calc((100svh - 220px) * 1.005)
+      );
+
+    }
+
+    .about-content {
+
+      gap: clamp(16px, 2.6svh, 28px);
+
+    }
+
+  }
+
+
+  /* =====================================
+     11. TABLET RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 1024px) {
+
+    .about-intro {
+
+      padding: 56px 0;
+
+      min-height: auto;
+
+    }
+
+    .about-container {
+
+      gap: 28px;
+
+    }
+
+    .about-content {
+
+      gap: 22px;
+
+    }
+
+    .about-content h1 {
+
+      font-size: 48px;
+
+    }
+
+    .about-description {
+
+      font-size: 17px;
+
+    }
+
+    .fact-chip {
+
+      font-size: 14px;
+
+    }
+
+    .about-button {
+
+      font-size: 16px;
+
+      padding: 12px 22px;
+
+      min-height: 52px;
+
+    }
+
+  }
+
+
+  /* =====================================
+     12. MOBILE RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 680px) {
+
+    .about-header {
+
+      padding: 18px 14px 0;
+
+    }
+
+    .about-header nav {
+
+      height: 54px;
+
+      padding: 5px;
+
+      gap: 2px;
+
+    }
+
+    .about-header nav a {
+
+      font-size: 12px;
+
+    }
+
+    .about-intro {
+
+      padding: 40px 0 56px;
+
+    }
+
+    .about-container {
+
+      width: calc(100% - 40px);
+
+      grid-template-columns: 1fr;
+
+      gap: 40px;
+
+    }
+
+    .about-content h1 {
+
+      font-size: 44px;
+
+    }
+
+    .about-description {
+
+      font-size: 17px;
+
+    }
+
+    .about-secondary {
+
+      font-size: 16px;
+
+    }
+
+    .about-visual {
+
+      max-width: 420px;
+
+    }
+
+    .about-actions {
+
+      width: 100%;
+
+      gap: 12px;
+
+    }
+
+    .resume-button {
+
+      flex: 1;
+
+    }
+
+  }
+
+
+  /* =====================================
+     13. ACCESSIBILITY
+  ===================================== */
+
+  a:focus-visible {
+
+    outline: 2px solid #fd853a;
+
+    outline-offset: 4px;
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    :global(html) {
+
+      scroll-behavior: auto;
+
+    }
+
+    .about-portrait,
+    .portrait-ring,
+    .about-button,
+    .about-button svg {
+
+      transition: none;
+
+    }
+
+    .about-visual:hover .about-portrait {
+
+      transform: none;
+
+    }
+
+    .about-visual:hover .portrait-ring {
+
+      opacity: 0;
+
+    }
+
+  }
+
+</style>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  async function connectAboutContent() {
+    const main = document.querySelector("main");
+
+    const isPreview = new URLSearchParams(
+      window.location.search
+    ).get("cms-preview") === "draft";
+
+    function notice(message: string) {
+      const bar = document.createElement("div");
+
+      Object.assign(bar.style, {
+        position: "fixed",
+        top: "12px",
+        right: "12px",
+        zIndex: "9999",
+        background: "#171717",
+        color: "#fff",
+        padding: "12px 16px",
+        borderRadius: "8px",
+        fontSize: "12px",
+        display: "flex",
+        gap: "16px",
+        alignItems: "center"
+      });
+
+      const label = document.createElement("span");
+      label.textContent = message;
+
+      const exit = document.createElement("a");
+      exit.href = "/about/";
+      exit.textContent = "Exit preview";
+      exit.style.color = "#fd853a";
+
+      bar.append(label, exit);
+      document.body.append(bar);
+    }
+
+    try {
+      const result = await getWebsiteContent();
+
+      const profile = result.content.profile?.find(
+        item => item.item_key === "main-draft"
+      )?.content;
+
+      if (!profile || !main) {
+        if (isPreview) notice("About preview unavailable");
+        return;
+      }
+
+      function normalize(text: string) {
+        return text
+          .replace(/\s+/g, " ")
+          .replace(/[’‘]/g, "'")
+          .trim()
+          .toLowerCase();
+      }
+
+      const fields = [
+        ["About me", "about_heading"],
+        ["Hello!", "greeting"],
+        ["Chennai, Tamil Nadu, India", "location"],
+        ["1.5 Years", "experience"],
+        ["UI/Growth Designer", "role"],
+        ["NMW Internet Technologies", "company"],
+        [
+          "I'm Dhanush S, a UI/UX Designer in Chennai with 1.5 years of experience designing web and mobile products. I turn business requirements into clear user flows, wireframes, interactive prototypes and responsive interfaces.",
+          "biography"
+        ],
+        [
+          "I work closely with developers, and a working knowledge of HTML and CSS helps me keep designs practical to build.",
+          "about_description"
+        ]
+      ];
+
+      const walker = document.createTreeWalker(
+        main,
+        NodeFilter.SHOW_TEXT
+      );
+
+      const nodes: Node[] = [];
+
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+
+        if (
+          !node.parentElement?.closest(
+            "script,style,svg,nav,footer,header"
+          )
+        ) {
+          nodes.push(node);
+        }
+      }
+
+      let updated = 0;
+      const unmatched: string[] = [];
+
+      for (const [original, key] of fields) {
+        const value = profile[key];
+
+        if (
+          typeof value !== "string" ||
+          !value.trim()
+        ) continue;
+
+        let matched = false;
+
+        for (const node of nodes) {
+          if (
+            normalize(node.textContent || "") ===
+            normalize(original)
+          ) {
+            node.textContent = value;
+            matched = true;
+            updated++;
+          }
+        }
+
+        if (!matched) unmatched.push(key);
+      }
+
+      if (unmatched.length) {
+        console.warn(
+          "About CMS fields not matched:",
+          unmatched
+        );
+      }
+
+      if (isPreview) {
+        notice(`Draft preview - About (${updated} fields)`);
+      }
+
+    } catch (error) {
+      console.warn("About CMS unavailable", error);
+
+      if (isPreview) {
+        notice("Preview unavailable - original content shown");
+      }
+    }
+  }
+
+  void connectAboutContent();
+</script>
+
+<script>
+  import { connectPortrait } from "../lib/websiteMedia";
+
+  void connectPortrait(".about-portrait img, img.about-portrait");
+</script>

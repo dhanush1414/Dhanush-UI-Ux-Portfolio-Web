@@ -1,0 +1,711 @@
+---
+import ScrollAnimation from "../Components/ScrollAnimation.astro";
+import PageTransition from "../Components/PageTransition.astro";
+import Header from "../Components/Header.astro";
+import "../Styles/fonts.css";
+import Footer from "../Components/Footer.astro";
+import ProjectCard from "../Components/ProjectCard.astro";
+import projectData from "../Data/Projects.json";
+import ProjectShowcase from "../Components/ProjectShowcase.astro";
+
+const projects = projectData.filter(
+  project => project.published
+);
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+---
+
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <meta name="description" content="Explore my UI/UX design portfolio, digital product projects and design case studies." />
+
+  <title>Projects — Dhanush S | Design Portfolio</title>
+
+  <link rel="icon" href="/favicon.ico" />
+
+  <link rel="preconnect"
+    href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <PageTransition />
+</head>
+
+
+<body>
+
+  <!-- 01. COMMON HEADER -->
+
+  <Header />
+
+
+  <!-- 02. PROJECTS MAIN PAGE -->
+
+  <main class="projects-page">
+
+    <section aria-labelledby="projects-title">
+
+      <!-- PROJECTS HEADING -->
+
+      <div class="projects-intro">
+
+        <h1 id="projects-title">
+
+          Lets have a look at
+          <br />
+          my <span>projects</span>
+
+        </h1>
+
+
+        <!-- HIRE ME BUTTON -->
+
+        <a class="hire-button" href="/contact">
+
+          <span>Hire me</span>
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 19L19 5M5 5H19V19"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </a>
+
+      </div>
+
+
+      <!-- 03. DYNAMIC PROJECTS GRID -->
+
+      {projects.length > 0 ? (
+
+        <>
+
+          <div class="projects-grid">
+
+            {projects.map(project => (
+
+              <ProjectCard project={project} />
+
+            ))}
+
+          </div>
+
+          {projects.some(project => project.demo) && (
+            <p class="demo-note">
+              Sample projects are displayed while
+              the portfolio is being prepared.
+            </p>
+          )}
+
+        </>
+
+      ) : (
+
+        <div class="projects-empty">
+
+          <h2>New projects coming soon</h2>
+
+          <p>
+            Check back for my latest design projects.
+          </p>
+
+          <a class="hire-button" href="/contact">
+            Let's talk
+          </a>
+
+        </div>
+
+      )}
+
+    </section>
+
+  
+      <div
+        id="cms-project-empty"
+        class="projects-empty"
+        hidden
+      >
+        <h2>New projects coming soon</h2>
+        <p>Check back for my latest design projects.</p>
+        <a class="hire-button" href="/contact">
+          Let's talk
+        </a>
+      </div>
+
+</main>
+
+
+  <!-- 04. EXISTING FOOTER -->
+
+  <Footer />
+  <ProjectShowcase />
+
+  <ScrollAnimation />
+</body>
+
+</html>
+
+
+<style>
+
+  /* GLOBAL DESIGN SYSTEM */
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #ffffff;
+    color: #344054;
+    font-family: "Lufga", "Urbanist", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+
+  /* CONSISTENT HEADER */
+
+  .projects-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 26px 20px 0;
+  }
+
+  .projects-header nav {
+    width: min(660px, 100%);
+    height: 66px;
+    padding: 8px;
+    gap: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #171717;
+    border-radius: 60px;
+  }
+
+  .projects-header nav a {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: none;
+    border-radius: 60px;
+
+    transition:
+      background-color 250ms ease;
+  }
+
+  .projects-header nav a.active {
+    background: #fd853a;
+    font-weight: 700;
+  }
+
+  .projects-header nav a:not(.active):hover {
+    background: rgba(255, 255, 255, .09);
+  }
+
+
+  /* PAGE CONTAINER */
+
+  .projects-page {
+    width: 90%;
+    max-width: 1298px;
+    margin: 0 auto;
+    padding:
+      clamp(48px, 6.74vw, 97px)
+      0
+      120px;
+  }
+
+
+  /* PROJECTS INTRO */
+
+  .projects-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+
+  .projects-intro h1 {
+    margin: 0;
+    color: #344054;
+    font-size: clamp(36px, 3.33vw, 48px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+  }
+
+  .projects-intro h1 span {
+    color: #fd853a;
+  }
+
+
+  /* HIRE ME BUTTON */
+
+  .hire-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 62px;
+    min-width: 202px;
+    padding: 14px 30px;
+    border-radius: 60px;
+    background: #fd853a;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: clamp(20px, 1.78vw, 26px);
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition:
+      background-color 300ms ease,
+      transform 300ms ease;
+  }
+
+  .hire-button svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    transition:
+      transform 744ms
+      cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .hire-button:hover {
+      background: #ec7027;
+    }
+
+    .hire-button:hover svg {
+      transform: translate(4px, -4px);
+    }
+
+  }
+
+  .hire-button:active {
+    transform: scale(.97);
+  }
+
+
+  /* ORIGINAL FIGMA PROJECTS GRID */
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    column-gap: clamp(20px, 1.8vw, 26px);
+    row-gap: clamp(56px, 6.74vw, 97px);
+
+    align-items: start;
+  }
+
+
+  /* DEMO LABEL */
+
+  .demo-note {
+    margin: 40px 0 0;
+    font-size: 14px;
+    color: #667085;
+  }
+
+
+  /* EMPTY STATE */
+
+  .projects-empty {
+    min-height: 360px;
+    border-radius: 35px;
+    background: #f2f4f7;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .projects-empty h2 {
+    margin: 0;
+    font-size: 30px;
+  }
+
+  .projects-empty p {
+    margin: 0;
+    color: #667085;
+  }
+
+
+  /* ACCESSIBILITY */
+
+  a:focus-visible {
+    outline: 2px solid #fd853a;
+    outline-offset: 5px;
+  }
+
+
+  /* TABLET RESPONSIVE */
+
+  @media (max-width: 1024px) {
+
+    .projects-page {
+      padding-top: 56px;
+      padding-bottom: 80px;
+    }
+
+    .projects-intro {
+      margin-bottom: 36px;
+    }
+
+    .projects-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 48px 24px;
+    }
+
+    .hire-button {
+      min-width: 160px;
+      min-height: 54px;
+      padding: 12px 24px;
+      font-size: 20px;
+    }
+
+  }
+
+
+  /* MOBILE RESPONSIVE */
+
+  @media (max-width: 680px) {
+
+    .projects-header {
+      padding: 18px 14px 0;
+    }
+
+    .projects-header nav {
+      height: 54px;
+      padding: 5px;
+      gap: 2px;
+    }
+
+    .projects-header nav a {
+      font-size: 12px;
+    }
+
+    .projects-page {
+      width: calc(100% - 40px);
+      padding: 40px 0 56px;
+    }
+
+    .projects-intro {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .projects-intro h1 {
+      font-size: 36px;
+    }
+
+    .hire-button {
+      min-height: 52px;
+      min-width: 140px;
+      font-size: 18px;
+    }
+
+    .hire-button svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .hire-button,
+    .hire-button svg {
+      transition: none;
+    }
+
+    .hire-button:hover svg,
+    .hire-button:active {
+      transform: none;
+    }
+
+  }
+
+</style>
+
+
+<script>
+  import {
+    getWebsiteProjects,
+    projectHref
+  } from "../lib/websiteProjects";
+
+  async function connectProjectsGrid() {
+
+    const grid = document.querySelector<HTMLElement>(
+      ".projects-grid"
+    );
+
+    const template = grid?.querySelector(
+      ".project-card"
+    );
+
+    if (!grid || !template) return;
+
+    try {
+
+      const result = await getWebsiteProjects();
+
+      const draft = result.mode === "draft";
+
+      const fragment =
+        document.createDocumentFragment();
+
+      result.projects.forEach((project, index) => {
+
+        const card = template.cloneNode(true) as HTMLElement;
+
+        const link =
+          card.querySelector<HTMLAnchorElement>(
+            ".project-link"
+          );
+
+        const image =
+          card.querySelector<HTMLImageElement>(
+            ".project-image img"
+          );
+
+        const title =
+          card.querySelector(".project-title");
+
+        const category =
+          card.querySelector(".project-tag");
+
+        const meta =
+          card.querySelectorAll(".project-meta span");
+
+        if (link) {
+
+          link.href = projectHref(
+            project.slug,
+            draft
+          );
+
+          link.setAttribute(
+            "aria-label",
+            "View project: " + project.title
+          );
+
+        }
+
+        if (image) {
+
+          if (project.thumbnail) {
+            image.src = project.thumbnail;
+          } else {
+            image.removeAttribute("src");
+            image.hidden = true;
+          }
+
+          image.alt =
+            project.name + " project preview";
+
+        }
+
+        if (title) {
+          title.textContent = project.title;
+        }
+
+        if (category) {
+          category.textContent = project.category;
+        }
+
+        [project.author, project.date]
+          .forEach((text, i) => {
+
+            const item = meta[i];
+
+            if (!item) return;
+
+            const dot = item.querySelector("i");
+
+            item.replaceChildren();
+
+            if (dot) item.append(dot);
+
+            item.append(
+              document.createTextNode(text)
+            );
+
+          });
+
+        // Prevent duplicate SVG clip-path IDs.
+
+        const clip = card.querySelector("clipPath");
+
+        const visual =
+          card.querySelector<HTMLElement>(
+            ".project-image"
+          );
+
+        const clipId =
+          "cms-project-clip-" + index;
+
+        if (clip && visual) {
+
+          clip.id = clipId;
+
+          visual.style.clipPath =
+            `url(#${clipId})`;
+
+        }
+
+        fragment.append(card);
+
+      });
+
+      grid.replaceChildren(fragment);
+
+      grid.hidden =
+        result.projects.length === 0;
+
+      const note =
+        document.querySelector<HTMLElement>(
+          ".demo-note"
+        );
+
+      if (note) {
+
+        note.hidden =
+          !result.projects.some(
+            project => project.demo
+          );
+
+      }
+
+      const empty =
+        document.getElementById(
+          "cms-project-empty"
+        );
+
+      if (empty) {
+
+        empty.hidden =
+          result.projects.length > 0;
+
+      }
+
+      if (draft) {
+
+        const bar =
+          document.createElement("div");
+
+        bar.className = "project-preview-bar";
+
+        bar.textContent =
+          "Draft preview - Projects ";
+
+        const exit =
+          document.createElement("a");
+
+        exit.href = "/projects/";
+        exit.textContent = "Exit preview";
+
+        bar.append(exit);
+        document.body.append(bar);
+
+      }
+
+    } catch (error) {
+
+      console.warn(
+        "Projects CMS unavailable",
+        error
+      );
+
+    }
+
+  }
+
+  void connectProjectsGrid();
+</script>
+
+<style>
+  .projects-grid[hidden],
+  .demo-note[hidden],
+  .projects-empty[hidden] {
+    display: none !important;
+  }
+
+  :global(.project-preview-bar) {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 9999;
+    padding: 12px 16px;
+    background: #171717;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  :global(.project-preview-bar a) {
+    color: #fd853a;
+    margin-left: 12px;
+  }
+</style>

@@ -1,0 +1,1798 @@
+
+---
+
+const projects = [
+  {
+    image: "/Images/project-01.png",
+    category: "UI/UX Design",
+    author: "Jayesh Patil",
+    date: "10 Nov, 2023",
+    title:
+      "Design Unraveled: Behind the Scenes of UI/UX Magic",
+  },
+  {
+    image: "/Images/project-02.png",
+    category: "App Design",
+    author: "Jayesh Patil",
+    date: "09 Oct, 2023",
+    title:
+      "Sugee: Loan Management System for Rural Sector.",
+  },
+  {
+    image: "/Images/project-03.png",
+    category: "App Design",
+    author: "Jayesh Patil",
+    date: "13 Aug, 2023",
+    title:
+      "Cinetrade: Innovative way to invest in Digital Media",
+  },
+];
+
+// Duplicate three demo projects into four slides
+const slides = Array.from(
+  { length: 4 },
+  () => projects
+);
+---
+
+<section
+  class="featured-projects"
+  id="featured-projects"
+  aria-labelledby="featured-title"
+>
+
+  <div class="featured-inner">
+
+    <!-- =====================================
+         01. SECTION HEADER
+    ====================================== -->
+
+    <div class="featured-header">
+
+      <h2 id="featured-title">
+        Lets have a look at<br />
+        my <span>portfolio</span>
+      </h2>
+
+      <a class="see-all" href="/projects">
+        See All
+      </a>
+
+    </div>
+
+
+    <!-- =====================================
+         02. CUSTOM FIGMA IMAGE CUTOUT
+    ====================================== -->
+
+    <svg
+      class="clip-definitions"
+      width="0"
+      height="0"
+      aria-hidden="true"
+    >
+
+      <defs>
+
+        <clipPath
+          id="project-card-shape"
+          clipPathUnits="objectBoundingBox"
+        >
+
+          <path d="
+            M .09 0
+            H .91
+            Q 1 0 1 .09
+            V .61
+            Q 1 .69 .91 .69
+            H .86
+            Q .69 .69 .69 .85
+            V .91
+            Q .69 1 .60 1
+            H .09
+            Q 0 1 0 .91
+            V .09
+            Q 0 0 .09 0
+            Z
+          " />
+
+        </clipPath>
+
+      </defs>
+
+    </svg>
+
+
+    <!-- =====================================
+         03. PROJECT CAROUSEL
+    ====================================== -->
+
+    <div
+      class="carousel-window"
+      role="region"
+      aria-label="Featured projects carousel"
+      aria-roledescription="carousel"
+      tabindex="0"
+    >
+
+      <div class="carousel-track">
+
+        {slides.map((slide, slideIndex) => (
+
+          <div
+            class="project-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${slideIndex + 1} of ${slides.length}`}
+            aria-hidden={slideIndex !== 0 ? "true" : "false"}
+            inert={slideIndex !== 0}
+          >
+
+            {slide.map((project) => (
+
+              <article class="project-card">
+
+                <!-- PROJECT IMAGE -->
+
+                <a
+                  class="project-visual"
+                  href="/projects"
+                  aria-label={`View ${project.title}`}
+                  draggable="false"
+                >
+
+                  <div class="project-image">
+
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+
+                  </div>
+
+
+                  <!-- FIGMA ARROW BUTTON -->
+
+                  <div class="project-arrow">
+
+                    <svg
+                      viewBox="0 0 42 42"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+
+                      <path
+                        d="M12.25 29.75 L29.75 12.25
+                           M12.25 12.25 H29.75 V29.75"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+
+                    </svg>
+
+                  </div>
+
+                </a>
+
+
+                <!-- PROJECT CATEGORY -->
+
+                <div class="project-category">
+
+                  {project.category}
+
+                </div>
+
+
+                <!-- PROJECT METADATA -->
+
+                <div class="project-meta">
+
+                  <span>{project.author}</span>
+
+                  <span>{project.date}</span>
+
+                </div>
+
+
+                <!-- PROJECT TITLE -->
+
+                <h3 class="project-title">
+
+                  <a href="/projects">
+                    {project.title}
+                  </a>
+
+                </h3>
+
+              </article>
+
+            ))}
+
+          </div>
+
+        ))}
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================
+         04. FUNCTIONAL PAGINATION
+    ====================================== -->
+
+    <div
+      class="project-indicators"
+      role="group"
+      aria-label="Choose project slide"
+    >
+
+      {slides.map((_, index) => (
+
+        <button
+          type="button"
+          class:list={[
+            "slide-dot",
+            { active: index === 0 }
+          ]}
+          data-slide={index}
+          aria-label={`Go to slide ${index + 1}`}
+          aria-current={index === 0 ? "true" : undefined}
+        >
+
+          <span></span>
+
+        </button>
+
+      ))}
+
+    </div>
+
+    <p class="carousel-status" aria-live="polite">
+      Slide 1 of 4
+    </p>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* =========================================
+     01. SECTION DESIGN TOKENS
+  ========================================= */
+
+  .featured-projects {
+
+    --project-orange: #fd853a;
+    --project-dark: #1d2939;
+    --project-text: #344054;
+    --project-muted: #f2f4f7;
+
+    position: relative;
+
+    width: 100%;
+
+    padding: 48px 0 88px;
+
+    background: #ffffff;
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+
+  }
+
+  .featured-inner {
+
+    width: 90%;
+    max-width: 1298px;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-rows: auto auto auto;
+
+    gap: 24px;
+
+  }
+
+
+  /* =========================================
+     02. SECTION HEADER
+  ========================================= */
+
+  .featured-header {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+  }
+
+  .featured-header h2 {
+
+    margin: 0;
+
+    font-size: clamp(30px, 3.33vw, 48px);
+    font-weight: 700;
+
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+
+    color: var(--project-text);
+
+  }
+
+  .featured-header h2 span {
+
+    color: var(--project-orange);
+
+  }
+
+
+  /* =========================================
+     03. SEE ALL BUTTON
+  ========================================= */
+
+  .see-all {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 120px;
+    height: 46px;
+
+    background: var(--project-orange);
+    color: #ffffff;
+
+    border-radius: 60px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+
+  }
+
+  .see-all:hover {
+
+    background: #eb742b;
+
+  }
+
+  .see-all:active {
+
+    transform: scale(.97);
+
+  }
+
+
+  /* =========================================
+     04. CAROUSEL CONTAINER
+  ========================================= */
+
+  .carousel-window {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+
+    touch-action: pan-y pinch-zoom;
+
+  }
+
+  .carousel-track {
+
+    display: flex;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    transform: translateX(0);
+
+    transition:
+      transform 550ms cubic-bezier(
+        .22, 1, .36, 1
+      );
+
+  }
+
+
+  /* Each slide contains three projects */
+
+  .project-slide {
+
+    flex: 0 0 100%;
+
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+    align-items: start;
+
+  }
+
+  .project-card {
+
+    display: grid;
+
+    grid-template-rows:
+      auto auto auto auto;
+
+    gap: 14px;
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+  }
+
+  .clip-definitions {
+
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+
+  }
+
+
+  /* =========================================
+     05. PROJECT IMAGE
+  ========================================= */
+
+  .project-visual {
+
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 416 / 432;
+
+    container-type: size;
+
+    text-decoration: none;
+
+  }
+
+  .project-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: var(--project-muted);
+
+    clip-path: url(#project-card-shape);
+
+    overflow: hidden;
+
+  }
+
+  .project-image img {
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    user-select: none;
+
+    transition: transform 300ms ease;
+
+  }
+
+  .project-visual:hover .project-image img {
+
+    transform: scale(1.035);
+
+  }
+
+
+  /* =========================================
+     06. CIRCULAR ARROW BUTTON
+  ========================================= */
+
+  .project-arrow {
+
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: min(27.404cqw, 26.4cqh);
+
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--project-dark);
+    color: #ffffff;
+
+    transition:
+      background-color 300ms ease,
+      transform 300ms ease;
+
+    z-index: 2;
+
+  }
+
+  .project-arrow svg {
+
+    display: block;
+
+    width: 63.158%;
+    height: 63.158%;
+
+    flex-shrink: 0;
+
+  }
+
+  .project-visual:hover .project-arrow,
+  .project-visual:focus-visible .project-arrow {
+
+    background: var(--project-orange);
+
+    transform: translateY(4px);
+
+  }
+
+
+  /* =========================================
+     07. PROJECT CATEGORY
+  ========================================= */
+
+  .project-category {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    justify-self: start;
+
+    min-height: 34px;
+
+    padding: 7px 22px;
+
+    background: var(--project-muted);
+    color: #171717;
+
+    border-radius: 24px;
+
+    font-size: 15px;
+    font-weight: 400;
+
+    line-height: 1.3;
+
+  }
+
+
+  /* =========================================
+     08. PROJECT METADATA
+  ========================================= */
+
+  .project-meta {
+
+    display: flex;
+
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px 20px;
+
+    font-size: 14px;
+    font-weight: 400;
+
+    line-height: 1.4;
+
+    color: var(--project-text);
+
+  }
+
+  .project-meta span {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+  }
+
+  .project-meta span::before {
+
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--project-orange);
+
+  }
+
+
+  /* =========================================
+     09. PROJECT TITLE
+  ========================================= */
+
+  .project-title {
+
+    margin: 0;
+
+    font-size: clamp(20px, 2vw, 28px);
+    font-weight: 400;
+
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+
+    color: var(--project-text);
+
+  }
+
+  .project-title a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+    transition: color 180ms ease;
+
+  }
+
+  .project-title a:hover {
+
+    color: var(--project-orange);
+
+  }
+
+
+  /* =========================================
+     10. INTERACTIVE PAGINATION
+  ========================================= */
+
+  .project-indicators {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+  }
+
+  .slide-dot {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+    height: 28px;
+
+    padding: 6px;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+  }
+
+  .slide-dot span {
+
+    display: block;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 20px;
+
+    background: #e4e7ec;
+
+    transition:
+      width 300ms ease,
+      background-color 300ms ease;
+
+  }
+
+  .slide-dot.active span {
+
+    width: 42px;
+
+    background: var(--project-orange);
+
+  }
+
+  .slide-dot:not(.active):hover span {
+
+    background: #98a2b3;
+
+  }
+
+
+  /* Screen reader carousel status */
+
+  .carousel-status {
+
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+
+  }
+
+
+  /* =========================================
+     11. DESKTOP — SINGLE VIEWPORT FIT
+
+     All three project cards visible without
+     additional vertical scrolling.
+  ========================================= */
+
+  @media (min-width: 1025px)
+  and (min-height: 600px) {
+
+    .featured-projects {
+
+      height: 100svh;
+
+      padding:
+        clamp(16px, 3svh, 32px)
+        0
+        84px;
+
+    }
+
+    .featured-inner {
+
+      width: 90%;
+      max-width: 1298px;
+
+      height: 100%;
+      min-height: 0;
+
+      grid-template-rows:
+        auto minmax(0, 1fr) auto;
+
+      gap: clamp(12px, 2.4svh, 24px);
+
+    }
+
+
+    /* Heading scales with viewport height */
+
+    .featured-header h2 {
+
+      font-size: clamp(
+        30px,
+        5svh,
+        48px
+      );
+
+      line-height: 1.12;
+
+    }
+
+
+    /* Keep cards inside available height */
+
+    .carousel-window {
+
+      height: 100%;
+
+    }
+
+    .carousel-track {
+
+      height: 100%;
+
+    }
+
+    .project-slide {
+
+      height: 100%;
+
+      align-items: stretch;
+
+    }
+
+    .project-card {
+
+      height: 100%;
+
+      grid-template-rows:
+        minmax(0, 1fr)
+        auto
+        auto
+        auto;
+
+      gap: clamp(8px, 1.6svh, 16px);
+
+    }
+
+
+    /* Adaptive image height */
+
+    .project-visual {
+
+      width: 100%;
+      height: 100%;
+
+      min-height: 0;
+
+      aspect-ratio: auto;
+
+    }
+
+
+    /* Compact metadata spacing */
+
+    .project-category {
+
+      min-height: 32px;
+
+      padding: 6px 20px;
+
+      font-size: 14px;
+
+    }
+
+    .project-meta {
+
+      font-size: 14px;
+
+    }
+
+
+    /* Reserve title space without truncation */
+
+    .project-title {
+
+      font-size: clamp(
+        19px,
+        3svh,
+        28px
+      );
+
+      line-height: 1.25;
+
+      min-height: 3.75em;
+
+    }
+
+  }
+
+
+  /* =========================================
+     12. SHORT DESKTOP SCREENS
+
+     Allow natural scrolling rather than
+     cutting off important content.
+  ========================================= */
+
+  @media (min-width: 1025px)
+  and (max-height: 599px) {
+
+    .featured-projects {
+
+      height: auto;
+
+      padding: 32px 0 88px;
+
+    }
+
+    .project-title {
+
+      font-size: 22px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     13. TABLET RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 1024px) {
+
+    .featured-projects {
+
+      height: auto;
+
+      padding: 56px 0 96px;
+
+    }
+
+    .featured-inner {
+
+      width: 90%;
+
+      gap: 32px;
+
+    }
+
+    .featured-header h2 {
+
+      font-size: clamp(
+        30px,
+        4.5vw,
+        44px
+      );
+
+    }
+
+    .see-all {
+
+      width: 104px;
+      height: 44px;
+
+      font-size: 14px;
+
+    }
+
+    .project-slide {
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 36px 22px;
+
+    }
+
+    .project-category {
+
+      font-size: 14px;
+
+    }
+
+    .project-meta {
+
+      font-size: 13px;
+
+      gap: 8px 16px;
+
+    }
+
+    .project-title {
+
+      font-size: 22px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     14. MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    .featured-projects {
+
+      padding: 48px 0 96px;
+
+    }
+
+    .featured-inner {
+
+      width: calc(100% - 40px);
+
+      gap: 28px;
+
+    }
+
+    .featured-header {
+
+      gap: 12px;
+
+    }
+
+    .featured-header h2 {
+
+      font-size: 28px;
+
+    }
+
+    .see-all {
+
+      width: 86px;
+      height: 40px;
+
+      font-size: 13px;
+
+    }
+
+    .project-slide {
+
+      grid-template-columns: 1fr;
+
+      gap: 36px;
+
+    }
+
+    .project-card {
+
+      gap: 14px;
+
+    }
+
+    .project-title {
+
+      font-size: 23px;
+
+    }
+
+    .project-visual {
+
+      aspect-ratio: 416 / 432;
+
+    }
+
+  }
+
+
+  /* =========================================
+     15. KEYBOARD ACCESSIBILITY
+  ========================================= */
+
+  .see-all:focus-visible,
+  .project-visual:focus-visible,
+  .project-title a:focus-visible,
+  .slide-dot:focus-visible,
+  .carousel-window:focus-visible {
+
+    outline: 2px solid var(--project-orange);
+
+    outline-offset: -2px;
+
+  }
+
+
+  /* =========================================
+     16. REDUCED MOTION
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .carousel-track,
+    .project-arrow,
+    .project-image img,
+    .project-title a,
+    .slide-dot span,
+    .see-all {
+
+      transition: none;
+
+    }
+
+    .project-visual:hover .project-image img,
+    .project-visual:hover .project-arrow,
+    .project-visual:focus-visible .project-arrow,
+    .see-all:active {
+
+      transform: none;
+
+    }
+
+  }
+
+/* =========================================
+   FIGMA CARD & ARROW CUTOUT FIX
+========================================= */
+
+.project-visual {
+  --arrow-size: min(27.404cqw, 26.4cqh);
+  --arrow-gap: 10px;
+
+  --cutout-size: calc(
+    var(--arrow-size) + var(--arrow-gap)
+  );
+
+  --corner: min(24px, 7cqh);
+
+  --inner-radius: calc(
+    var(--arrow-size) / 2 + var(--arrow-gap)
+  );
+
+  --curve: calc(var(--inner-radius) * .5523);
+}
+
+
+/* Responsive rounded image cutout */
+
+.project-image {
+
+  clip-path: shape(
+
+    from var(--corner) 0,
+
+    line to calc(100% - var(--corner)) 0,
+
+    curve to 100% var(--corner)
+      with 100% 0,
+
+    line to 100% calc(
+      100% - var(--cutout-size) - var(--corner)
+    ),
+
+    curve to
+      calc(100% - var(--corner))
+      calc(100% - var(--cutout-size))
+    with
+      100%
+      calc(100% - var(--cutout-size)),
+
+    line to
+      calc(100% - var(--arrow-size) / 2)
+      calc(100% - var(--cutout-size)),
+
+    curve to
+      calc(100% - var(--cutout-size))
+      calc(100% - var(--arrow-size) / 2)
+    with
+      calc(100% - var(--arrow-size) / 2 - var(--curve))
+      calc(100% - var(--cutout-size))
+    /
+      calc(100% - var(--cutout-size))
+      calc(100% - var(--arrow-size) / 2 - var(--curve)),
+
+    line to
+      calc(100% - var(--cutout-size))
+      calc(100% - var(--corner)),
+
+    curve to
+      calc(100% - var(--cutout-size) - var(--corner))
+      100%
+    with
+      calc(100% - var(--cutout-size)) 100%,
+
+    line to var(--corner) 100%,
+
+    curve to 0 calc(100% - var(--corner))
+      with 0 100%,
+
+    line to 0 var(--corner),
+
+    curve to var(--corner) 0
+      with 0 0,
+
+    close
+
+  );
+
+}
+
+
+/* Perfect circular arrow button */
+
+.project-arrow {
+  width: var(--arrow-size);
+  height: var(--arrow-size);
+
+  right: 0;
+  bottom: 0;
+
+  border-radius: 50%;
+}
+
+
+/* Preserve hover animation */
+
+.project-visual:hover .project-arrow,
+.project-visual:focus-visible .project-arrow {
+  background: var(--project-orange);
+  transform: translateY(4px);
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual:hover .project-arrow,
+  .project-visual:focus-visible .project-arrow {
+    transform: none;
+  }
+}
+
+/* ===== SECTION SPACING FIX ===== */
+
+@media (min-width: 1025px) {
+
+  .featured-projects {
+    padding-top: 64px;
+  }
+
+}
+
+@media (max-width: 1024px) {
+
+  .featured-projects {
+    padding-top: 48px;
+  }
+
+}
+
+</style>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  import {
+    getWebsiteProjects,
+    projectHref
+  } from "../lib/websiteProjects";
+
+
+  /* =========================================
+     FUNCTIONAL PROJECT CAROUSEL
+  ========================================= */
+
+  document
+    .querySelectorAll<HTMLElement>(".featured-projects")
+    .forEach(async (section) => {
+
+      // Load CMS cards before carousel initialization.
+
+      try {
+
+        const website = await getWebsiteContent();
+
+        const preferences =
+          website.content.settings?.find(
+            item => item.item_key === "main-draft"
+          )?.content || {};
+
+        if (preferences.show_featured_projects === false) {
+
+          (section as HTMLElement).hidden = true;
+          (section as HTMLElement).style.display = "none";
+
+          return;
+
+        }
+
+        const result = await getWebsiteProjects();
+
+        const draft = result.mode === "draft";
+
+        const track = section.querySelector(
+          ".carousel-track"
+        );
+
+        const slideTemplate = track?.querySelector(
+          ".project-slide"
+        );
+
+        const cardTemplate = slideTemplate?.querySelector(
+          ".project-card"
+        );
+
+        const pagination = section.querySelector(
+          ".project-indicators"
+        );
+
+        const dotTemplate = pagination?.querySelector(
+          ".slide-dot"
+        );
+
+        const projects = result.projects.filter(
+          project => project.featured
+        );
+
+        if (draft) {
+
+          const seeAll =
+            section.querySelector<HTMLAnchorElement>(
+              ".see-all"
+            );
+
+          if (seeAll) {
+            seeAll.href =
+              "/projects/?cms-preview=draft";
+          }
+
+        }
+
+        if (!projects.length) {
+
+          section.hidden = true;
+          return;
+
+        }
+
+        if (
+          track &&
+          slideTemplate &&
+          cardTemplate &&
+          pagination &&
+          dotTemplate
+        ) {
+
+          const groups = [];
+
+          if (result.source === "demo") {
+
+            for (let i = 0; i < 4; i++) {
+              groups.push(projects);
+            }
+
+          } else {
+
+            for (let i = 0; i < projects.length; i += 3) {
+              groups.push(
+                projects.slice(i, i + 3)
+              );
+            }
+
+          }
+
+          const slideFragment =
+            document.createDocumentFragment();
+
+          const dotFragment =
+            document.createDocumentFragment();
+
+          groups.forEach((group, index) => {
+
+            const slide =
+              slideTemplate.cloneNode(true) as HTMLElement;
+
+            slide.replaceChildren();
+
+            slide.setAttribute(
+              "aria-label",
+              `${index + 1} of ${groups.length}`
+            );
+
+            group.forEach(project => {
+
+              const card =
+                cardTemplate.cloneNode(true) as HTMLElement;
+
+              const image =
+                card.querySelector<HTMLImageElement>(
+                  ".project-image img"
+                );
+
+              const visual =
+                card.querySelector<HTMLAnchorElement>(
+                  ".project-visual"
+                );
+
+              const title =
+                card.querySelector<HTMLAnchorElement>(
+                  ".project-title a"
+                );
+
+              const category =
+                card.querySelector(
+                  ".project-category"
+                );
+
+              const meta =
+                card.querySelectorAll(
+                  ".project-meta span"
+                );
+
+              const href = projectHref(
+                project.slug,
+                draft
+              );
+
+              if (image) {
+
+                if (project.thumbnail) {
+                  image.src = project.thumbnail;
+                } else {
+                  image.removeAttribute("src");
+                  image.hidden = true;
+                }
+
+                image.alt = project.title;
+
+              }
+
+              if (visual) {
+
+                visual.href = href;
+
+                visual.setAttribute(
+                  "aria-label",
+                  "View " + project.title
+                );
+
+              }
+
+              if (title) {
+
+                title.textContent = project.title;
+                title.href = href;
+
+              }
+
+              if (category) {
+                category.textContent =
+                  project.category;
+              }
+
+              if (meta[0]) {
+                meta[0].textContent =
+                  project.author;
+              }
+
+              if (meta[1]) {
+                meta[1].textContent =
+                  project.date;
+              }
+
+              slide.append(card);
+
+            });
+
+            slideFragment.append(slide);
+
+            const dot =
+              dotTemplate.cloneNode(true) as HTMLButtonElement;
+
+            dot.dataset.slide = String(index);
+
+            dot.setAttribute(
+              "aria-label",
+              `Go to slide ${index + 1}`
+            );
+
+            dotFragment.append(dot);
+
+          });
+
+          track.replaceChildren(slideFragment);
+
+          pagination.replaceChildren(dotFragment);
+
+          (pagination as HTMLElement).hidden =
+            groups.length < 2;
+
+        }
+
+      } catch (error) {
+
+        console.warn(
+          "Featured projects CMS unavailable",
+          error
+        );
+
+      }
+
+
+
+      const carousel =
+        section.querySelector<HTMLElement>(
+          ".carousel-window"
+        );
+
+      const track =
+        section.querySelector<HTMLElement>(
+          ".carousel-track"
+        );
+
+      const slides = Array.from(
+        section.querySelectorAll<HTMLElement>(
+          ".project-slide"
+        )
+      );
+
+      const dots = Array.from(
+        section.querySelectorAll<HTMLButtonElement>(
+          ".slide-dot"
+        )
+      );
+
+      const status =
+        section.querySelector<HTMLElement>(
+          ".carousel-status"
+        );
+
+      if (!carousel || !track || !slides.length) {
+        return;
+      }
+
+      let activeSlide = 0;
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      let touchEndX = 0;
+      let touchEndY = 0;
+
+      let trackingTouch = false;
+
+
+      /* =====================================
+         CHANGE CURRENT SLIDE
+      ====================================== */
+
+      function goToSlide(index: number) {
+
+        activeSlide =
+          (index + slides.length) % slides.length;
+
+
+        /* Smooth horizontal movement */
+
+        track!.style.transform =
+          `translateX(-${activeSlide * 100}%)`;
+
+
+        /* Update active pagination */
+
+        dots.forEach((dot, dotIndex) => {
+
+          const isActive =
+            dotIndex === activeSlide;
+
+          dot.classList.toggle(
+            "active",
+            isActive
+          );
+
+          if (isActive) {
+
+            dot.setAttribute(
+              "aria-current",
+              "true"
+            );
+
+          } else {
+
+            dot.removeAttribute(
+              "aria-current"
+            );
+
+          }
+
+        });
+
+
+        /* Disable inactive slide interactions */
+
+        slides.forEach((slide, slideIndex) => {
+
+          const isActive =
+            slideIndex === activeSlide;
+
+          if (
+            !isActive &&
+            slide.contains(document.activeElement)
+          ) {
+            carousel!.focus({
+              preventScroll: true
+            });
+          }
+
+          slide.inert = !isActive;
+
+          slide.setAttribute(
+            "aria-hidden",
+            String(!isActive)
+          );
+
+        });
+
+
+        /* Accessibility announcement */
+
+        if (status) {
+
+          status.textContent =
+            `Slide ${activeSlide + 1} of ${slides.length}`;
+
+        }
+
+      }
+
+
+      /* =====================================
+         PAGINATION CLICK
+      ====================================== */
+
+      dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+          goToSlide(index);
+
+        });
+
+      });
+
+
+      /* =====================================
+         KEYBOARD LEFT / RIGHT NAVIGATION
+      ====================================== */
+
+      section.addEventListener("keydown", (event) => {
+
+        if (event.key === "ArrowRight") {
+
+          event.preventDefault();
+
+          goToSlide(activeSlide + 1);
+
+        }
+
+        if (event.key === "ArrowLeft") {
+
+          event.preventDefault();
+
+          goToSlide(activeSlide - 1);
+
+        }
+
+      });
+
+
+      /* =====================================
+         MOBILE TOUCH SWIPE
+      ====================================== */
+
+      carousel.addEventListener(
+        "touchstart",
+        (event) => {
+
+          trackingTouch =
+            event.touches.length === 1;
+
+          if (!trackingTouch) return;
+
+          touchStartX =
+            event.touches[0].clientX;
+
+          touchStartY =
+            event.touches[0].clientY;
+
+        },
+        { passive: true }
+      );
+
+
+      carousel.addEventListener(
+        "touchcancel",
+        () => {
+
+          trackingTouch = false;
+
+        },
+        { passive: true }
+      );
+
+
+      carousel.addEventListener(
+        "touchend",
+        (event) => {
+
+          if (!trackingTouch) return;
+
+          trackingTouch = false;
+
+          touchEndX =
+            event.changedTouches[0].clientX;
+
+          touchEndY =
+            event.changedTouches[0].clientY;
+
+          const differenceX =
+            touchStartX - touchEndX;
+
+          const differenceY =
+            touchStartY - touchEndY;
+
+
+          /* Preserve vertical page scrolling */
+
+          if (
+            Math.abs(differenceX) <
+            Math.abs(differenceY) * 1.5
+          ) return;
+
+
+          /* Swipe left */
+
+          if (differenceX > 50) {
+
+            goToSlide(activeSlide + 1);
+
+          }
+
+
+          /* Swipe right */
+
+          if (differenceX < -50) {
+
+            goToSlide(activeSlide - 1);
+
+          }
+
+        },
+        { passive: true }
+      );
+
+
+      /* Initialize first slide */
+
+      goToSlide(0);
+
+    });
+
+</script>
+
+<style>
+  .featured-projects[hidden],
+  .project-indicators[hidden] {
+    display: none !important;
+  }
+</style>

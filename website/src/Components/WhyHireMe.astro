@@ -1,0 +1,871 @@
+
+---
+/* Original Figma circular ring properties */
+
+const rings = [
+  { size: 314, hover: 624, stroke: 1 },
+  { size: 314, hover: 590, stroke: 2 },
+  { size: 294, hover: 552, stroke: 3 },
+  { size: 270, hover: 506, stroke: 4 },
+  { size: 244, hover: 460, stroke: 5 },
+  { size: 218, hover: 410, stroke: 6 },
+];
+---
+
+<section
+  class="hire-section"
+  id="why-hire-me"
+  aria-labelledby="hire-title"
+>
+
+  <div class="hire-container">
+
+    <!-- =====================================
+         01. PROFILE IMAGE AND ANIMATED RINGS
+    ====================================== -->
+
+    <div class="hire-visual">
+
+      <div class="hire-rings" aria-hidden="true">
+
+        {rings.map((ring) => (
+
+          <span
+            class="hire-ring"
+            style={`
+              --ring-size: ${ring.size / 603 * 100}%;
+              --ring-hover-size: ${ring.hover / 603 * 100}%;
+              --ring-stroke: ${ring.stroke / 603 * 100}cqw;
+            `}
+          ></span>
+
+        ))}
+
+      </div>
+
+      <img
+        class="hire-portrait"
+        src="/Images/hire-me.png"
+        alt="Portfolio profile illustration"
+        loading="lazy"
+        decoding="async"
+        draggable="false"
+      />
+
+    </div>
+
+
+    <!-- =====================================
+         02. SECTION CONTENT
+    ====================================== -->
+
+    <div class="hire-content">
+
+      <h2 id="hire-title">
+
+        Why <span>Hire me</span>?
+
+      </h2>
+
+
+      <!-- DESCRIPTION -->
+
+      <p class="hire-description">
+
+        Lorem ipsum dolor sit amet, consectetur
+        adipiscing elit. Duis lacus nunc, posuere
+        in justo vulputate, bibendum sodales
+
+      </p>
+
+
+      <!-- PROJECT STATISTICS -->
+
+      <div class="hire-stats">
+
+        <div class="hire-stat">
+
+          <strong>20+</strong>
+
+          <span>Project Completed</span>
+
+        </div>
+
+        <div class="hire-stat">
+
+          <strong>10+</strong>
+
+          <span>Clients</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- HIRE ME BUTTON -->
+
+      <a
+        class="hire-button"
+        href="#project-enquiry"
+      >
+
+        Hire me
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* =========================================
+     01. SECTION DESIGN TOKENS
+  ========================================= */
+
+  .hire-section {
+
+    --hire-orange: #fd853a;
+    --hire-heading: #344054;
+    --hire-dark: #171717;
+    --hire-background: #f2f4f7;
+    --hire-muted: #667085;
+
+    --hire-easing:
+      cubic-bezier(.68, -.35, .27, 1.35);
+
+    position: relative;
+    isolation: isolate;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    min-height: 806px;
+
+    padding: 103px 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: var(--hire-background);
+
+    border-radius: 50px;
+
+    overflow: hidden;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+  }
+
+
+  /* =========================================
+     02. CONTENT CONTAINER
+  ========================================= */
+
+  .hire-container {
+
+    position: relative;
+
+    width: 90%;
+
+    max-width: 1298px;
+
+    min-width: 0;
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 603fr)
+      minmax(0, 696fr);
+
+    align-items: center;
+
+    gap: 0;
+
+    overflow: visible;
+
+    container-type: inline-size;
+
+  }
+
+
+  /* =========================================
+     03. PROFILE IMAGE AREA
+  ========================================= */
+
+  .hire-visual {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    max-width: 603px;
+
+    min-width: 0;
+
+    aspect-ratio: 603 / 600;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: visible;
+
+    container-type: inline-size;
+
+  }
+
+
+  /* Original Figma profile image */
+
+  .hire-portrait {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    user-select: none;
+
+    transform: translate(0, 0);
+
+    transition:
+      transform 300ms var(--hire-easing);
+
+  }
+
+
+  /* =========================================
+     04. CIRCULAR RING CONTAINER
+  ========================================= */
+
+  .hire-rings {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    overflow: visible;
+
+  }
+
+
+  /* =========================================
+     05. ORIGINAL FIGMA DEFAULT RINGS
+
+     Default: Invisible
+     Hover: Six expanding orange circles
+  ========================================= */
+
+  .hire-ring {
+
+    position: absolute;
+
+    display: block;
+
+    top: 50%;
+
+    left: 50.083%;
+
+    width: var(--ring-size);
+
+    aspect-ratio: 1 / 1;
+
+    box-sizing: border-box;
+
+    border-style: solid;
+
+    border-color: var(--hire-orange);
+
+    border-width: 1px;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    opacity: 0;
+
+    transform: translate(-50%, -50%);
+
+    transition:
+      width 300ms var(--hire-easing),
+      top 300ms var(--hire-easing),
+      left 300ms var(--hire-easing),
+      border-width 300ms var(--hire-easing),
+      opacity 300ms ease;
+
+    pointer-events: none;
+
+  }
+
+
+  /* =========================================
+     06. FIGMA SMART ANIMATE HOVER EFFECT
+  ========================================= */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .hire-visual:hover .hire-ring {
+
+      width: var(--ring-hover-size);
+
+      top: 38.6667%;
+
+      left: 48.4245%;
+
+      border-width: var(--ring-stroke);
+
+      opacity: 1;
+
+    }
+
+
+    /* Portrait moves slightly downward */
+
+    .hire-visual:hover .hire-portrait {
+
+      transform: translate(.166%, 2%);
+
+    }
+
+  }
+
+
+  /* =========================================
+     07. RIGHT SIDE CONTENT
+  ========================================= */
+
+  .hire-content {
+
+    position: relative;
+
+    z-index: 3;
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: clamp(28px, 3.62cqw, 47px);
+
+  }
+
+
+  /* =========================================
+     08. SECTION HEADING
+  ========================================= */
+
+  .hire-content h2 {
+
+    margin: 0;
+
+    font-size:
+      clamp(36px, 4.93cqw, 64px);
+
+    font-weight: 600;
+
+    line-height: 1.1;
+
+    letter-spacing: -.025em;
+
+    color: var(--hire-heading);
+
+  }
+
+  .hire-content h2 span {
+
+    color: var(--hire-orange);
+
+  }
+
+
+  /* =========================================
+     09. DESCRIPTION TEXT
+  ========================================= */
+
+  .hire-description {
+
+    width: 100%;
+
+    max-width: 444px;
+
+    margin: 0;
+
+    font-size:
+      clamp(16px, 1.54cqw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.45;
+
+    letter-spacing: -.01em;
+
+    color: var(--hire-muted);
+
+  }
+
+
+  /* =========================================
+     10. PROJECT STATISTICS
+  ========================================= */
+
+  .hire-stats {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    width: 100%;
+
+  }
+
+  .hire-stat {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 10px;
+
+  }
+
+
+  /* Bold number typography */
+
+  .hire-stat strong {
+
+    display: block;
+
+    margin: 0;
+
+    font-size:
+      clamp(30px, 2.77cqw, 36px);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: -.02em;
+
+    color: #1d2939;
+
+  }
+
+
+  /* Statistics labels */
+
+  .hire-stat span {
+
+    display: block;
+
+    font-size:
+      clamp(15px, 1.54cqw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    color: var(--hire-muted);
+
+  }
+
+
+  /* =========================================
+     11. HIRE ME BUTTON
+  ========================================= */
+
+  .hire-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: clamp(164px, 18cqw, 234px);
+
+    height: clamp(64px, 8.31cqw, 108px);
+
+    padding: 12px 24px;
+
+    border: 1px solid var(--hire-dark);
+
+    border-radius: 32px;
+
+    background: transparent;
+
+    color: var(--hire-dark);
+
+    font-size:
+      clamp(22px, 2.46cqw, 32px);
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+      background-color 200ms ease-out,
+      color 200ms ease-out,
+      border-color 200ms ease-out,
+      transform 200ms ease-out;
+
+  }
+
+
+  /* Original button hover interaction */
+
+  .hire-button:hover,
+  .hire-button:focus-visible {
+
+    background: var(--hire-dark);
+
+    border-color: var(--hire-dark);
+
+    color: #ffffff;
+
+  }
+
+  .hire-button:active {
+
+    transform: scale(.97);
+
+  }
+
+  .hire-button:focus-visible {
+
+    outline: 2px solid var(--hire-orange);
+
+    outline-offset: 5px;
+
+  }
+
+
+  /* =========================================
+     12. DESKTOP SINGLE VIEWPORT FIT
+
+     Extra top space reserved for ring expansion.
+     Prevents circular animation clipping.
+  ========================================= */
+
+  @media (min-width: 1025px)
+  and (min-height: 600px) {
+
+    .hire-section {
+
+      min-height: 100svh;
+
+      padding: 84px 0 96px;
+
+    }
+
+    .hire-visual {
+
+      max-width: min(
+        603px,
+        calc((100svh - 180px) * 1.005)
+      );
+
+      justify-self: center;
+
+    }
+
+    .hire-content {
+
+      gap: clamp(20px, 4svh, 47px);
+
+    }
+
+    .hire-content h2 {
+
+      font-size:
+        clamp(38px, 7.2svh, 64px);
+
+    }
+
+    .hire-button {
+
+      height:
+        clamp(64px, 11svh, 108px);
+
+    }
+
+  }
+
+
+  /* =========================================
+     13. SMALL DESKTOP SCREENS
+  ========================================= */
+
+  @media (min-width: 1025px)
+  and (max-height: 599px) {
+
+    .hire-section {
+
+      min-height: auto;
+
+      padding: 88px 0 96px;
+
+    }
+
+    .hire-visual {
+
+      max-width: 480px;
+
+      justify-self: center;
+
+    }
+
+    .hire-content {
+
+      gap: 24px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     14. TABLET RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 1024px) {
+
+    .hire-section {
+
+      min-height: auto;
+
+      padding: 80px 0 96px;
+
+      border-radius: 36px;
+
+    }
+
+    .hire-container {
+
+      width: 90%;
+
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+      gap: 24px;
+
+    }
+
+    .hire-content {
+
+      gap: 28px;
+
+    }
+
+    .hire-content h2 {
+
+      font-size: 38px;
+
+    }
+
+    .hire-description {
+
+      font-size: 16px;
+
+    }
+
+    .hire-stat strong {
+
+      font-size: 32px;
+
+      font-weight: 700;
+
+    }
+
+    .hire-stat span {
+
+      font-size: 15px;
+
+    }
+
+    .hire-button {
+
+      width: 164px;
+
+      height: 64px;
+
+      border-radius: 22px;
+
+      font-size: 23px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     15. MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    .hire-section {
+
+      min-height: auto;
+
+      padding: 64px 0 104px;
+
+      border-radius: 26px;
+
+    }
+
+    .hire-container {
+
+      width: calc(100% - 40px);
+
+      grid-template-columns: 1fr;
+
+      gap: 32px;
+
+    }
+
+    .hire-visual {
+
+      width: 100%;
+
+      max-width: 400px;
+
+      justify-self: center;
+
+    }
+
+    .hire-content {
+
+      width: 100%;
+
+      gap: 24px;
+
+    }
+
+    .hire-content h2 {
+
+      font-size: 36px;
+
+    }
+
+    .hire-description {
+
+      max-width: none;
+
+      font-size: 16px;
+
+      line-height: 1.6;
+
+    }
+
+    .hire-stats {
+
+      gap: 20px;
+
+    }
+
+    .hire-stat strong {
+
+      font-size: 32px;
+
+      font-weight: 700;
+
+    }
+
+    .hire-stat span {
+
+      font-size: 16px;
+
+    }
+
+    .hire-button {
+
+      width: 100%;
+
+      height: 60px;
+
+      font-size: 22px;
+
+      border-radius: 22px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     16. REDUCED MOTION ACCESSIBILITY
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .hire-ring,
+    .hire-portrait,
+    .hire-button {
+
+      transition: none;
+
+    }
+
+    .hire-visual:hover .hire-ring {
+
+      opacity: 0;
+
+    }
+
+    .hire-visual:hover .hire-portrait,
+    .hire-button:active {
+
+      transform: none;
+
+    }
+
+  }
+
+</style>

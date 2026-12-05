@@ -1,0 +1,304 @@
+
+---
+const tools = [
+  'figma',
+  'illustrator',
+  'adobe-xd',
+  'sketch',
+  'vscode',
+  'chatgpt',
+  'claude',
+];
+---
+
+<div
+  class="tool-trail"
+  data-tool-trail
+  data-tools={JSON.stringify(tools)}
+  aria-hidden="true"
+></div>
+
+<style>
+  .tool-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .tool-trail :global(img) {
+    position: absolute;
+    width: clamp(2.6rem, 5vw, 4.3rem);
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    padding: 0.63rem;
+    border-radius: 23%;
+    background: white;
+    box-shadow: 0 0.55rem 1.4rem #17171720;
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce), (pointer: coarse) {
+    .tool-trail {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const motion = matchMedia(
+    '(prefers-reduced-motion: reduce), (pointer: coarse)',
+  );
+
+  for (const layer of document.querySelectorAll<HTMLElement>('[data-tool-trail]')) {
+
+    const hero = layer.parentElement;
+
+    const tools: string[] = JSON.parse(
+      layer.dataset.tools ?? '[]'
+    );
+
+    if (!hero || tools.length === 0) continue;
+
+    let lastPoint: { x: number; y: number } | undefined;
+    let nextTool = 0;
+
+    const controller = new AbortController();
+    const signal = controller.signal;
+
+
+    /* ==============================
+       FULL WIDTH FIX
+       ============================== */
+
+
+    function syncTrailBounds() {
+
+      const bounds = hero!.getBoundingClientRect();
+
+      layer.style.top = `${bounds.top}px`;
+
+      layer.style.left = '0px';
+
+      layer.style.width =
+        `${document.documentElement.clientWidth}px`;
+
+      layer.style.height = `${bounds.height}px`;
+
+      if (
+        bounds.bottom <= 0 ||
+        bounds.top >= window.innerHeight
+      ) {
+        layer.replaceChildren();
+        lastPoint = undefined;
+      }
+
+    }
+
+    syncTrailBounds();
+
+    const observer = new ResizeObserver(syncTrailBounds);
+
+    observer.observe(hero);
+
+    window.addEventListener(
+      'resize',
+      syncTrailBounds,
+      { passive: true, signal },
+    );
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        syncTrailBounds();
+        lastPoint = undefined;
+      },
+      { passive: true, signal },
+    );
+
+
+    /* ==============================
+       POINTER RESET
+       ============================== */
+
+    document.addEventListener(
+      'pointerout',
+      (event) => {
+        if (!event.relatedTarget) {
+          lastPoint = undefined;
+        }
+      },
+      { signal },
+    );
+
+    window.addEventListener(
+      'blur',
+      () => {
+        lastPoint = undefined;
+      },
+      { signal },
+    );
+
+    motion.addEventListener(
+      'change',
+      () => {
+        lastPoint = undefined;
+        if (motion.matches) layer.replaceChildren();
+      },
+      { signal },
+    );
+
+
+    /* ==============================
+       ORIGINAL ANIMATION
+
+       Only pointer tracking area
+       changed to full browser width.
+       ============================== */
+
+    document.addEventListener('pointermove', (event) => {
+
+      if (motion.matches || event.pointerType !== 'mouse') return;
+
+
+      /* Full-width hero boundary */
+
+      const heroBounds = hero.getBoundingClientRect();
+
+      if (
+        event.clientY < heroBounds.top ||
+        event.clientY > heroBounds.bottom ||
+        event.clientX < 0 ||
+        event.clientX >= document.documentElement.clientWidth
+      ) {
+        lastPoint = undefined;
+        return;
+      }
+
+
+      /* Original interactive element exclusion */
+
+      if (
+        event.target instanceof Element &&
+        event.target.closest('a, button, input')
+      ) {
+        lastPoint = undefined;
+        return;
+      }
+
+
+      const point = {
+        x: event.clientX,
+        y: event.clientY
+      };
+
+      if (!lastPoint) {
+        lastPoint = point;
+        return;
+      }
+
+      const dx = point.x - lastPoint.x;
+      const dy = point.y - lastPoint.y;
+
+
+      /* Original logo spacing */
+
+      if (Math.hypot(dx, dy) < 64) return;
+
+      lastPoint = point;
+
+
+      const bounds = layer.getBoundingClientRect();
+
+      const tool = tools[nextTool++ % tools.length];
+
+      const icon = new Image();
+
+      icon.alt = '';
+      icon.draggable = false;
+
+      icon.src = `/Images/Tools/${tool}.svg`;
+
+      icon.style.left = `${point.x - bounds.left}px`;
+
+      icon.style.top = `${point.y - bounds.top}px`;
+
+      layer.append(icon);
+
+
+      /* Original maximum visible logos */
+
+      if (layer.childElementCount > 8) {
+        layer.firstElementChild?.remove();
+      }
+
+
+      /* Original rotation and drift */
+
+      const angle = Math.max(
+        -16,
+        Math.min(16, dx / 7)
+      );
+
+      const drift = Math.max(
+        -32,
+        Math.min(32, dx / 2)
+      );
+
+
+      /* EXACT ORIGINAL ANIMATION */
+
+      const animation = icon.animate(
+        [
+          {
+            opacity: 0,
+            transform: 'translate(-50%, -50%) scale(.64)',
+          },
+          {
+            opacity: 1,
+            transform: `translate(-50%, -50%) rotate(${angle}deg) scale(1)`,
+            offset: 0.17,
+          },
+          {
+            opacity: 1,
+            offset: 0.46,
+          },
+          {
+            opacity: 0,
+            transform: `translate(calc(-50% + ${drift}px), calc(-50% + 34px))
+              rotate(${angle / 2}deg) scale(.76)`,
+          },
+        ],
+        {
+          duration: 730,
+          easing: 'cubic-bezier(.2,.65,.32,1)',
+        },
+      );
+
+
+      animation.finished.then(
+        () => icon.remove(),
+        () => icon.remove(),
+      );
+
+    }, { passive: true, signal });
+
+
+    /* Cleanup during page navigation */
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        controller.abort();
+        observer.disconnect();
+        layer.remove();
+      },
+      { once: true },
+    );
+
+  }
+</script>

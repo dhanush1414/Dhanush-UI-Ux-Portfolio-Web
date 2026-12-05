@@ -1,0 +1,1292 @@
+
+---
+---
+
+<section id="admin-management" class="dashboard-content" hidden>
+
+  <!-- ENQUIRIES -->
+
+  <div id="mg-enquiries" hidden>
+
+    <div class="page-heading">
+      <div>
+        <h1>Enquiries</h1>
+        <p>Manage messages from your portfolio visitors.</p>
+      </div>
+
+      <button id="mg-refresh" class="button secondary">
+        Refresh
+      </button>
+    </div>
+
+    <div id="mg-message" class="mg-message" role="status" hidden></div>
+
+    <div class="mg-stats">
+      {[
+        ["total", "Total enquiries"],
+        ["new", "New enquiries"],
+        ["read", "Read"],
+        ["replied", "Replied"]
+      ].map(([id, label]) => (
+        <article class="stat-card">
+          <p>{label}</p>
+          <strong id={`mg-count-${id}`}>—</strong>
+        </article>
+      ))}
+    </div>
+
+    <section class="panel">
+
+      <div class="mg-toolbar">
+
+        <input id="mg-search"
+          type="search"
+          placeholder="Search enquiries..."
+          aria-label="Search enquiries"/>
+
+        <select id="mg-status" aria-label="Filter status">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="read">Read</option>
+          <option value="replied">Replied</option>
+          <option value="archived">Archived</option>
+        </select>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table class="mg-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Subject</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="mg-rows"></tbody>
+        </table>
+
+      </div>
+
+      <div id="mg-empty" class="empty-state">
+
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 5H21V19H3ZM3 6L12 13L21 6"/>
+          </svg>
+        </div>
+
+        <h3 id="mg-empty-title">No enquiries yet</h3>
+        <p>Portfolio visitor messages will appear here.</p>
+
+      </div>
+
+      <div class="mg-table-footer" id="mg-result-count">
+        0 enquiries
+      </div>
+
+    </section>
+
+    <div class="mg-notice">
+      Showing up to 200 recent enquiries.
+      Messages from the contact page, home enquiry and footer appear here.
+    </div>
+
+  </div>
+
+
+  <!-- ENQUIRY DETAILS -->
+
+  <dialog id="mg-view"
+    class="mg-dialog"
+    aria-labelledby="mg-view-title">
+
+    <div class="panel-heading">
+      <h2 id="mg-view-title">Enquiry details</h2>
+      <button id="mg-close" class="button secondary">
+        Close
+      </button>
+    </div>
+
+    <div class="mg-body">
+
+      <div class="mg-grid">
+
+        <div>
+          <p class="mg-label">Name</p>
+          <strong id="mg-detail-name"></strong>
+        </div>
+
+        <div>
+          <p class="mg-label">Email address</p>
+          <span id="mg-detail-email"></span>
+        </div>
+
+        <div class="mg-full">
+          <p class="mg-label">Subject</p>
+          <strong id="mg-detail-subject"></strong>
+        </div>
+
+        <div class="mg-full">
+          <p class="mg-label">Received on</p>
+          <span id="mg-detail-date"></span>
+        </div>
+
+        <div class="mg-full">
+          <p class="mg-label">Message</p>
+          <div id="mg-detail-message" class="mg-message-body"></div>
+        </div>
+
+        <label class="mg-full">
+          Enquiry status
+          <select id="mg-detail-status">
+            <option value="new">New</option>
+            <option value="read">Read</option>
+            <option value="replied">Replied</option>
+            <option value="archived">Archived</option>
+          </select>
+        </label>
+
+      </div>
+
+      <p class="muted">
+        Reply via email opens your email application.
+        Mark the enquiry as replied after sending.
+      </p>
+
+      <div id="mg-view-error"
+        class="mg-message error"
+        role="alert" hidden></div>
+
+    </div>
+
+    <div class="mg-dialog-footer">
+
+      <a id="mg-reply" class="button secondary">
+        Reply via email
+      </a>
+
+      <button id="mg-save-status" class="button mg-primary">
+        Save status
+      </button>
+
+    </div>
+
+  </dialog>
+
+
+  <!-- WEBSITE SETTINGS -->
+
+  <div id="mg-settings" hidden>
+
+    <form id="mg-settings-form">
+
+      <div class="page-heading">
+
+        <div>
+          <h1>Settings</h1>
+          <p>Manage your portfolio website configuration.</p>
+        </div>
+
+        <button id="mg-settings-save"
+          type="submit"
+          class="button mg-primary" disabled>
+          Save draft
+        </button>
+
+      </div>
+
+      <div id="mg-settings-message"
+        class="mg-message"
+        role="status" hidden></div>
+
+      <fieldset id="mg-settings-fields" disabled>
+
+        <section class="panel mg-panel">
+
+          <div class="panel-heading">
+            <h2>General settings</h2>
+          </div>
+
+          <div class="mg-body mg-grid">
+
+            <label>
+              Website name
+              <input name="site_name"
+                value="Dhanush — Product Designer"
+                required maxlength="150"/>
+            </label>
+
+            <label>
+              Language
+              <select name="language">
+                <option value="en">English</option>
+                <option value="ta">Tamil</option>
+              </select>
+            </label>
+
+            <label class="mg-full">
+              Footer copyright
+              <input name="copyright"
+                placeholder="Enter copyright text"
+                maxlength="200"/>
+            </label>
+
+            <label class="mg-check mg-full">
+              <input type="checkbox"
+                name="available_for_work" checked/>
+              Available for work
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <section class="panel mg-panel">
+
+          <div class="panel-heading">
+            <h2>SEO settings</h2>
+          </div>
+
+          <div class="mg-body mg-grid">
+
+            <label class="mg-full">
+              Meta title
+              <input name="meta_title"
+                value="Dhanush S — Product Designer"
+                maxlength="150"/>
+            </label>
+
+            <label class="mg-full">
+              Meta description
+              <textarea name="meta_description"
+                rows="4"
+                maxlength="500">Dhanush S — UI/UX and Product Designer Portfolio.</textarea>
+            </label>
+
+            <label class="mg-full">
+              Social sharing image URL
+              <input name="og_image"
+                placeholder="/Images/social-preview.png"/>
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <section class="panel mg-panel">
+
+          <div class="panel-heading">
+            <h2>Website preferences</h2>
+          </div>
+
+          <div class="mg-body mg-preferences">
+
+            <label class="mg-check">
+              <input name="show_featured_projects"
+                type="checkbox" checked/>
+              Show featured projects on home page
+            </label>
+
+            <label class="mg-check">
+              <input name="enable_contact_form"
+                type="checkbox" checked/>
+              Enable contact form
+            </label>
+
+            <label class="mg-check">
+              <input name="enable_resume_download"
+                type="checkbox" checked/>
+              Enable resume download
+            </label>
+
+          </div>
+
+        </section>
+
+      </fieldset>
+
+      <div class="mg-notice">
+        Settings are saved privately as drafts. Publish Changes to update the public website.
+        These preferences will take effect only after
+        public website integration.
+      </div>
+
+      <div class="mg-settings-footer">
+
+        <button id="mg-reload"
+          type="button"
+          class="button secondary">
+          Reload saved settings
+        </button>
+
+        <button id="mg-save-bottom"
+          type="submit"
+          class="button mg-primary" disabled>
+          Save draft
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</section>
+
+
+<style is:global>
+
+  #admin-management .mg-primary {
+    background: #fd853a;
+    color: #182230;
+    font-weight: 600;
+    border: 0;
+  }
+
+  #admin-management .mg-primary:hover {
+    background: #f47527;
+  }
+
+  #admin-management button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .mg-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .mg-stats p {
+    margin: 0 0 12px;
+  }
+
+  .mg-stats strong {
+    font-size: 28px;
+    font-weight: 650;
+  }
+
+  .mg-toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+
+  #admin-management input:not([type="checkbox"]),
+  #admin-management select,
+  #admin-management textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 11px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: white;
+    color: #182230;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  #admin-management input:focus,
+  #admin-management select:focus,
+  #admin-management textarea:focus {
+    outline: 2px solid #fd853a;
+    outline-offset: 1px;
+  }
+
+  #admin-management #mg-search {
+    max-width: 260px;
+  }
+
+  #admin-management #mg-status {
+    width: 150px;
+  }
+
+  .mg-table {
+    min-width: 740px;
+  }
+
+  .mg-table td {
+    overflow-wrap: anywhere;
+  }
+
+  .mg-table-footer {
+    padding: 16px;
+    border-top: 1px solid #e4e7ec;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  .mg-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  .mg-badge.new {
+    background: #fff0e5;
+    color: #b95012;
+  }
+
+  .mg-badge.read {
+    background: #edf4ff;
+    color: #2459a9;
+  }
+
+  .mg-badge.replied {
+    background: #ecfdf3;
+    color: #067647;
+  }
+
+  .mg-badge.archived {
+    background: #f2f4f7;
+    color: #475467;
+  }
+
+  .mg-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    background: #ecfdf3;
+    color: #067647;
+    overflow-wrap: anywhere;
+  }
+
+  .mg-message.error {
+    background: #fff1f0;
+    color: #b42318;
+  }
+
+  .mg-notice {
+    margin-top: 24px;
+    padding: 16px;
+    border-radius: 6px;
+    background: #fff7ed;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .mg-dialog {
+    width: min(680px, 94vw);
+    max-height: 90svh;
+    padding: 0;
+    border: 1px solid #e4e7ec;
+    border-radius: 10px;
+    background: white;
+    color: #182230;
+    overflow: auto;
+  }
+
+  .mg-dialog::backdrop {
+    background: #18223080;
+  }
+
+  .mg-body {
+    padding: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .mg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .mg-full {
+    grid-column: 1 / -1;
+  }
+
+  .mg-label {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #667085;
+  }
+
+  .mg-message-body {
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid #e4e7ec;
+    border-radius: 6px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  #admin-management label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .mg-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e4e7ec;
+  }
+
+  #mg-settings-fields {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .mg-panel {
+    margin-bottom: 24px;
+  }
+
+  #admin-management .mg-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mg-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: #fd853a;
+  }
+
+  .mg-preferences {
+    display: grid;
+    gap: 18px;
+  }
+
+  .mg-settings-footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 900px) {
+    .mg-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .mg-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .mg-body {
+      padding: 16px;
+    }
+
+    .mg-toolbar {
+      flex-wrap: wrap;
+    }
+
+    .mg-stats {
+      gap: 10px;
+    }
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  type Enquiry = {
+    id: string;
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+    status: string;
+    created_at: string;
+  };
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  function text(id: string, value: string) {
+    get(id).textContent = value;
+  }
+
+  function notify(
+    id: string,
+    message: string,
+    error = false
+  ) {
+    const box = get(id);
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+  }
+
+  const panel = get("admin-management");
+  const enquiriesPanel = get("mg-enquiries");
+  const settingsPanel = get("mg-settings");
+
+  const search = get<HTMLInputElement>("mg-search");
+  const filter = get<HTMLSelectElement>("mg-status");
+  const dialog = get<HTMLDialogElement>("mg-view");
+  const detailStatus =
+    get<HTMLSelectElement>("mg-detail-status");
+
+  let enquiries: Enquiry[] = [];
+  let selected: Enquiry | null = null;
+  let enquiryRequest = 0;
+  let enquirySaving = false;
+
+  /* LOAD ENQUIRIES */
+
+  async function loadEnquiries() {
+
+    const request = ++enquiryRequest;
+    const refresh =
+      get<HTMLButtonElement>("mg-refresh");
+
+    refresh.disabled = true;
+
+    get("mg-message").hidden = true;
+    get("mg-rows").replaceChildren();
+
+    enquiries = [];
+
+    get("mg-empty").hidden = false;
+    text("mg-empty-title", "Loading enquiries...");
+
+    for (const key of [
+      "total", "new", "read", "replied"
+    ]) {
+      text(`mg-count-${key}`, "—");
+    }
+
+    try {
+
+      const results = await Promise.all([
+
+        supabase.from("cms_enquiries")
+          .select("id", { count: "exact", head: true }),
+
+        supabase.from("cms_enquiries")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "new"),
+
+        supabase.from("cms_enquiries")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "read"),
+
+        supabase.from("cms_enquiries")
+          .select("id", { count: "exact", head: true })
+          .eq("status", "replied"),
+
+        supabase.from("cms_enquiries")
+          .select("id,name,email,subject,message,status,created_at")
+          .order("created_at", { ascending: false })
+          .limit(200)
+
+      ]);
+
+      if (request !== enquiryRequest) return;
+
+      const failed = results.find(result => result.error);
+
+      if (failed?.error) throw failed.error;
+
+      ["total", "new", "read", "replied"]
+        .forEach((key, index) => {
+          text(
+            `mg-count-${key}`,
+            String(results[index].count ?? "—")
+          );
+        });
+
+      enquiries = (results[4].data || []) as Enquiry[];
+
+      renderEnquiries();
+
+    } catch (error: any) {
+
+      if (request !== enquiryRequest) return;
+
+      text("mg-empty-title", "Unable to load enquiries");
+
+      notify(
+        "mg-message",
+        error.message || "Unable to load messages.",
+        true
+      );
+
+    } finally {
+
+      if (request === enquiryRequest) {
+        refresh.disabled = false;
+      }
+
+    }
+
+  }
+
+
+  /* RENDER TABLE */
+
+  function renderEnquiries() {
+
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = enquiries.filter(item => {
+
+      const matches = [
+        item.name,
+        item.email,
+        item.subject,
+        item.message
+      ].join(" ").toLowerCase().includes(query);
+
+      return matches &&
+        (!filter.value || item.status === filter.value);
+
+    });
+
+    const rows = get("mg-rows");
+    rows.replaceChildren();
+
+    for (const item of filtered) {
+
+      const row = document.createElement("tr");
+
+      const values = [
+        item.name,
+        item.email,
+        item.subject || "—",
+        new Date(item.created_at)
+          .toLocaleDateString("en-GB")
+      ];
+
+      for (const value of values) {
+
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+
+      }
+
+      const status = document.createElement("td");
+      const badge = document.createElement("span");
+
+      badge.className = "mg-badge";
+
+      if (["new", "read", "replied", "archived"]
+        .includes(item.status)) {
+        badge.classList.add(item.status);
+      }
+
+      badge.textContent = item.status;
+      status.append(badge);
+
+      const action = document.createElement("td");
+      const view = document.createElement("button");
+
+      view.type = "button";
+      view.className = "button secondary";
+      view.textContent = "View";
+      view.onclick = () => openEnquiry(item);
+
+      action.append(view);
+      row.append(status, action);
+
+      rows.append(row);
+
+    }
+
+    get("mg-empty").hidden = filtered.length > 0;
+
+    text(
+      "mg-empty-title",
+      enquiries.length
+        ? "No matching enquiries"
+        : "No enquiries yet"
+    );
+
+    text(
+      "mg-result-count",
+      `${filtered.length} displayed enquiries`
+    );
+
+  }
+
+
+  /* VIEW MESSAGE */
+
+  function openEnquiry(item: Enquiry) {
+
+    selected = item;
+
+    text("mg-detail-name", item.name);
+    text("mg-detail-email", item.email);
+    text("mg-detail-subject", item.subject || "No subject");
+
+    text(
+      "mg-detail-date",
+      new Date(item.created_at).toLocaleString("en-GB")
+    );
+
+    text("mg-detail-message", item.message);
+
+    detailStatus.value =
+      item.status === "new" ? "read" : item.status;
+
+    const reply = get<HTMLAnchorElement>("mg-reply");
+
+    const emailValid =
+      /^[^\s@,;?]+@[^\s@,;?]+\.[^\s@,;?]+$/.test(item.email);
+
+    reply.hidden = !emailValid;
+    reply.removeAttribute("href");
+
+    if (emailValid) {
+
+      reply.href =
+        "mailto:" +
+        encodeURIComponent(item.email).replace("%40", "@") +
+        "?subject=" +
+        encodeURIComponent(
+          "Re: " + (item.subject || "Portfolio enquiry")
+        );
+
+    }
+
+    get("mg-view-error").hidden = true;
+
+    dialog.showModal();
+
+  }
+
+
+  /* UPDATE ENQUIRY STATUS */
+
+  get("mg-save-status").onclick = async () => {
+
+    if (!selected || enquirySaving) return;
+
+    const button =
+      get<HTMLButtonElement>("mg-save-status");
+
+    enquirySaving = true;
+    button.disabled = true;
+    detailStatus.disabled = true;
+    button.textContent = "Saving...";
+
+    try {
+
+      const { error } = await supabase
+        .from("cms_enquiries")
+        .update({ status: detailStatus.value })
+        .eq("id", selected.id)
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      dialog.close();
+
+      await loadEnquiries();
+
+      if (get("mg-message").hidden) {
+        notify("mg-message", "Enquiry status updated.");
+      }
+
+    } catch (error: any) {
+
+      notify(
+        "mg-view-error",
+        error.message || "Unable to update status.",
+        true
+      );
+
+    } finally {
+
+      enquirySaving = false;
+      button.disabled = false;
+      detailStatus.disabled = false;
+      button.textContent = "Save status";
+
+    }
+
+  };
+
+  get("mg-close").onclick = () => {
+    if (!enquirySaving) dialog.close();
+  };
+
+  dialog.addEventListener("cancel", event => {
+    if (enquirySaving) event.preventDefault();
+  });
+
+  search.addEventListener("input", renderEnquiries);
+  filter.addEventListener("change", renderEnquiries);
+
+  get("mg-refresh").onclick = () => {
+    void loadEnquiries();
+  };
+
+
+  /* SETTINGS */
+
+  const form =
+    get<HTMLFormElement>("mg-settings-form");
+
+  const fields =
+    get<HTMLFieldSetElement>("mg-settings-fields");
+
+  const saveButtons = [
+    get<HTMLButtonElement>("mg-settings-save"),
+    get<HTMLButtonElement>("mg-save-bottom")
+  ];
+
+  let settingsId: string | null = null;
+  let settingsLoaded = false;
+  let settingsBusy = false;
+  let settingsDirty = false;
+
+  let savedContent: Record<string, unknown> = {};
+
+  function setSettingsBusy(value: boolean) {
+
+    settingsBusy = value;
+
+    fields.disabled = value || !settingsLoaded;
+
+    get<HTMLButtonElement>("mg-reload").disabled = value;
+
+    saveButtons.forEach(button => {
+      button.disabled = value || !settingsLoaded;
+    });
+
+  }
+
+
+  /* LOAD SETTINGS */
+
+  async function loadSettings() {
+
+    if (settingsBusy) return;
+
+    settingsLoaded = false;
+    setSettingsBusy(true);
+
+    get("mg-settings-message").hidden = true;
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_content")
+        .select("id, content")
+        .eq("section", "settings")
+        .eq("item_key", "main-draft")
+        .eq("status", "draft")
+        .maybeSingle();
+
+      if (error) throw error;
+
+      settingsId = data?.id || null;
+      savedContent = data?.content || {};
+
+      form.reset();
+
+      for (const [key, value] of
+        Object.entries(savedContent)) {
+
+        const field = form.elements.namedItem(key);
+
+        if (field instanceof HTMLInputElement) {
+
+          if (field.type === "checkbox") {
+            field.checked = value === true;
+          } else {
+            field.value = String(value ?? "");
+          }
+
+        } else if (
+          field instanceof HTMLTextAreaElement ||
+          field instanceof HTMLSelectElement
+        ) {
+
+          field.value = String(value ?? "");
+
+        }
+
+      }
+
+      settingsLoaded = true;
+      settingsDirty = false;
+
+    } catch (error: any) {
+
+      notify(
+        "mg-settings-message",
+        error.message || "Unable to load settings.",
+        true
+      );
+
+    } finally {
+
+      setSettingsBusy(false);
+
+    }
+
+  }
+
+
+  /* SAVE SETTINGS */
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!settingsLoaded || settingsBusy) return;
+
+    const values = new FormData(form);
+
+    const content: Record<string, unknown> = {
+      ...savedContent,
+      ...Object.fromEntries(values)
+    };
+
+    for (const name of [
+      "available_for_work",
+      "show_featured_projects",
+      "enable_contact_form",
+      "enable_resume_download"
+    ]) {
+      content[name] = values.has(name);
+    }
+
+    if (!String(content.site_name || "").trim()) {
+
+      notify(
+        "mg-settings-message",
+        "Website name is required.",
+        true
+      );
+
+      return;
+
+    }
+
+    setSettingsBusy(true);
+
+    saveButtons.forEach(button => {
+      button.textContent = "Saving...";
+    });
+
+    try {
+
+      const payload = {
+        title: "Website settings",
+        content,
+        status: "draft",
+        sort_order: 0
+      };
+
+      const result = settingsId
+
+        ? await supabase
+            .from("cms_content")
+            .update(payload)
+            .eq("id", settingsId)
+            .eq("section", "settings")
+            .eq("status", "draft")
+            .select("id")
+            .single()
+
+        : await supabase
+            .from("cms_content")
+            .insert({
+              ...payload,
+              section: "settings",
+              item_key: "main-draft"
+            })
+            .select("id")
+            .single();
+
+      if (result.error) throw result.error;
+
+      settingsId = result.data.id;
+      savedContent = content;
+      settingsDirty = false;
+
+      notify(
+        "mg-settings-message",
+        "Settings draft saved successfully."
+      );
+
+    } catch (error: any) {
+
+      notify(
+        "mg-settings-message",
+        error.message || "Unable to save settings.",
+        true
+      );
+
+    } finally {
+
+      saveButtons.forEach(button => {
+        button.textContent = "Save draft";
+      });
+
+      setSettingsBusy(false);
+
+    }
+
+  });
+
+  form.addEventListener("input", () => {
+    settingsDirty = true;
+  });
+
+  form.addEventListener("change", () => {
+    settingsDirty = true;
+  });
+
+  get("mg-reload").onclick = () => {
+
+    if (
+      settingsDirty &&
+      !confirm("Discard unsaved settings?")
+    ) return;
+
+    void loadSettings();
+
+  };
+
+
+  /* MODULE NAVIGATION */
+
+  async function openManagement(
+    next: "enquiries" | "settings"
+  ) {
+
+    document.querySelectorAll<HTMLElement>(
+      ".workspace > .dashboard-content"
+    ).forEach(item => {
+      item.hidden = true;
+    });
+
+    panel.hidden = false;
+
+    enquiriesPanel.hidden = next !== "enquiries";
+    settingsPanel.hidden = next !== "settings";
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+
+    const nav = document.querySelector(
+      `.nav-item[data-open-management="${next}"]`
+    );
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb =
+      document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent =
+        "Portfolio / " +
+        (next === "settings" ? "Settings" : "Enquiries");
+    }
+
+    get("admin-app").classList.remove("mobile-open");
+    get("sidebar-overlay").hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+
+      get("sidebar").setAttribute("inert", "");
+
+      get("toggle-sidebar").setAttribute(
+        "aria-expanded", "false"
+      );
+
+    }
+
+    window.scrollTo({ top: 0, behavior: "instant" });
+
+    if (next === "enquiries") {
+
+      await loadEnquiries();
+
+    } else if (!settingsDirty && !settingsBusy) {
+
+      await loadSettings();
+
+    }
+
+  }
+
+  document.querySelectorAll<HTMLElement>(
+    "[data-open-management]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const next = button.dataset.openManagement;
+
+      if (next === "enquiries" || next === "settings") {
+        void openManagement(next);
+      }
+
+    });
+
+  });
+
+  document.querySelectorAll(
+    "[data-open-projects], " +
+    "[data-open-case-studies], " +
+    "[data-open-media], " +
+    "[data-open-profile], " +
+    "[data-open-career], " +
+    "[data-open-catalog], " +
+    "[data-open-resume]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+      panel.hidden = true;
+    }, { capture: true });
+
+  });
+
+  window.addEventListener("beforeunload", event => {
+
+    if (
+      settingsDirty ||
+      settingsBusy ||
+      enquirySaving
+    ) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+
+  });
+
+</script>

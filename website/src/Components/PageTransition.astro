@@ -1,0 +1,408 @@
+
+---
+---
+
+<style is:global>
+
+  /* Disable previous crossfade transition */
+
+  @view-transition {
+    navigation: none;
+  }
+
+  /* ===== CURVED TRANSITION LAYER ===== */
+
+  html[data-page-motion]::before {
+    content: "";
+
+    position: fixed;
+    top: -15%;
+    left: -20%;
+
+    width: 140%;
+    height: 130%;
+
+    background: #171717;
+
+    border-radius: 50% / 16%;
+
+    box-shadow:
+      0 -14px 0 #444444,
+      0 -28px 0 #888888,
+      0 14px 0 #444444,
+      0 28px 0 #888888;
+
+    z-index: 2147483646;
+
+    transform: translateY(0);
+    pointer-events: auto;
+
+    will-change: transform;
+  }
+
+
+  /* ===== DESTINATION PAGE NAME ===== */
+
+  html[data-page-motion]::after {
+
+    content: attr(data-page-label);
+
+    position: fixed;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+
+    color: #ffffff;
+
+    font-family:
+      var(--font-primary, "Plus Jakarta Sans", sans-serif);
+
+    font-size: clamp(24px, 2.5vw, 36px);
+
+    font-weight: 700;
+    letter-spacing: -.04em;
+
+    z-index: 2147483647;
+
+    pointer-events: none;
+  }
+
+
+  /* ===== COVER CURRENT PAGE ===== */
+
+  html[data-page-motion="cover"]::before {
+
+    animation: curtain-cover 420ms
+      cubic-bezier(.65, 0, .25, 1) both;
+
+  }
+
+  html[data-page-motion="cover"]::after {
+
+    animation: page-label-enter 220ms
+      cubic-bezier(.22, 1, .36, 1) 300ms both;
+
+  }
+
+
+  /* ===== REVEAL NEXT PAGE ===== */
+
+  html[data-page-motion="reveal"]::before {
+
+    animation: curtain-reveal 500ms
+      cubic-bezier(.65, 0, .25, 1) both;
+
+  }
+
+  html[data-page-motion="reveal"]::after {
+
+    animation: page-label-exit 180ms
+      ease-in both;
+
+  }
+
+
+  /* ===== CURTAIN KEYFRAMES ===== */
+
+  @keyframes curtain-cover {
+
+    from {
+      transform: translateY(115%);
+    }
+
+    to {
+      transform: translateY(0);
+    }
+
+  }
+
+  @keyframes curtain-reveal {
+
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-115%);
+    }
+
+  }
+
+
+  /* ===== PAGE NAME KEYFRAMES ===== */
+
+  @keyframes page-label-enter {
+
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(.96);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+  }
+
+  @keyframes page-label-exit {
+
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+  }
+
+
+  /* ===== ACCESSIBILITY ===== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    html[data-page-motion]::before,
+    html[data-page-motion]::after {
+      display: none;
+      animation: none !important;
+    }
+
+  }
+
+</style>
+
+
+<script is:inline>
+
+  (() => {
+
+    const root = document.documentElement;
+
+    const storageKey = "portfolio-page-transition";
+
+    const motion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const pageNames = {
+      "/": "Home.",
+      "/about": "About.",
+      "/resume": "Resume.",
+      "/projects": "Projects.",
+      "/contact": "Contact."
+    };
+
+    let navigating = false;
+
+    function normalize(path) {
+      return path.replace(/\/+$/, "") || "/";
+    }
+
+    function resetTransition() {
+
+      root.removeAttribute("data-page-motion");
+      root.removeAttribute("data-page-label");
+
+      navigating = false;
+
+    }
+
+
+    /* =====================================
+       01. REVEAL THE NEW PAGE
+    ===================================== */
+
+    try {
+
+      const pending = JSON.parse(
+        sessionStorage.getItem(storageKey) || "null"
+      );
+
+      sessionStorage.removeItem(storageKey);
+
+      if (
+        pending &&
+        pending.path === normalize(location.pathname) &&
+        Date.now() - pending.time < 30000 &&
+        !motion.matches
+      ) {
+
+        root.setAttribute(
+          "data-page-motion",
+          "hold"
+        );
+
+        root.setAttribute(
+          "data-page-label",
+          pageNames[pending.path] || ""
+        );
+
+        function revealPage() {
+
+          requestAnimationFrame(() => {
+
+            requestAnimationFrame(() => {
+
+              setTimeout(() => {
+
+                root.setAttribute(
+                  "data-page-motion",
+                  "reveal"
+                );
+
+                setTimeout(
+                  resetTransition,
+                  520
+                );
+
+              }, 160);
+
+            });
+
+          });
+
+        }
+
+        if (document.readyState === "loading") {
+
+          document.addEventListener(
+            "DOMContentLoaded",
+            revealPage,
+            { once: true }
+          );
+
+        } else {
+
+          revealPage();
+
+        }
+
+      }
+
+    } catch {
+
+      resetTransition();
+
+    }
+
+
+    /* =====================================
+       02. CAPTURE INTERNAL PAGE NAVIGATION
+    ===================================== */
+
+    document.addEventListener("click", event => {
+
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey ||
+        motion.matches
+      ) return;
+
+      if (!(event.target instanceof Element)) return;
+
+      const link = event.target.closest("a[href]");
+
+      if (!link) return;
+
+      if (
+        link.hasAttribute("download") ||
+        (link.target && link.target !== "_self")
+      ) return;
+
+      const url = new URL(link.href, location.href);
+
+      if (url.origin !== location.origin) return;
+
+      const path = normalize(url.pathname);
+
+      if (
+        !Object.prototype.hasOwnProperty.call(
+          pageNames,
+          path
+        )
+      ) return;
+
+      if (
+        path === normalize(location.pathname) ||
+        url.hash
+      ) return;
+
+      if (navigating) {
+        event.preventDefault();
+        return;
+      }
+
+
+      /* Save destination page information */
+
+      try {
+
+        sessionStorage.setItem(
+          storageKey,
+          JSON.stringify({
+            path,
+            time: Date.now()
+          })
+        );
+
+      } catch {
+
+        return;
+
+      }
+
+      event.preventDefault();
+
+      navigating = true;
+
+
+      /* Show destination page name */
+
+      root.setAttribute(
+        "data-page-label",
+        pageNames[path]
+      );
+
+
+      /* Start curved cover animation */
+
+      root.setAttribute(
+        "data-page-motion",
+        "cover"
+      );
+
+
+      /* Navigate when the screen is covered */
+
+      setTimeout(() => {
+
+        window.location.assign(url.href);
+
+      }, 640);
+
+    });
+
+
+    /* =====================================
+       03. BACK / FORWARD CACHE SUPPORT
+    ===================================== */
+
+    window.addEventListener("pageshow", event => {
+
+      if (event.persisted) {
+        resetTransition();
+      }
+
+    });
+
+  })();
+
+</script>

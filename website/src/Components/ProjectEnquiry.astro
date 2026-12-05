@@ -1,0 +1,650 @@
+
+<section
+  class="project-enquiry"
+  id="project-enquiry"
+  aria-labelledby="enquiry-title"
+>
+
+  <div class="enquiry-container">
+
+    <!-- SECTION HEADING -->
+
+    <h2 id="enquiry-title">
+
+      Have an Awsome Project
+      <br class="desktop-break" />
+
+      Idea? <span>Let’s Discuss</span>
+
+    </h2>
+
+
+    <!-- EMAIL ENQUIRY FORM -->
+
+    <form class="enquiry-form" method="post">
+
+      <div class="email-icon" aria-hidden="true">
+
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+        >
+
+          <rect
+            x="3"
+            y="5"
+            width="26"
+            height="22"
+            rx="6"
+            fill="#FD853A"
+          />
+
+          <path
+            d="M9 12L13.5 15.5C15 16.7
+               17 16.7 18.5 15.5L23 12"
+            stroke="white"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+
+        </svg>
+
+      </div>
+
+
+      <!-- EMAIL INPUT -->
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Email Address"
+        aria-label="Enter Email Address"
+        autocomplete="email"
+        required
+      />
+
+
+      <!-- SEND BUTTON -->
+
+      <button type="submit" class="send-button" disabled>
+
+        Send
+
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  /* =========================================
+     01. SECTION CONTAINER
+  ========================================= */
+
+  .project-enquiry {
+
+    --enquiry-orange: #fd853a;
+    --enquiry-heading: #344054;
+    --enquiry-border: #e4e7ec;
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 442px;
+
+    padding: 98px 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #ffffff;
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+
+  }
+
+  .enquiry-container {
+
+    width: 90%;
+    max-width: 1298px;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+  }
+
+
+  /* =========================================
+     02. SECTION HEADING
+  ========================================= */
+
+  .enquiry-container h2 {
+
+    width: 100%;
+
+    max-width: 799px;
+
+    margin: 0;
+
+    font-size: clamp(36px, 4.444vw, 64px);
+
+    font-weight: 600;
+
+    line-height: 1.17;
+
+    letter-spacing: -0.015em;
+
+    text-align: center;
+
+    color: var(--enquiry-heading);
+
+  }
+
+  .enquiry-container h2 span {
+
+    color: var(--enquiry-orange);
+
+  }
+
+
+  /* =========================================
+     03. EMAIL FORM
+  ========================================= */
+
+  .enquiry-form {
+
+    width: 100%;
+
+    max-width: 832px;
+
+    min-height: 86px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 17px;
+
+    margin: 0;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--enquiry-border);
+
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, .8);
+
+    backdrop-filter: blur(7.5px);
+    -webkit-backdrop-filter: blur(7.5px);
+
+    transition:
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+
+  }
+
+
+  /* Active email field interaction */
+
+  .enquiry-form:focus-within {
+
+    border-color: var(--enquiry-orange);
+
+    box-shadow:
+      0 0 0 4px rgba(253, 133, 58, .08);
+
+  }
+
+
+  /* =========================================
+     04. EMAIL ICON
+  ========================================= */
+
+  .email-icon {
+
+    width: 64px;
+    height: 58px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50px;
+
+    background: #ffead5;
+
+  }
+
+  .email-icon svg {
+
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+  }
+
+
+  /* =========================================
+     05. EMAIL INPUT FIELD
+  ========================================= */
+
+  .enquiry-form input {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 48px;
+
+    margin: 0;
+    padding: 0;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #171717;
+
+    font-family: "Urbanist", sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.015em;
+
+  }
+
+  .enquiry-form input::placeholder {
+
+    color: #171717;
+
+    opacity: 1;
+
+  }
+
+
+  /* =========================================
+     06. SEND BUTTON
+  ========================================= */
+
+  .send-button {
+
+    width: 126px;
+    height: 64px;
+
+    flex-shrink: 0;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 60px;
+
+    background: var(--enquiry-orange);
+
+    color: #ffffff;
+
+    font-family: "Urbanist", sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    letter-spacing: -0.015em;
+
+    cursor: pointer;
+
+    transition:
+      background-color 180ms ease,
+      transform 180ms ease;
+
+  }
+
+  .send-button:hover {
+
+    background: #eb742b;
+
+  }
+
+  .send-button:active {
+
+    transform: scale(.97);
+
+  }
+
+  .send-button:focus-visible {
+
+    outline: 2px solid var(--enquiry-orange);
+
+    outline-offset: 4px;
+
+  }
+
+
+  /* =========================================
+     07. TABLET RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 1024px) {
+
+    .project-enquiry {
+
+      min-height: auto;
+
+      padding: 80px 0;
+
+    }
+
+    .enquiry-container {
+
+      gap: 24px;
+
+    }
+
+    .enquiry-container h2 {
+
+      max-width: 650px;
+
+      font-size: clamp(36px, 5vw, 52px);
+
+    }
+
+    .enquiry-form {
+
+      max-width: 720px;
+
+      min-height: 74px;
+
+      padding: 8px 10px;
+
+      gap: 14px;
+
+    }
+
+    .email-icon {
+
+      width: 54px;
+      height: 54px;
+
+    }
+
+    .email-icon svg {
+
+      width: 28px;
+      height: 28px;
+
+    }
+
+    .enquiry-form input {
+
+      font-size: 18px;
+
+    }
+
+    .send-button {
+
+      width: 110px;
+      height: 56px;
+
+      font-size: 18px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     08. MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    .project-enquiry {
+
+      padding: 64px 0;
+
+    }
+
+    .enquiry-container {
+
+      width: calc(100% - 40px);
+
+      gap: 28px;
+
+    }
+
+    .enquiry-container h2 {
+
+      font-size: clamp(30px, 8vw, 40px);
+
+      line-height: 1.2;
+
+    }
+
+    .desktop-break {
+
+      display: none;
+
+    }
+
+    .enquiry-form {
+
+      min-height: 62px;
+
+      gap: 10px;
+
+      padding: 6px;
+
+    }
+
+    .email-icon {
+
+      width: 46px;
+      height: 46px;
+
+    }
+
+    .email-icon svg {
+
+      width: 24px;
+      height: 24px;
+
+    }
+
+    .enquiry-form input {
+
+      height: 44px;
+
+      font-size: 14px;
+
+    }
+
+    .send-button {
+
+      width: 76px;
+      height: 48px;
+
+      font-size: 15px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     09. REDUCED MOTION
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .send-button,
+    .enquiry-form {
+
+      transition: none;
+
+    }
+
+    .send-button:active {
+
+      transform: none;
+
+    }
+
+  }
+
+  /* ===== PROJECT ENQUIRY SPACING FIX ===== */
+
+.project-enquiry {
+  min-height: auto;
+  padding: 32px 0 64px;
+}
+
+.enquiry-container {
+  gap: 20px;
+}
+
+@media (max-width: 640px) {
+  .project-enquiry {
+    padding: 32px 0 48px;
+  }
+}
+
+/* =========================================
+   ORIGINAL FIGMA POPCORN ANIMATION
+========================================= */
+
+.orange-shape {
+  transform-origin: center;
+
+  transition: transform 11.98s
+    cubic-bezier(0.22, 1.25, 0.36, 1);
+
+  will-change: transform;
+}
+
+
+/* Default positions */
+
+.shape-left {
+  transform: rotate(151.66deg);
+}
+
+.shape-center {
+  transform: rotate(-146.4deg);
+}
+
+.shape-right {
+  transform: rotate(0deg);
+}
+
+
+/* Figma Smart Animate hover movement */
+
+@media (hover: hover) and (pointer: fine) {
+
+  /* Left popcorn */
+
+  .services-section:hover .shape-left {
+    transform:
+      translate(2.8%, 22.8%)
+      rotate(184.8deg);
+  }
+
+
+  /* Center popcorn */
+
+  .services-section:hover .shape-center {
+    transform:
+      translate(91.7%, 6.6%)
+      rotate(-94.5deg);
+  }
+
+
+  /* Right popcorn */
+
+  .services-section:hover .shape-right {
+    transform:
+      translate(8.48%, -3.55%)
+      rotate(0deg);
+  }
+
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .orange-shape {
+    transition: none;
+    will-change: auto;
+  }
+
+  .services-section:hover .shape-left {
+    transform: rotate(151.66deg);
+  }
+
+  .services-section:hover .shape-center {
+    transform: rotate(-146.4deg);
+  }
+
+  .services-section:hover .shape-right {
+    transform: rotate(0deg);
+  }
+
+}
+
+</style>
+
+
+<script>
+  import { bindEnquiry } from "../lib/websiteEnquiry";
+
+  function initializeEnquiry() {
+    document.querySelectorAll<HTMLFormElement>(".enquiry-form")
+      .forEach(form => void bindEnquiry(form, "home"));
+  }
+
+  initializeEnquiry();
+
+  document.addEventListener(
+    "astro:page-load",
+    initializeEnquiry
+  );
+</script>
+
+<style>
+  button[type="submit"]:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+  }
+</style>

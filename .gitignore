@@ -1,0 +1,17 @@
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Local files
+.DS_Store
+*.log
+

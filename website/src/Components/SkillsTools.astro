@@ -1,0 +1,648 @@
+
+---
+const skillGroups = [
+  {
+    title: "Design Tools",
+    skills: [
+      "Figma",
+      "Adobe XD",
+      "Adobe Illustrator",
+      "Adobe Photoshop",
+      "Wix Studio",
+    ],
+  },
+  {
+    title: "UX Design",
+    skills: [
+      "User Flows",
+      "Information Architecture",
+      "Wireframing",
+      "Usability Principles",
+    ],
+  },
+  {
+    title: "UI Design",
+    skills: [
+      "Responsive Design",
+      "Design Systems",
+      "Component Design",
+      "Visual Design",
+      "Typography",
+    ],
+  },
+  {
+    title: "Prototyping & Handoff",
+    skills: [
+      "Interactive Prototyping",
+      "Developer Handoff",
+    ],
+  },
+];
+---
+
+<section
+  class="skills-tools"
+  id="skills-tools"
+  aria-labelledby="skills-title"
+>
+
+  <div class="skills-container">
+
+    <!-- SECTION HEADING -->
+
+    <h2 id="skills-title">
+      Skills &amp; <span>Tools</span>
+    </h2>
+
+
+    <!-- SKILL GROUPS -->
+
+    <div class="skill-groups">
+
+      {skillGroups.map((group) => (
+
+        <div class="skill-row">
+
+          <!-- CATEGORY TITLE -->
+
+          <h3>{group.title}</h3>
+
+
+          <!-- SKILL TAGS -->
+
+          <ul class="skill-tags">
+
+            {group.skills.map((skill) => (
+
+              <li class="skill-tag">
+                {skill}
+              </li>
+
+            ))}
+
+          </ul>
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<style>
+
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap");
+
+
+  /* =====================================
+     01. SECTION DESIGN TOKENS
+  ===================================== */
+
+  .skills-tools {
+
+    --skills-orange: #fd853a;
+    --skills-heading: #344054;
+    --skills-tag-bg: #f2f4f7;
+    --skills-divider: #e4e7ec;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 40px 0 64px;
+
+    background: #ffffff;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+  }
+
+
+  /* =====================================
+     02. CONTENT CONTAINER
+  ===================================== */
+
+  .skills-container {
+
+    width: 90%;
+
+    max-width: 1298px;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 32px;
+
+  }
+
+
+  /* =====================================
+     03. MAIN HEADING
+  ===================================== */
+
+  .skills-container h2 {
+
+    margin: 0;
+
+    color: var(--skills-heading);
+
+    font-size:
+      clamp(36px, 4vw, 64px);
+
+    font-weight: 600;
+
+    line-height: 1.15;
+
+    letter-spacing: -.025em;
+
+  }
+
+  .skills-container h2 span {
+
+    color: var(--skills-orange);
+
+  }
+
+
+  /* =====================================
+     04. SKILL GROUPS
+  ===================================== */
+
+  .skill-groups {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+  }
+
+
+  /* =====================================
+     05. TWO COLUMN SKILL ROW
+  ===================================== */
+
+  .skill-row {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 360fr)
+      minmax(0, 906fr);
+
+    align-items: center;
+
+    gap: 32px;
+
+    padding: 24px 0;
+
+    border-top:
+      1px solid var(--skills-divider);
+
+  }
+
+
+  /* =====================================
+     06. CATEGORY TYPOGRAPHY
+  ===================================== */
+
+  .skill-row h3 {
+
+    margin: 0;
+
+    color: var(--skills-heading);
+
+    font-size:
+      clamp(20px, 2.1vw, 30px);
+
+    font-weight: 500;
+
+    line-height: 1.3;
+
+    letter-spacing: -.015em;
+
+  }
+
+
+  /* =====================================
+     07. SKILL TAG CONTAINER
+  ===================================== */
+
+  .skill-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 0;
+
+    padding: 0;
+
+    list-style: none;
+
+    min-width: 0;
+
+  }
+
+
+  /* =====================================
+     08. ORIGINAL FIGMA SKILL TAG
+  ===================================== */
+
+  .skill-tag {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    min-height: 48px;
+
+    padding: 13px 26px;
+
+    border-radius: 24px;
+
+    background: var(--skills-tag-bg);
+
+    color: #171717;
+
+    font-family:
+      "Inter",
+      "Urbanist",
+      sans-serif;
+
+    font-size:
+      clamp(15px, 1.35vw, 20px);
+
+    font-weight: 400;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    max-width: 100%;
+
+    cursor: default;
+
+    transition:
+      background-color 250ms ease,
+      color 250ms ease,
+      transform 300ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+
+  /* =====================================
+     09. SUBTLE HOVER INTERACTION
+  ===================================== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .skill-tag:hover {
+
+      background: #fff0e5;
+
+      color: #a8440a;
+
+      transform: translateY(-2px);
+
+    }
+
+  }
+
+
+  /* =====================================
+     10. DESKTOP VIEWPORT OPTIMIZATION
+  ===================================== */
+
+  @media (min-width: 1025px)
+  and (max-height: 850px) {
+
+    .skills-tools {
+
+      padding: 32px 0 48px;
+
+    }
+
+    .skills-container {
+
+      gap: 24px;
+
+    }
+
+    .skill-row {
+
+      padding: 20px 0;
+
+    }
+
+    .skill-tag {
+
+      min-height: 44px;
+
+      padding: 11px 22px;
+
+    }
+
+    .skill-tags {
+
+      gap: 10px;
+
+    }
+
+  }
+
+
+  /* =====================================
+     11. TABLET RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 1024px) {
+
+    .skills-tools {
+
+      padding: 40px 0 56px;
+
+    }
+
+    .skills-container {
+
+      gap: 28px;
+
+    }
+
+    .skill-row {
+
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 2fr);
+
+      gap: 24px;
+
+      padding: 24px 0;
+
+    }
+
+    .skill-row h3 {
+
+      font-size: 23px;
+
+    }
+
+    .skill-tag {
+
+      min-height: 42px;
+
+      font-size: 14px;
+
+      padding: 12px 20px;
+
+    }
+
+  }
+
+
+  /* =====================================
+     12. MOBILE RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 680px) {
+
+    .skills-tools {
+
+      padding: 32px 0 48px;
+
+    }
+
+    .skills-container {
+
+      width: calc(100% - 40px);
+
+      gap: 24px;
+
+    }
+
+    .skills-container h2 {
+
+      font-size: 38px;
+
+    }
+
+    .skill-row {
+
+      grid-template-columns: 1fr;
+
+      gap: 16px;
+
+      padding: 24px 0;
+
+    }
+
+    .skill-row h3 {
+
+      font-size: 22px;
+
+      font-weight: 600;
+
+    }
+
+    .skill-tags {
+
+      gap: 8px;
+
+    }
+
+    .skill-tag {
+
+      min-height: 38px;
+
+      padding: 10px 16px;
+
+      font-size: 13px;
+
+      border-radius: 20px;
+
+      white-space: normal;
+
+      text-align: center;
+
+    }
+
+  }
+
+
+  /* =====================================
+     13. REDUCED MOTION
+  ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .skill-tag {
+
+      transition: none;
+
+    }
+
+    .skill-tag:hover {
+
+      transform: none;
+
+    }
+
+  }
+
+</style>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  async function connectSkillsTools() {
+
+    const section = document.querySelector<HTMLElement>(
+      "#skills-tools"
+    );
+
+    const container = section?.querySelector(
+      ".skill-groups"
+    );
+
+    const rowTemplate = container?.querySelector(
+      ".skill-row"
+    );
+
+    const tagTemplate = rowTemplate?.querySelector(
+      ".skill-tag"
+    );
+
+    if (
+      !section || !container ||
+      !rowTemplate || !tagTemplate
+    ) return;
+
+    try {
+
+      const result = await getWebsiteContent();
+
+      if (
+        result.mode === "published" &&
+        result.version === null
+      ) return;
+
+      const groups = new Map<string, string[]>();
+
+      const order = [
+        "Design Tools",
+        "UX Design",
+        "UI Design",
+        "Prototyping & Handoff"
+      ];
+
+      order.forEach(group => groups.set(group, []));
+
+      const records = [
+        ...(result.content.tools || []),
+        ...(result.content.skills || [])
+      ];
+
+      records.sort(
+        (a, b) => a.sort_order - b.sort_order
+      );
+
+      for (const record of records) {
+
+        const name = record.content.name;
+        const category = record.content.category;
+
+        if (
+          typeof name !== "string" ||
+          typeof category !== "string" ||
+          !name.trim()
+        ) continue;
+
+        if (
+          category.trim().toLowerCase() === "marquee"
+        ) continue;
+
+        if (!groups.has(category)) {
+          groups.set(category, []);
+        }
+
+        const items = groups.get(category)!;
+
+        if (!items.includes(name)) {
+          items.push(name);
+        }
+
+      }
+
+      const fragment =
+        document.createDocumentFragment();
+
+      for (const [category, items] of groups) {
+
+        if (!items.length) continue;
+
+        const row = rowTemplate.cloneNode(true) as HTMLElement;
+
+        const heading = row.querySelector("h3");
+        const tags = row.querySelector(".skill-tags");
+
+        if (!heading || !tags) continue;
+
+        heading.textContent = category;
+        tags.replaceChildren();
+
+        for (const name of items) {
+
+          const tag = tagTemplate.cloneNode(true);
+
+          tag.textContent = name;
+          tags.append(tag);
+
+        }
+
+        fragment.append(row);
+
+      }
+
+      container.replaceChildren(fragment);
+
+      section.hidden =
+        container.children.length === 0;
+
+    } catch (error) {
+
+      console.warn("Skills CMS unavailable", error);
+
+    }
+
+  }
+
+  void connectSkillsTools();
+</script>
+
+<style>
+  #skills-tools[hidden] {
+    display: none !important;
+  }
+</style>

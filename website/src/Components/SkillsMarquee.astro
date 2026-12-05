@@ -1,0 +1,426 @@
+
+---
+const skills = [
+  "UI UX Design",
+  "App Design",
+  "Web Design",
+  "Wireframe",
+  "User Research",
+   "Business Anlyst",
+];
+---
+
+<section
+  class="skills-marquee"
+  aria-label="Design skills: UX Design, App Design, Dashboard, Wireframe and User Research"
+>
+  <div class="marquee-strip" aria-hidden="true">
+
+    <div class="marquee-track">
+
+      {Array.from({ length: 4 }).map(() => (
+
+        <div class="marquee-group">
+
+          {skills.map((skill) => (
+
+            <div class="skill-item">
+
+              <span>{skill}</span>
+
+              <svg
+                class="skill-star"
+                viewBox="0 0 34 34"
+                fill="none"
+              >
+                <path
+                  d="M17 0
+                     L21.7 12.3
+                     L34 17
+                     L21.7 21.7
+                     L17 34
+                     L12.3 21.7
+                     L0 17
+                     L12.3 12.3 Z"
+                  fill="#FD853A"
+                />
+              </svg>
+
+            </div>
+
+          ))}
+
+        </div>
+
+      ))}
+
+    </div>
+
+  </div>
+
+  <button
+    class="marquee-toggle"
+    type="button"
+    aria-label="Pause skills animation"
+  >
+    Pause
+  </button>
+
+</section>
+
+<style>
+
+  /* =========================================
+     01. ORANGE MARQUEE SECTION
+  ========================================= */
+
+  .skills-marquee {
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: clamp(88px, 10.2083vw, 147px);
+
+    display: flex;
+    align-items: center;
+
+    background: #fb6514;
+
+    overflow: hidden;
+
+    font-family: "Lufga", "Urbanist", sans-serif;
+
+  }
+
+
+  /* =========================================
+     02. ORIGINAL FIGMA WHITE STRIP
+  ========================================= */
+
+  .marquee-strip {
+
+    position: absolute;
+
+    left: -5%;
+    top: 50%;
+
+    width: 110%;
+    height: clamp(44px, 4.375vw, 63px);
+
+    transform:
+      translateY(-50%)
+      rotate(-2.5deg);
+
+    display: flex;
+    align-items: center;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+  }
+
+
+  /* =========================================
+     03. CONTINUOUS SCROLLING TRACK
+  ========================================= */
+
+  .marquee-track {
+
+    display: flex;
+    align-items: center;
+
+    width: max-content;
+
+    flex-shrink: 0;
+
+    animation:
+      skills-scroll 5s linear infinite;
+
+    will-change: transform;
+
+  }
+
+  .marquee-group {
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: clamp(10px, 1.0417vw, 15px);
+
+    padding-right:
+      clamp(10px, 1.0417vw, 15px);
+
+  }
+
+
+  /* =========================================
+     04. SKILL TEXT AND STAR
+  ========================================= */
+
+  .skill-item {
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: clamp(10px, 1.0417vw, 15px);
+
+    white-space: nowrap;
+
+  }
+
+  .skill-item span {
+
+    font-size: clamp(28px, 3.3333vw, 48px);
+
+    font-weight: 400;
+
+    line-height: 1;
+
+    letter-spacing: -0.015em;
+
+    color: #171717;
+
+  }
+
+  .skill-star {
+
+    display: block;
+
+    width: clamp(22px, 2.3611vw, 34px);
+    height: clamp(22px, 2.3611vw, 34px);
+
+    flex-shrink: 0;
+
+  }
+
+
+  /* =========================================
+     05. SEAMLESS LOOP ANIMATION
+  ========================================= */
+
+  @keyframes skills-scroll {
+
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-25%);
+    }
+
+  }
+
+
+  /* Pause when interacting */
+
+  .skills-marquee:hover .marquee-track,
+  .skills-marquee.is-paused .marquee-track {
+
+    animation-play-state: paused;
+
+  }
+
+  .marquee-toggle {
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+
+    padding: 3px 8px;
+
+    border: 0;
+    border-radius: 20px;
+
+    background: rgba(255, 255, 255, .85);
+    color: #171717;
+
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+
+    cursor: pointer;
+  }
+
+
+  /* =========================================
+     06. MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    .skills-marquee {
+      height: 85px;
+    }
+
+    .marquee-strip {
+      height: 42px;
+    }
+
+    .skill-item span {
+      font-size: 26px;
+    }
+
+    .skill-star {
+      width: 20px;
+      height: 20px;
+    }
+
+    .marquee-track {
+      animation-duration: 8s;
+    }
+
+  }
+
+
+  /* =========================================
+     07. REDUCED MOTION ACCESSIBILITY
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .marquee-track {
+      animation: none;
+      will-change: auto;
+    }
+
+    .marquee-toggle {
+      display: none;
+    }
+
+  }
+
+</style>
+
+<script>
+  document.querySelectorAll(".skills-marquee")
+    .forEach((section) => {
+
+      const button =
+        section.querySelector(".marquee-toggle");
+
+      button?.addEventListener("click", () => {
+
+        const paused =
+          section.classList.toggle("is-paused");
+
+        button.textContent =
+          paused ? "Play" : "Pause";
+
+        button.setAttribute(
+          "aria-label",
+          paused
+            ? "Play skills animation"
+            : "Pause skills animation"
+        );
+
+      });
+
+    });
+</script>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  async function connectSkillsMarquee() {
+
+    const section = document.querySelector<HTMLElement>(
+      ".skills-marquee"
+    );
+
+    const groups = section?.querySelectorAll(
+      ".marquee-group"
+    );
+
+    const template = section?.querySelector(
+      ".skill-item"
+    );
+
+    if (!section || !groups?.length || !template) {
+      return;
+    }
+
+    try {
+
+      const result = await getWebsiteContent();
+
+      if (
+        result.mode === "published" &&
+        result.version === null
+      ) return;
+
+      const records = [
+        ...(result.content.skills || [])
+      ]
+        .filter(record =>
+          String(record.content.category)
+            .trim().toLowerCase() === "marquee"
+        )
+        .sort(
+          (a, b) => a.sort_order - b.sort_order
+        );
+
+      const names = records
+        .map(record => record.content.name)
+        .filter(
+          (name): name is string =>
+            typeof name === "string" &&
+            Boolean(name.trim())
+        );
+
+      if (!names.length) {
+        section.hidden = true;
+        return;
+      }
+
+      for (const group of groups) {
+
+        const fragment =
+          document.createDocumentFragment();
+
+        for (const name of names) {
+
+          const item = template.cloneNode(true) as HTMLElement;
+
+          const label = item.querySelector("span");
+
+          if (label) {
+            label.textContent = name;
+          }
+
+          fragment.append(item);
+
+        }
+
+        group.replaceChildren(fragment);
+
+      }
+
+      section.setAttribute(
+        "aria-label",
+        "Design skills: " + names.join(", ")
+      );
+
+      section.hidden = false;
+
+    } catch (error) {
+
+      console.warn("Marquee CMS unavailable", error);
+
+    }
+
+  }
+
+  void connectSkillsMarquee();
+</script>
+
+<style>
+  .skills-marquee[hidden] {
+    display: none !important;
+  }
+</style>

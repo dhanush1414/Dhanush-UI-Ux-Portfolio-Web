@@ -1,0 +1,1906 @@
+
+---
+const assets = "/Images/Services";
+
+const services = [
+  {
+    title: "UI/ UX Design",
+    image: `${assets}/ui-design.png`,
+  },
+  {
+    title: "Web Design",
+    image: `${assets}/web-design.png`,
+  },
+  {
+    title: "Landing Page",
+    image: `${assets}/ui-design.png`,
+  },
+];
+
+const slides = Array.from(
+  { length: 4 },
+  () => services
+);
+---
+
+<section
+  class="services-section"
+  id="services"
+  aria-labelledby="services-title"
+>
+
+  <!-- =====================================
+       01. ANIMATED BACKGROUND
+  ====================================== -->
+
+  <div class="services-background" aria-hidden="true">
+
+    <img
+      class="background-texture"
+      src={`${assets}/background.png`}
+      alt=""
+      loading="lazy"
+    />
+
+    <div class="decorative-shapes">
+
+      <img
+        class="orange-shape shape-left"
+        src={`${assets}/orange-shape.png`}
+        alt=""
+      />
+
+      <img
+        class="orange-shape shape-center"
+        src={`${assets}/orange-shape.png`}
+        alt=""
+      />
+
+      <img
+        class="orange-shape shape-right"
+        src={`${assets}/orange-shape.png`}
+        alt=""
+      />
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       02. SECTION CONTENT
+  ====================================== -->
+
+  <div class="services-container">
+
+    <div class="services-header">
+
+      <h2 id="services-title">
+        My <span>Services</span>
+      </h2>
+
+      <p>
+        I transform ideas and business requirements
+        into intuitive digital products through
+        thoughtful UX, clean UI design,
+        and interactive prototypes.
+      </p>
+
+    </div>
+
+
+    <!-- =====================================
+         03. SERVICES CAROUSEL
+    ====================================== -->
+
+    <div
+      class="services-carousel"
+      role="region"
+      aria-label="Services carousel"
+      aria-roledescription="carousel"
+      tabindex="0"
+    >
+
+      <div class="services-track">
+
+        {slides.map((slide, slideIndex) => (
+
+          <div
+            class="services-slide"
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${slideIndex + 1} of ${slides.length}`}
+            aria-hidden={slideIndex !== 0 ? "true" : "false"}
+            inert={slideIndex !== 0}
+          >
+
+            {slide.map((service) => (
+
+              <article class="service-card">
+
+                <div class="service-card-body">
+
+                  <!-- GLASS SURFACE -->
+
+                  <img
+                    class="glass-surface"
+                    src={`${assets}/card-glass.svg`}
+                    alt=""
+                  />
+
+
+                  <!-- SERVICE TITLE -->
+
+                  <div class="service-title">
+
+                    <h3>{service.title}</h3>
+
+                    <img
+                      class="service-divider"
+                      src={`${assets}/divider.svg`}
+                      alt=""
+                    />
+
+                  </div>
+
+
+                  <!-- STACKED SERVICE IMAGES -->
+
+                  <div class="service-image-stack">
+
+                    <div class="image-layer layer-back"></div>
+
+                    <div class="image-layer layer-middle"></div>
+
+                    <div class="image-layer layer-front">
+
+                      <img
+                        src={service.image}
+                        alt={`${service.title} preview`}
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+
+                <!-- CIRCULAR ARROW BUTTON -->
+
+                <a
+                  class="service-arrow"
+                  href="#project-enquiry"
+                  aria-label={`Enquire about ${service.title}`}
+                >
+
+                  <img
+                    src={`${assets}/arrow.svg`}
+                    alt=""
+                  />
+
+                </a>
+
+              </article>
+
+            ))}
+
+          </div>
+
+        ))}
+
+      </div>
+
+    </div>
+
+
+    <!-- =====================================
+         04. CAROUSEL PAGINATION
+    ====================================== -->
+
+    <div
+      class="services-pagination"
+      role="group"
+      aria-label="Choose services slide"
+    >
+
+      {slides.map((_, index) => (
+
+        <button
+          type="button"
+          class:list={[
+            "service-dot",
+            { active: index === 0 }
+          ]}
+          aria-label={`Go to services slide ${index + 1}`}
+          aria-current={index === 0 ? "true" : undefined}
+        >
+
+          <span></span>
+
+        </button>
+
+      ))}
+
+    </div>
+
+
+    <!-- ACCESSIBLE CAROUSEL STATUS -->
+
+    <p class="services-status" aria-live="polite">
+      Slide 1 of 4
+    </p>
+
+  </div>
+
+
+  <!-- BACKGROUND ANIMATION CONTROL -->
+
+  <button
+    type="button"
+    class="motion-toggle"
+    aria-label="Pause background animation"
+    aria-pressed="false"
+  >
+    Pause
+  </button>
+
+</section>
+
+
+<style>
+
+  /* =========================================
+     01. SCROLL OVERLAP EFFECT
+  ========================================= */
+
+  :global(.services-overlap) {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    overflow: visible;
+
+    background: #ffffff;
+
+  }
+
+  :global(.enquiry-sticky) {
+
+    position: relative;
+
+    width: 100%;
+
+    z-index: 1;
+
+  }
+
+
+  /* Desktop scroll overlap */
+
+  @media (min-width: 1025px)
+  and (prefers-reduced-motion: no-preference) {
+
+    :global(.enquiry-sticky) {
+
+      position: sticky;
+
+      top: 0;
+
+    }
+
+  }
+
+
+  /* =========================================
+     02. MAIN SERVICES SECTION
+  ========================================= */
+
+  .services-section {
+
+    --service-orange: #fd853a;
+    --service-dark: #1d2939;
+
+    --popcorn-duration: 11.98s;
+
+    position: relative;
+
+    isolation: isolate;
+
+    z-index: 2;
+
+    box-sizing: border-box;
+
+    width: 100%;
+
+    min-height: 100svh;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 64px 0 88px;
+
+    border-radius: 50px;
+
+    background: #171717;
+
+    color: #ffffff;
+
+    overflow: hidden;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+  }
+
+
+  /* =========================================
+     03. ORIGINAL FIGMA BACKGROUND
+  ========================================= */
+
+  .services-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: -1;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+  }
+
+  .background-texture {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: .2;
+
+  }
+
+
+  /* =========================================
+     04. INFINITE POPCORN ANIMATION
+  ========================================= */
+
+  .decorative-shapes {
+
+    position: absolute;
+
+    inset: 5.7% 0 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+  }
+
+  .orange-shape {
+
+    position: absolute;
+
+    display: block;
+
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    transform-origin: center;
+
+    animation-duration: var(--popcorn-duration);
+
+    animation-timing-function:
+      cubic-bezier(.45, 0, .55, 1);
+
+    animation-iteration-count: infinite;
+
+    animation-direction: alternate;
+
+    animation-fill-mode: both;
+
+    will-change: transform;
+
+  }
+
+
+  /* LEFT POPCORN */
+
+  .shape-left {
+
+    width: 30.02%;
+
+    left: -7.3%;
+
+    top: 9.2%;
+
+    filter: blur(1.5px);
+
+    transform: rotate(151.66deg);
+
+    animation-name: popcorn-left;
+
+  }
+
+
+  /* CENTER POPCORN */
+
+  .shape-center {
+
+    width: 12.57%;
+
+    left: 39%;
+
+    top: 6.8%;
+
+    filter: blur(2.5px);
+
+    transform: rotate(-146.4deg);
+
+    animation-name: popcorn-center;
+
+    animation-delay: -2s;
+
+  }
+
+
+  /* RIGHT POPCORN */
+
+  .shape-right {
+
+    width: 60.625%;
+
+    left: 66.25%;
+
+    top: 17.63%;
+
+    transform: rotate(0deg);
+
+    animation-name: popcorn-right;
+
+    animation-delay: -4s;
+
+  }
+
+
+  /* =========================================
+     05. POPCORN ANIMATION KEYFRAMES
+  ========================================= */
+
+  @keyframes popcorn-left {
+
+    0% {
+
+      transform:
+        translate(0, 0)
+        rotate(151.66deg);
+
+    }
+
+    100% {
+
+      transform:
+        translate(2.8%, 22.8%)
+        rotate(184.8deg);
+
+    }
+
+  }
+
+
+  @keyframes popcorn-center {
+
+    0% {
+
+      transform:
+        translate(0, 0)
+        rotate(-146.4deg);
+
+    }
+
+    100% {
+
+      transform:
+        translate(91.7%, 6.6%)
+        rotate(-94.5deg);
+
+    }
+
+  }
+
+
+  @keyframes popcorn-right {
+
+    0% {
+
+      transform:
+        translate(0, 0)
+        rotate(0deg);
+
+    }
+
+    100% {
+
+      transform:
+        translate(8.48%, -3.55%)
+        rotate(0deg);
+
+    }
+
+  }
+
+
+  /* Pause only when manually requested */
+
+  .services-section.is-motion-paused
+  .orange-shape {
+
+    animation-play-state: paused;
+
+  }
+
+
+  /* Optimize performance outside the viewport */
+
+  .services-section.is-offscreen
+  .orange-shape {
+
+    animation-play-state: paused;
+
+  }
+
+
+  /* =========================================
+     06. MAIN CONTENT CONTAINER
+  ========================================= */
+
+  .services-container {
+
+    position: relative;
+
+    width: 90%;
+
+    max-width: 1298px;
+
+    min-width: 0;
+
+    margin: 0 auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: clamp(28px, 4svh, 48px);
+
+    container-type: inline-size;
+
+  }
+
+
+  /* =========================================
+     07. SECTION HEADER
+  ========================================= */
+
+  .services-header {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: space-between;
+
+    gap: 32px;
+
+  }
+
+  .services-header h2 {
+
+    margin: 0;
+
+    font-size:
+      clamp(32px, 3.333vw, 48px);
+
+    font-weight: 600;
+
+    line-height: 1.1;
+
+    letter-spacing: -.015em;
+
+    white-space: nowrap;
+
+    color: #fcfcfd;
+
+  }
+
+  .services-header h2 span {
+
+    color: var(--service-orange);
+
+  }
+
+  .services-header p {
+
+    width: 44.4%;
+
+    max-width: 576px;
+
+    margin: 0;
+
+    font-size:
+      clamp(16px, 1.39vw, 20px);
+
+    font-weight: 500;
+
+    line-height: 1.45;
+
+    letter-spacing: -.015em;
+
+    color: #ffffff;
+
+  }
+
+
+  /* =========================================
+     08. CAROUSEL CONTAINER
+  ========================================= */
+
+  .services-carousel {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    touch-action: pan-y pinch-zoom;
+
+  }
+
+  .services-track {
+
+    display: flex;
+
+    width: 100%;
+
+    transform: translateX(0);
+
+    transition:
+      transform 550ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+  .services-slide {
+
+    flex: 0 0 100%;
+
+    min-width: 0;
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 25px;
+
+  }
+
+
+  /* =========================================
+     09. FIGMA SERVICE CARD SHAPE
+  ========================================= */
+
+  .service-card {
+
+    position: relative;
+
+    width: 100%;
+
+    min-width: 0;
+
+    aspect-ratio: 416 / 508;
+
+    container-type: inline-size;
+
+  }
+
+  .service-card-body {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    -webkit-mask-image:
+      url("/Images/Services/card-mask.svg");
+
+    mask-image:
+      url("/Images/Services/card-mask.svg");
+
+    -webkit-mask-size: 100% 100%;
+
+    mask-size: 100% 100%;
+
+    -webkit-mask-repeat: no-repeat;
+
+    mask-repeat: no-repeat;
+
+    backdrop-filter: blur(7px);
+
+    -webkit-backdrop-filter: blur(7px);
+
+  }
+
+  .glass-surface {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    pointer-events: none;
+
+  }
+
+
+  /* =========================================
+     10. SERVICE CARD TITLE
+  ========================================= */
+
+  .service-title {
+
+    position: absolute;
+
+    top: 8.66%;
+
+    left: 0;
+
+    width: 100%;
+
+    z-index: 2;
+
+  }
+
+  .service-title h3 {
+
+    margin: 0;
+
+    padding: 0 8.894%;
+
+    font-size: 7.6923cqw;
+
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    letter-spacing: -.015em;
+
+    color: #ffffff;
+
+  }
+
+  .service-divider {
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    margin-top: 5.5288%;
+
+    opacity: .85;
+
+  }
+
+
+  /* =========================================
+     11. STACKED IMAGE LAYERS
+  ========================================= */
+
+  .service-image-stack {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+  }
+
+  .image-layer {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 8.4135cqw;
+
+    transition:
+      transform 300ms
+      cubic-bezier(.68, -.35, .27, 1.35);
+
+  }
+
+
+  /* Back layer */
+
+  .layer-back {
+
+    top: 31.1024%;
+
+    width: 78.8462%;
+
+    height: 64.7638%;
+
+    background: #757575;
+
+    opacity: .5;
+
+  }
+
+
+  /* Middle layer */
+
+  .layer-middle {
+
+    top: 35.4331%;
+
+    width: 89.9038%;
+
+    height: 64.7638%;
+
+    background: #9e9d9d;
+
+  }
+
+
+  /* Front layer */
+
+  .layer-front {
+
+    top: 39.7638%;
+
+    width: 100%;
+
+    height: 60.4331%;
+
+    overflow: hidden;
+
+  }
+
+  .layer-front img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    user-select: none;
+
+  }
+
+
+  /* =========================================
+     12. CIRCULAR ARROW BUTTON
+  ========================================= */
+
+  .service-arrow {
+
+    position: absolute;
+
+    right: 0;
+
+    bottom: 0;
+
+    width: 27.4038%;
+
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--service-dark);
+
+    text-decoration: none;
+
+    transition:
+      background-color 300ms ease,
+      transform 300ms
+      cubic-bezier(.68, -.35, .27, 1.35);
+
+    z-index: 3;
+
+  }
+
+  .service-arrow img {
+
+    display: block;
+
+    width: 63.1579%;
+
+    height: auto;
+
+    aspect-ratio: 1 / 1;
+
+  }
+
+
+  /* =========================================
+     13. SERVICE CARD HOVER ANIMATION
+  ========================================= */
+
+  .service-card:hover .service-arrow,
+  .service-card:focus-within .service-arrow {
+
+    background: var(--service-orange);
+
+    transform: translateY(-3px);
+
+  }
+
+  .service-card:hover .layer-back,
+  .service-card:focus-within .layer-back {
+
+    transform: translate(-50%, -8px);
+
+  }
+
+  .service-card:hover .layer-middle,
+  .service-card:focus-within .layer-middle {
+
+    transform: translate(-50%, -5px);
+
+  }
+
+  .service-card:hover .layer-front,
+  .service-card:focus-within .layer-front {
+
+    transform: translate(-50%, -2px);
+
+  }
+
+
+  /* =========================================
+     14. CAROUSEL PAGINATION
+  ========================================= */
+
+  .services-pagination {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 4px;
+
+  }
+
+  .service-dot {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-width: 24px;
+
+    height: 28px;
+
+    padding: 6px;
+
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+
+  }
+
+  .service-dot span {
+
+    display: block;
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 20px;
+
+    background: #e4e7ec;
+
+    transition:
+      width 300ms ease,
+      background-color 300ms ease;
+
+  }
+
+  .service-dot.active span {
+
+    width: 42px;
+
+    background: var(--service-orange);
+
+  }
+
+  .service-dot:not(.active):hover span {
+
+    background: #98a2b3;
+
+  }
+
+
+  /* =========================================
+     15. SMALL PAUSE BUTTON
+  ========================================= */
+
+  .motion-toggle {
+
+    position: absolute;
+
+    right: 24px;
+
+    bottom: 24px;
+
+    min-width: 48px;
+
+    min-height: 28px;
+
+    padding: 5px 12px;
+
+    border: 1px solid
+      rgba(255, 255, 255, .2);
+
+    border-radius: 30px;
+
+    background:
+      rgba(255, 255, 255, .08);
+
+    color: #ffffff;
+
+    font: inherit;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition:
+      background-color 200ms ease;
+
+  }
+
+  .motion-toggle:hover {
+
+    background:
+      rgba(255, 255, 255, .18);
+
+  }
+
+
+  /* SCREEN READER STATUS */
+
+  .services-status {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+  }
+
+
+  /* =========================================
+     16. DESKTOP VIEWPORT FIT
+  ========================================= */
+
+  @media (min-width: 1025px)
+  and (min-height: 650px) {
+
+    .services-section {
+
+      min-height: 100svh;
+
+      padding: 40px 0 88px;
+
+    }
+
+    .services-container {
+
+      width: min(
+        90%,
+        1298px,
+        calc((100svh - 270px) * 2.46 + 50px)
+      );
+
+      gap: 28px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     17. TABLET RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 1024px) {
+
+    :global(.enquiry-sticky) {
+
+      position: relative;
+
+      top: auto;
+
+    }
+
+    .services-section {
+
+      min-height: auto;
+
+      padding: 64px 0 96px;
+
+      border-radius: 36px;
+
+    }
+
+    .services-container {
+
+      width: 90%;
+
+      gap: 36px;
+
+    }
+
+    .services-header {
+
+      align-items: flex-start;
+
+      gap: 24px;
+
+    }
+
+    .services-header h2 {
+
+      font-size: 36px;
+
+    }
+
+    .services-header p {
+
+      width: 48%;
+
+      font-size: 16px;
+
+    }
+
+    .services-slide {
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 24px;
+
+    }
+
+    .shape-left {
+
+      width: 55%;
+
+    }
+
+    .shape-right {
+
+      width: 95%;
+
+      left: 48%;
+
+    }
+
+  }
+
+
+  /* =========================================
+     18. MOBILE RESPONSIVE
+  ========================================= */
+
+  @media (max-width: 640px) {
+
+    .services-section {
+
+      padding: 48px 0 96px;
+
+      border-radius: 26px;
+
+    }
+
+    .services-container {
+
+      width: calc(100% - 40px);
+
+      gap: 28px;
+
+    }
+
+    .services-header {
+
+      flex-direction: column;
+
+      gap: 16px;
+
+    }
+
+    .services-header h2 {
+
+      font-size: 36px;
+
+    }
+
+    .services-header p {
+
+      width: 100%;
+
+      max-width: none;
+
+      font-size: 16px;
+
+    }
+
+    .services-slide {
+
+      grid-template-columns: 1fr;
+
+      gap: 24px;
+
+    }
+
+    .shape-center {
+
+      display: none;
+
+    }
+
+    .motion-toggle {
+
+      right: 16px;
+
+      bottom: 16px;
+
+    }
+
+  }
+
+
+  /* =========================================
+     19. KEYBOARD ACCESSIBILITY
+  ========================================= */
+
+  .service-arrow:focus-visible,
+  .service-dot:focus-visible,
+  .motion-toggle:focus-visible,
+  .services-carousel:focus-visible {
+
+    outline: 2px solid var(--service-orange);
+
+    outline-offset: -2px;
+
+  }
+
+
+  /* =========================================
+     20. REDUCED MOTION
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    :global(.enquiry-sticky) {
+
+      position: relative;
+
+      top: auto;
+
+    }
+
+    .orange-shape {
+
+      animation: none;
+
+      will-change: auto;
+
+    }
+
+    .services-track,
+    .service-arrow,
+    .image-layer,
+    .service-dot span {
+
+      transition: none;
+
+    }
+
+    .service-card:hover .service-arrow,
+    .service-card:focus-within .service-arrow {
+
+      transform: none;
+
+    }
+
+    .service-card:hover .image-layer,
+    .service-card:focus-within .image-layer {
+
+      transform: translateX(-50%);
+
+    }
+
+    .motion-toggle {
+
+      display: none;
+
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  /* =========================================
+     SERVICES ANIMATION AND CAROUSEL
+  ========================================= */
+
+  function initializeServices() {
+
+    document
+      .querySelectorAll<HTMLElement>(
+        ".services-section"
+      )
+      .forEach((section) => {
+
+        if (section.dataset.initialized === "true") {
+
+          return;
+
+        }
+
+        section.dataset.initialized = "true";
+
+
+        /* =====================================
+           01. INFINITE ANIMATION OPTIMIZATION
+        ====================================== */
+
+        if ("IntersectionObserver" in window) {
+
+          const observer =
+            new IntersectionObserver(
+              ([entry]) => {
+
+                section.classList.toggle(
+                  "is-offscreen",
+                  !entry.isIntersecting
+                );
+
+              },
+              {
+                threshold: 0.01
+              }
+            );
+
+          observer.observe(section);
+
+          document.addEventListener(
+            "astro:before-swap",
+            () => observer.disconnect(),
+            { once: true }
+          );
+
+        }
+
+
+        /* =====================================
+           02. PAUSE / RESUME POPCORN
+        ====================================== */
+
+        const motionToggle =
+          section.querySelector<HTMLButtonElement>(
+            ".motion-toggle"
+          );
+
+        motionToggle?.addEventListener(
+          "click",
+          () => {
+
+            const paused =
+              section.classList.toggle(
+                "is-motion-paused"
+              );
+
+            motionToggle.textContent =
+              paused ? "Play" : "Pause";
+
+            motionToggle.setAttribute(
+              "aria-pressed",
+              String(paused)
+            );
+
+            motionToggle.setAttribute(
+              "aria-label",
+              paused
+                ? "Resume background animation"
+                : "Pause background animation"
+            );
+
+          }
+        );
+
+
+        /* =====================================
+           03. CAROUSEL ELEMENTS
+        ====================================== */
+
+        const carousel =
+          section.querySelector<HTMLElement>(
+            ".services-carousel"
+          );
+
+        const track =
+          section.querySelector<HTMLElement>(
+            ".services-track"
+          );
+
+        const slides = Array.from(
+          section.querySelectorAll<HTMLElement>(
+            ".services-slide"
+          )
+        );
+
+        const dots = Array.from(
+          section.querySelectorAll<HTMLButtonElement>(
+            ".service-dot"
+          )
+        );
+
+        const status =
+          section.querySelector<HTMLElement>(
+            ".services-status"
+          );
+
+        if (
+          !carousel ||
+          !track ||
+          !slides.length
+        ) {
+
+          return;
+
+        }
+
+        let currentSlide = 0;
+
+        let startX = 0;
+
+        let startY = 0;
+
+        let trackingTouch = false;
+
+
+        /* =====================================
+           04. CHANGE ACTIVE SLIDE
+        ====================================== */
+
+        function goToSlide(index: number) {
+
+          currentSlide =
+            (index + slides.length) %
+            slides.length;
+
+          track!.style.transform =
+            `translateX(-${currentSlide * 100}%)`;
+
+
+          /* Update pagination */
+
+          dots.forEach((dot, i) => {
+
+            const active =
+              i === currentSlide;
+
+            dot.classList.toggle(
+              "active",
+              active
+            );
+
+            if (active) {
+
+              dot.setAttribute(
+                "aria-current",
+                "true"
+              );
+
+            } else {
+
+              dot.removeAttribute(
+                "aria-current"
+              );
+
+            }
+
+          });
+
+
+          /* Update slide visibility */
+
+          slides.forEach((slide, i) => {
+
+            const active =
+              i === currentSlide;
+
+            if (
+              !active &&
+              slide.contains(
+                document.activeElement
+              )
+            ) {
+
+              carousel!.focus({
+                preventScroll: true
+              });
+
+            }
+
+            slide.inert = !active;
+
+            slide.setAttribute(
+              "aria-hidden",
+              String(!active)
+            );
+
+          });
+
+
+          /* Accessible slide announcement */
+
+          if (status) {
+
+            status.textContent =
+              `Slide ${currentSlide + 1} of ${slides.length}`;
+
+          }
+
+        }
+
+
+        /* =====================================
+           05. PAGINATION CLICK
+        ====================================== */
+
+        dots.forEach((dot, i) => {
+
+          dot.addEventListener(
+            "click",
+            () => goToSlide(i)
+          );
+
+        });
+
+
+        /* =====================================
+           06. KEYBOARD NAVIGATION
+        ====================================== */
+
+        section.addEventListener(
+          "keydown",
+          (event) => {
+
+            if (event.key === "ArrowRight") {
+
+              event.preventDefault();
+
+              goToSlide(currentSlide + 1);
+
+            }
+
+            if (event.key === "ArrowLeft") {
+
+              event.preventDefault();
+
+              goToSlide(currentSlide - 1);
+
+            }
+
+          }
+        );
+
+
+        /* =====================================
+           07. MOBILE SWIPE
+        ====================================== */
+
+        carousel.addEventListener(
+          "touchstart",
+          (event) => {
+
+            trackingTouch =
+              event.touches.length === 1;
+
+            if (!trackingTouch) return;
+
+            startX =
+              event.touches[0].clientX;
+
+            startY =
+              event.touches[0].clientY;
+
+          },
+          { passive: true }
+        );
+
+
+        carousel.addEventListener(
+          "touchcancel",
+          () => {
+
+            trackingTouch = false;
+
+          },
+          { passive: true }
+        );
+
+
+        carousel.addEventListener(
+          "touchend",
+          (event) => {
+
+            if (!trackingTouch) return;
+
+            trackingTouch = false;
+
+            const deltaX =
+              startX -
+              event.changedTouches[0].clientX;
+
+            const deltaY =
+              startY -
+              event.changedTouches[0].clientY;
+
+            if (
+              Math.abs(deltaX) <
+              Math.abs(deltaY) * 1.5
+            ) return;
+
+            if (deltaX > 50) {
+
+              goToSlide(currentSlide + 1);
+
+            }
+
+            if (deltaX < -50) {
+
+              goToSlide(currentSlide - 1);
+
+            }
+
+          },
+          { passive: true }
+        );
+
+
+        /* INITIALIZE FIRST SLIDE */
+
+        goToSlide(0);
+
+      });
+
+  }
+
+  initializeServices();
+
+  document.addEventListener(
+    "astro:page-load",
+    initializeServices
+  );
+
+</script>
+
+
+<script>
+  import { getWebsiteContent } from "../lib/websiteContent";
+
+  async function connectServices() {
+
+    const section = document.querySelector<HTMLElement>(
+      "#services"
+    );
+
+    const slides = section?.querySelectorAll(
+      ".services-slide"
+    );
+
+    const template = section?.querySelector(
+      ".service-card"
+    );
+
+    if (!section || !slides?.length || !template) {
+      return;
+    }
+
+    const originalImages: Record<string, string> = {
+      "ui-ux-design":
+        "/Images/Services/ui-design.png",
+      "web-design":
+        "/Images/Services/web-design.png",
+      "landing-page":
+        "/Images/Services/ui-design.png"
+    };
+
+    try {
+
+      const result = await getWebsiteContent();
+
+      if (
+        result.mode === "published" &&
+        result.version === null
+      ) return;
+
+      const records = [
+        ...(result.content.services || [])
+      ]
+        .filter(item =>
+          typeof item.content.name === "string" &&
+          Boolean(item.content.name.trim())
+        )
+        .sort(
+          (a, b) => a.sort_order - b.sort_order
+        );
+
+      if (!records.length) {
+        section.hidden = true;
+        return;
+      }
+
+      const maximum = slides.length * 3;
+
+      if (records.length > maximum) {
+        console.warn(
+          "Services carousel supports " +
+          maximum + " records in the current layout."
+        );
+      }
+
+      const services = records.slice(0, maximum);
+
+      const cardTemplate = template.cloneNode(true);
+
+      slides.forEach((slide, slideIndex) => {
+
+        const fragment =
+          document.createDocumentFragment();
+
+        const count = Math.min(3, services.length);
+
+        for (let index = 0; index < count; index++) {
+
+          const position =
+            (slideIndex * 3 + index) % services.length;
+
+          const record = services[position];
+
+          const name = String(record.content.name);
+
+          const image =
+            originalImages[record.item_key] ||
+            "/Images/Services/ui-design.png";
+
+          const card = cardTemplate.cloneNode(true) as HTMLElement;
+
+          const heading = card.querySelector(
+            ".service-title h3"
+          );
+
+          const preview = card.querySelector<HTMLImageElement>(
+            ".layer-front img"
+          );
+
+          const arrow = card.querySelector(
+            ".service-arrow"
+          );
+
+          if (heading) {
+            heading.textContent = name;
+          }
+
+          if (preview) {
+            preview.src = image;
+            preview.alt = name + " preview";
+          }
+
+          if (arrow) {
+            arrow.setAttribute(
+              "aria-label",
+              "Enquire about " + name
+            );
+          }
+
+          fragment.append(card);
+
+        }
+
+        slide.replaceChildren(fragment);
+
+      });
+
+      section.hidden = false;
+
+    } catch (error) {
+
+      console.warn(
+        "Services CMS unavailable",
+        error
+      );
+
+    }
+
+  }
+
+  void connectServices();
+</script>
+
+<style>
+  #services[hidden] {
+    display: none !important;
+  }
+</style>

@@ -1,0 +1,393 @@
+
+---
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+
+function isActive(href: string) {
+  return href === "/"
+    ? currentPath === "/"
+    : currentPath === href ||
+      currentPath.startsWith(href + "/");
+}
+---
+
+<header class="site-header">
+
+  <nav class="site-navigation" aria-label="Main navigation">
+
+    {links.map(link => (
+
+      <a
+        href={link.href}
+        class:list={[
+          "nav-link",
+          { active: isActive(link.href) }
+        ]}
+        aria-current={
+          isActive(link.href) ? "page" : undefined
+        }
+      >
+
+        <span class="nav-mask">
+
+          <span class="nav-roll">
+
+            <span class="nav-text">
+              {link.label}
+            </span>
+
+            <span class="nav-text" aria-hidden="true">
+              {link.label}
+            </span>
+
+          </span>
+
+        </span>
+
+      </a>
+
+    ))}
+
+  </nav>
+
+</header>
+
+<button
+  class="back-to-top"
+  type="button"
+  aria-label="Back to top"
+  title="Back to top"
+  inert
+>
+  <svg
+    width="30"
+    height="30"
+    viewBox="0 0 42 42"
+    fill="none"
+    aria-hidden="true"
+  >
+    <g transform="rotate(-45 21 21)">
+      <path
+        d="M12.25 29.75 L29.75 12.25"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        d="M12.25 12.25 H29.75 V29.75"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </g>
+  </svg>
+</button>
+
+<style>
+
+  /* ===== HEADER LAYOUT ===== */
+
+  .site-header {
+    width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 26px 20px 0;
+  }
+
+
+  .site-navigation {
+    width: min(660px, 100%);
+    height: 66px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+    padding: 8px;
+
+    background: #171717;
+    border-radius: 60px;
+  }
+
+
+  /* ===== NAVIGATION BUTTONS ===== */
+
+  .nav-link {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 60px;
+
+    font-family:
+      var(--font-primary, "Plus Jakarta Sans", sans-serif);
+
+    font-size: 15px;
+    font-weight: 400;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    transition:
+      background-color 300ms ease,
+      color 300ms ease;
+  }
+
+
+  /* ===== ACTIVE PAGE ===== */
+
+  .nav-link.active {
+    background: #fd853a;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+
+  /* ===== TEXT MASK ===== */
+
+  .nav-mask {
+    display: block;
+
+    height: 1.4em;
+    line-height: 1.4em;
+
+    overflow: hidden;
+  }
+
+
+  /* ===== VERTICAL TEXT ROLLOVER ===== */
+
+  .nav-roll {
+    display: flex;
+    flex-direction: column;
+
+    transform: translateY(0);
+
+    transition:
+      transform 380ms
+      cubic-bezier(.22, 1, .36, 1);
+  }
+
+
+  .nav-text {
+    display: block;
+
+    height: 1.4em;
+    line-height: 1.4em;
+
+    white-space: nowrap;
+  }
+
+
+  /* ===== HOVER ANIMATION ===== */
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .nav-link:hover .nav-roll {
+      transform: translateY(-50%);
+    }
+
+  }
+
+
+  /* ===== KEYBOARD ACCESSIBILITY ===== */
+
+  .nav-link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -4px;
+  }
+
+  .nav-link:focus-visible .nav-roll {
+    transform: translateY(-50%);
+  }
+
+
+  /* ===== MOBILE RESPONSIVE ===== */
+
+  @media (max-width: 680px) {
+
+    .site-header {
+      padding: 18px 14px 0;
+    }
+
+    .site-navigation {
+      height: 54px;
+      padding: 5px;
+      gap: 2px;
+    }
+
+    .nav-link {
+      font-size: 12px;
+    }
+
+  }
+
+
+  /* ===== REDUCED MOTION ===== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .nav-link,
+    .nav-roll {
+      transition: none;
+    }
+
+    .nav-link:hover .nav-roll,
+    .nav-link:focus-visible .nav-roll {
+      transform: none;
+    }
+
+  }
+  /* ===== BACK TO TOP BUTTON ===== */
+
+.back-to-top {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+
+  width: 54px;
+  height: 54px;
+
+  display: grid;
+  place-items: center;
+
+  background: #fd853a;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+  z-index: 9980;
+
+  box-shadow: 0 6px 20px #17171715;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(16px);
+
+  transition:
+    opacity 350ms ease,
+    transform 450ms cubic-bezier(.22, 1, .36, 1),
+    background 300ms ease,
+    visibility 350ms;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top svg {
+  transition: transform 350ms
+    cubic-bezier(.22, 1, .36, 1);
+}
+
+.back-to-top:hover {
+  background: #171717;
+}
+
+.back-to-top:hover svg {
+  transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 4px;
+}
+
+@media (max-width: 680px) {
+  .back-to-top {
+    right: 16px;
+    bottom: 88px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .back-to-top svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top,
+  .back-to-top svg {
+    transition: none;
+  }
+}
+</style>
+
+<script>
+  const backToTop =
+    document.querySelector<HTMLButtonElement>(
+      ".back-to-top"
+    );
+
+  if (backToTop) {
+
+    function updateButton() {
+
+      const visible = window.scrollY > 300;
+
+      backToTop!.classList.toggle(
+        "is-visible",
+        visible
+      );
+
+      backToTop!.inert = !visible;
+
+    }
+
+    window.addEventListener(
+      "scroll",
+      updateButton,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "pageshow",
+      updateButton
+    );
+
+    backToTop.addEventListener("click", () => {
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion
+          ? "instant"
+          : "smooth"
+      });
+
+    });
+
+    updateButton();
+
+  }
+</script>

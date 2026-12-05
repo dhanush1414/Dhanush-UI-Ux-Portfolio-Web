@@ -1,0 +1,106 @@
+
+---
+import "../../Styles/fonts.css";
+import ProjectShowcase from "../../Components/ProjectShowcase.astro";
+import projects from "../../Data/Projects.json";
+
+export function getStaticPaths() {
+  return projects
+    .filter(project => project.published)
+    .map(project => ({
+      params: {
+        slug: project.slug
+      },
+      props: {
+        project
+      }
+    }));
+}
+
+const { project } = Astro.props;
+---
+
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <meta
+    name="description"
+    content={project.title}
+  />
+
+  <title>{project.title} — Portfolio</title>
+
+  <link rel="icon" href="/favicon.ico" />
+
+</head>
+
+<body>
+
+  <main class="project-background">
+
+    <a href="/projects">
+      ← Back to projects
+    </a>
+
+    <noscript>
+      <h1>{project.title}</h1>
+
+      {project.showcase?.assets.map(asset => (
+        asset.type === "image" ? (
+          <img
+            src={asset.src}
+            alt={asset.alt || project.title}
+          />
+        ) : (
+          <p>Enable JavaScript to view the case study PDF.</p>
+        )
+      ))}
+    </noscript>
+
+  </main>
+
+  <ProjectShowcase initialSlug={project.slug} />
+
+</body>
+
+</html>
+
+<style>
+
+  :global(body) {
+    margin: 0;
+    background: #171717;
+    color: #ffffff;
+
+    font-family:
+      var(--font-primary, "Plus Jakarta Sans", sans-serif);
+  }
+
+  .project-background {
+    max-width: 1240px;
+
+    margin: 0 auto;
+    padding: 30px;
+  }
+
+  .project-background a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .project-background img {
+    width: 100%;
+    height: auto;
+  }
+
+</style>

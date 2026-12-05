@@ -1,0 +1,1070 @@
+
+---
+---
+
+<section id="admin-media" class="dashboard-content" hidden>
+
+  <div class="page-heading">
+    <div>
+      <h1>Media Library</h1>
+      <p>Manage your portfolio images and documents.</p>
+    </div>
+
+    <button id="ml-upload" class="button ml-primary">
+      + Upload files
+    </button>
+
+    <input id="ml-files" type="file" multiple hidden
+      accept="image/jpeg,image/png,image/webp,image/avif,image/gif,application/pdf,.doc,.docx" />
+  </div>
+
+  <div id="ml-message" role="status" hidden></div>
+
+  <div class="ml-stats">
+    {[
+      ["total", "Total files"],
+      ["images", "Images"],
+      ["documents", "Documents"]
+    ].map(([id, label]) => (
+      <article class="stat-card">
+        <p>{label}</p>
+        <strong id={`ml-${id}`}>—</strong>
+      </article>
+    ))}
+  </div>
+
+  <section class="panel ml-upload-panel">
+
+    <div class="ml-upload-zone">
+
+      <div class="ml-upload-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 16V3M7 8L12 3L17 8M3 16V21H21V16"/>
+        </svg>
+      </div>
+
+      <h3>Upload your media</h3>
+
+      <p>Project images, case studies and resume documents.</p>
+
+      <button id="ml-select" class="button ml-primary">
+        Select files
+      </button>
+
+      <small>Images: 20 MB · Documents: 50 MB</small>
+
+      <p id="ml-progress" role="status"></p>
+
+    </div>
+
+  </section>
+
+  <section class="panel">
+
+    <div class="ml-toolbar">
+
+      <input id="ml-search" type="search"
+        placeholder="Search files..."
+        aria-label="Search files"/>
+
+      <div class="ml-actions">
+
+        <select id="ml-type" aria-label="File type">
+          <option value="">All file types</option>
+          <option value="image">Images</option>
+          <option value="document">Documents</option>
+        </select>
+
+        <button id="ml-refresh" class="button secondary">
+          Refresh
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>File name</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>Access</th>
+            <th>Uploaded</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ml-rows"></tbody>
+      </table>
+    </div>
+
+    <div id="ml-empty" class="empty-state">
+      <h3 id="ml-empty-title">No media files yet</h3>
+      <p>Upload your portfolio assets.</p>
+    </div>
+
+    <div id="ml-count" class="ml-table-footer">
+      0 files
+    </div>
+
+  </section>
+
+  <!-- FILE PREVIEW -->
+
+  <dialog id="ml-preview" class="ml-dialog">
+
+    <div class="panel-heading">
+      <h2 id="ml-preview-title">File preview</h2>
+
+      <button id="ml-close-preview"
+        class="button secondary">
+        Close
+      </button>
+    </div>
+
+    <div id="ml-preview-body"></div>
+
+  </dialog>
+
+  <!-- THUMBNAIL ASSIGNMENT -->
+
+  <dialog id="ml-assign" class="ml-dialog ml-small-dialog">
+
+    <div class="panel-heading">
+      <h2>Set project thumbnail</h2>
+    </div>
+
+    <div class="ml-dialog-body">
+
+      <p id="ml-selected-file"></p>
+
+      <label for="ml-project">Select draft project</label>
+
+      <select id="ml-project">
+        <option value="">Choose project</option>
+      </select>
+
+      <p class="muted">
+        The thumbnail remains private until publishing is integrated.
+      </p>
+
+      <p id="ml-assign-error" role="alert" hidden></p>
+
+    </div>
+
+    <div class="ml-dialog-footer">
+
+      <button id="ml-cancel-assign"
+        class="button secondary">
+        Cancel
+      </button>
+
+      <button id="ml-confirm-assign"
+        class="button ml-primary" disabled>
+        Set thumbnail
+      </button>
+
+    </div>
+
+  </dialog>
+
+</section>
+
+
+<style is:global>
+
+  #admin-media .ml-primary {
+    background: #fd853a;
+    color: #182230;
+    border: 0;
+    font-weight: 600;
+  }
+
+  #admin-media .ml-primary:hover {
+    background: #f47527;
+  }
+
+  #admin-media button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+  }
+
+  .ml-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .ml-stats p {
+    margin: 0 0 12px;
+  }
+
+  .ml-stats strong {
+    font-size: 28px;
+    font-weight: 650;
+  }
+
+  .ml-upload-panel {
+    margin-bottom: 24px;
+  }
+
+  .ml-upload-zone {
+    text-align: center;
+    margin: 24px;
+    padding: 36px 20px;
+    border: 1px dashed #cdd3dc;
+    border-radius: 8px;
+    background: #f9fafb;
+  }
+
+  .ml-upload-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    border-radius: 10px;
+    background: #fff0e5;
+    color: #b95012;
+  }
+
+  .ml-upload-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .ml-upload-zone h3 {
+    margin: 16px 0 8px;
+    font-size: 16px;
+  }
+
+  .ml-upload-zone p {
+    color: #667085;
+    font-size: 13px;
+  }
+
+  .ml-upload-zone small {
+    display: block;
+    margin-top: 14px;
+    color: #667085;
+  }
+
+  .ml-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 1px solid #e4e7ec;
+  }
+
+  #admin-media input,
+  #admin-media select {
+    min-height: 38px;
+    padding: 10px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 6px;
+    background: white;
+    color: #344054;
+    font: inherit;
+    font-size: 13px;
+  }
+
+  #ml-search {
+    width: min(250px, 100%);
+  }
+
+  .ml-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ml-action {
+    padding: 8px 10px;
+    border: 1px solid #e4e7ec;
+    border-radius: 5px;
+    background: white;
+    color: #344054;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .ml-action:hover {
+    background: #fff0e5;
+    color: #b95012;
+  }
+
+  .ml-file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+    overflow-wrap: anywhere;
+  }
+
+  .ml-file-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: #fff0e5;
+    color: #b95012;
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  .ml-table-footer {
+    padding: 16px;
+    border-top: 1px solid #e4e7ec;
+    color: #667085;
+    font-size: 12px;
+  }
+
+  #ml-message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    color: #067647;
+    background: #ecfdf3;
+    overflow-wrap: anywhere;
+  }
+
+  #ml-message.error {
+    color: #b42318;
+    background: #fff1f0;
+  }
+
+  .ml-dialog {
+    width: min(1000px, 94vw);
+    max-height: 90svh;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: white;
+    color: #182230;
+    overflow: auto;
+  }
+
+  .ml-dialog::backdrop {
+    background: #18223080;
+  }
+
+  .ml-small-dialog {
+    max-width: 460px;
+  }
+
+  .ml-dialog-body,
+  #ml-preview-body {
+    padding: 24px;
+  }
+
+  #ml-preview-body img {
+    display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    margin: auto;
+  }
+
+  .ml-dialog-body label {
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .ml-dialog-body select {
+    width: 100%;
+  }
+
+  .ml-dialog-body p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .ml-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 24px;
+    border-top: 1px solid #e4e7ec;
+  }
+
+  #ml-assign-error {
+    color: #b42318;
+    font-size: 12px;
+  }
+
+  @media (max-width: 680px) {
+
+    .ml-stats {
+      gap: 8px;
+    }
+
+    .ml-stats .stat-card {
+      padding: 12px;
+    }
+
+    .ml-stats strong {
+      font-size: 22px;
+    }
+
+    .ml-upload-zone {
+      margin: 12px;
+    }
+
+    #admin-media table {
+      min-width: 740px;
+    }
+
+  }
+
+</style>
+
+
+<script>
+
+  import { supabase } from "../lib/supabase";
+
+  type MediaFile = {
+    id: string;
+    file_name: string;
+    bucket: string;
+    file_path: string;
+    mime_type: string;
+    file_size: number;
+    created_at: string;
+    alt_text: string;
+  };
+
+  function get<T extends HTMLElement>(id: string) {
+    return document.getElementById(id) as T;
+  }
+
+  const section = get("admin-media");
+  const files = get<HTMLInputElement>("ml-files");
+  const search = get<HTMLInputElement>("ml-search");
+  const filter = get<HTMLSelectElement>("ml-type");
+
+  const preview = get<HTMLDialogElement>("ml-preview");
+  const assign = get<HTMLDialogElement>("ml-assign");
+
+  const project = get<HTMLSelectElement>("ml-project");
+  const assignButton =
+    get<HTMLButtonElement>("ml-confirm-assign");
+
+  const BUCKET = "portfolio-drafts";
+
+  const extensions: Record<string, string> = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/avif": "avif",
+    "image/gif": "gif",
+    "application/pdf": "pdf",
+    "application/msword": "doc",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx"
+  };
+
+  let media: MediaFile[] = [];
+  let selectedFile: MediaFile | null = null;
+  let busy = false;
+  let assigning = false;
+  let loadId = 0;
+
+  function text(id: string, value: string) {
+    get(id).textContent = value;
+  }
+
+  function notify(message: string, error = false) {
+
+    const box = get("ml-message");
+
+    box.textContent = message;
+    box.classList.toggle("error", error);
+    box.hidden = false;
+
+  }
+
+  function isImage(file: MediaFile) {
+    return file.mime_type?.startsWith("image/");
+  }
+
+  function formatSize(bytes: number) {
+
+    return bytes >= 1048576
+      ? (bytes / 1048576).toFixed(1) + " MB"
+      : Math.ceil(bytes / 1024) + " KB";
+
+  }
+
+  function setBusy(value: boolean) {
+
+    busy = value;
+    files.disabled = value;
+
+    ["ml-upload", "ml-select", "ml-refresh"]
+      .forEach(id => {
+        get<HTMLButtonElement>(id).disabled = value;
+      });
+
+    renderMedia();
+
+  }
+
+
+  /* OPEN MEDIA LIBRARY */
+
+  async function openMedia() {
+
+    document.querySelectorAll<HTMLElement>(
+      "main.dashboard-content, #admin-projects, #admin-case-studies"
+    ).forEach(panel => {
+      panel.hidden = true;
+    });
+
+    section.hidden = false;
+
+    document.querySelectorAll(".nav-item.active")
+      .forEach(item => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
+
+    const nav = document.querySelector("[data-open-media]");
+
+    nav?.classList.add("active");
+    nav?.setAttribute("aria-current", "page");
+
+    const breadcrumb = document.querySelector(".breadcrumb");
+
+    if (breadcrumb) {
+      breadcrumb.textContent = "Portfolio / Media Library";
+    }
+
+    get("admin-app").classList.remove("mobile-open");
+    get("sidebar-overlay").hidden = true;
+
+    if (matchMedia("(max-width: 800px)").matches) {
+
+      get("sidebar").setAttribute("inert", "");
+
+      get("toggle-sidebar").setAttribute(
+        "aria-expanded", "false"
+      );
+
+    }
+
+    window.scrollTo(0, 0);
+
+    if (!busy) await loadMedia();
+
+  }
+
+
+  /* LOAD MEDIA FROM DATABASE */
+
+  async function loadMedia() {
+
+    const request = ++loadId;
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_media")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (request !== loadId) return;
+
+      if (error) throw error;
+
+      media = (data || []) as MediaFile[];
+
+      text("ml-total", String(media.length));
+
+      text("ml-images",
+        String(media.filter(isImage).length));
+
+      text("ml-documents",
+        String(media.filter(file => !isImage(file)).length));
+
+      renderMedia();
+
+    } catch (error: any) {
+
+      if (request !== loadId) return;
+
+      media = [];
+      renderMedia();
+
+      ["ml-total", "ml-images", "ml-documents"]
+        .forEach(id => text(id, "—"));
+
+      text("ml-empty-title", "Unable to load media");
+
+      notify(error.message || "Unable to load files.", true);
+
+    }
+
+  }
+
+
+  /* RENDER MEDIA TABLE */
+
+  function renderMedia() {
+
+    const query = search.value.trim().toLowerCase();
+
+    const filtered = media.filter(file => {
+
+      const match = file.file_name
+        .toLowerCase().includes(query);
+
+      return match && (
+        !filter.value ||
+        (filter.value === "image" && isImage(file)) ||
+        (filter.value === "document" && !isImage(file))
+      );
+
+    });
+
+    const rows = get("ml-rows");
+
+    rows.replaceChildren();
+
+    for (const file of filtered) {
+
+      const row = document.createElement("tr");
+
+      const name = document.createElement("td");
+      const info = document.createElement("div");
+
+      info.className = "ml-file-info";
+
+      const icon = document.createElement("span");
+      icon.className = "ml-file-icon";
+
+      icon.textContent = isImage(file)
+        ? "IMG"
+        : file.mime_type === "application/pdf"
+          ? "PDF"
+          : "DOC";
+
+      const label = document.createElement("strong");
+      label.textContent = file.file_name;
+
+      info.append(icon, label);
+      name.append(info);
+      row.append(name);
+
+      const values = [
+        isImage(file) ? "Image" : "Document",
+        formatSize(file.file_size || 0),
+        file.bucket === BUCKET ? "Private" : "Public",
+        new Date(file.created_at).toLocaleDateString("en-GB")
+      ];
+
+      for (const value of values) {
+
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+
+      }
+
+      const actionCell = document.createElement("td");
+      const actions = document.createElement("div");
+
+      actions.className = "ml-actions";
+
+      function action(label: string, callback: () => void) {
+
+        const button = document.createElement("button");
+
+        button.className = "ml-action";
+        button.type = "button";
+        button.textContent = label;
+        button.disabled = busy;
+        button.onclick = callback;
+
+        actions.append(button);
+
+      }
+
+      action("Preview", () => {
+        void previewFile(file);
+      });
+
+      if (isImage(file) && file.bucket === BUCKET) {
+
+        action("Set thumbnail", () => {
+          void openAssignment(file);
+        });
+
+      }
+
+      actionCell.append(actions);
+      row.append(actionCell);
+      rows.append(row);
+
+    }
+
+    get("ml-empty").hidden = filtered.length > 0;
+
+    text("ml-empty-title",
+      media.length ? "No matching files" : "No media files yet");
+
+    text("ml-count", `${filtered.length} files`);
+
+  }
+
+
+  /* FILE UPLOAD */
+
+  get("ml-upload").onclick = () => files.click();
+  get("ml-select").onclick = () => files.click();
+
+  files.addEventListener("change", async () => {
+
+    if (busy) return;
+
+    const selected = Array.from(files.files || []);
+    files.value = "";
+
+    if (!selected.length) return;
+
+    setBusy(true);
+
+    let completed = 0;
+    const failures: string[] = [];
+
+    try {
+
+      for (const file of selected) {
+
+        text("ml-progress", `Uploading ${file.name}...`);
+
+        try {
+
+          const extension = extensions[file.type];
+
+          if (!extension) {
+            throw new Error("Unsupported file type.");
+          }
+
+          const limit = file.type.startsWith("image/")
+            ? 20 : 50;
+
+          if (file.size > limit * 1024 * 1024) {
+            throw new Error(`Maximum file size is ${limit} MB.`);
+          }
+
+          const path =
+            `media/${crypto.randomUUID()}.${extension}`;
+
+          const { error: uploadError } =
+            await supabase.storage
+              .from(BUCKET)
+              .upload(path, file, {
+                contentType: file.type,
+                upsert: false
+              });
+
+          if (uploadError) throw uploadError;
+
+          const { error: mediaError } =
+            await supabase.from("cms_media").insert({
+
+              file_name: file.name,
+              bucket: BUCKET,
+              file_path: path,
+              mime_type: file.type,
+              file_size: file.size,
+              alt_text: ""
+
+            });
+
+          if (mediaError) {
+
+            const { error: cleanupError } =
+              await supabase.storage
+                .from(BUCKET).remove([path]);
+
+            throw new Error(
+              mediaError.message +
+              (cleanupError ? " File may require cleanup." : "")
+            );
+
+          }
+
+          completed++;
+
+        } catch (error: any) {
+
+          failures.push(
+            `${file.name}: ${error.message || "Upload failed"}`
+          );
+
+        }
+
+      }
+
+      notify(
+        `${completed} file(s) uploaded.` +
+        (failures.length ? " " + failures.join("; ") : ""),
+        failures.length > 0
+      );
+
+      await loadMedia();
+
+    } finally {
+
+      text("ml-progress", "");
+      setBusy(false);
+
+    }
+
+  });
+
+
+  /* FILE PREVIEW */
+
+  async function previewFile(file: MediaFile) {
+
+    try {
+
+      let url = "";
+
+      if (file.bucket === BUCKET) {
+
+        const { data, error } =
+          await supabase.storage
+            .from(BUCKET)
+            .createSignedUrl(file.file_path, 300);
+
+        if (error) throw error;
+
+        url = data.signedUrl;
+
+      } else {
+
+        if (!["portfolio-media", "portfolio-documents"]
+          .includes(file.bucket)) {
+          throw new Error("Unknown storage bucket.");
+        }
+
+        url = supabase.storage
+          .from(file.bucket)
+          .getPublicUrl(file.file_path).data.publicUrl;
+
+      }
+
+      const body = get("ml-preview-body");
+
+      body.replaceChildren();
+
+      text("ml-preview-title", file.file_name);
+
+      if (isImage(file)) {
+
+        const image = document.createElement("img");
+
+        image.src = url;
+        image.alt = file.alt_text || file.file_name;
+
+        body.append(image);
+
+      } else {
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "button ml-primary";
+        link.textContent = "Open document";
+
+        body.append(link);
+
+      }
+
+      if (!preview.open) preview.showModal();
+
+    } catch (error: any) {
+
+      notify(error.message || "Preview failed.", true);
+
+    }
+
+  }
+
+  get("ml-close-preview").onclick = () => preview.close();
+
+  preview.addEventListener("close", () => {
+    get("ml-preview-body").replaceChildren();
+  });
+
+
+  /* SET PROJECT THUMBNAIL */
+
+  async function openAssignment(file: MediaFile) {
+
+    selectedFile = file;
+
+    text("ml-selected-file", file.file_name);
+
+    get("ml-assign-error").hidden = true;
+
+    project.replaceChildren(
+      new Option("Choose project", "")
+    );
+
+    project.disabled = true;
+    assignButton.disabled = true;
+
+    assign.showModal();
+
+    try {
+
+      const { data, error } = await supabase
+        .from("cms_projects")
+        .select("id, name")
+        .eq("status", "draft")
+        .order("sort_order");
+
+      if (error) throw error;
+
+      for (const item of data || []) {
+
+        project.add(new Option(item.name, item.id));
+
+      }
+
+      if (!data?.length) {
+        throw new Error(
+          "Create a draft project before assigning a thumbnail."
+        );
+      }
+
+    } catch (error: any) {
+
+      text("ml-assign-error", error.message);
+      get("ml-assign-error").hidden = false;
+
+    } finally {
+
+      project.disabled = false;
+
+    }
+
+  }
+
+  project.addEventListener("change", () => {
+
+    assignButton.disabled = assigning || !project.value;
+
+  });
+
+  assignButton.onclick = async () => {
+
+    if (assigning || !selectedFile || !project.value) return;
+
+    assigning = true;
+    assignButton.disabled = true;
+    project.disabled = true;
+
+    assignButton.textContent = "Saving...";
+    get("ml-assign-error").hidden = true;
+
+    try {
+
+      const { error } = await supabase
+        .from("cms_projects")
+        .update({
+          thumbnail_draft_path: selectedFile.file_path
+        })
+        .eq("id", project.value)
+        .eq("status", "draft")
+        .select("id")
+        .single();
+
+      if (error) throw error;
+
+      assign.close();
+
+      notify("Project thumbnail updated successfully.");
+
+    } catch (error: any) {
+
+      text("ml-assign-error", error.message);
+      get("ml-assign-error").hidden = false;
+
+    } finally {
+
+      assigning = false;
+      project.disabled = false;
+      assignButton.disabled = !project.value;
+      assignButton.textContent = "Set thumbnail";
+
+    }
+
+  };
+
+  get("ml-cancel-assign").onclick = () => {
+
+    if (!assigning) assign.close();
+
+  };
+
+  assign.addEventListener("cancel", event => {
+
+    if (assigning) event.preventDefault();
+
+  });
+
+
+  /* SEARCH AND NAVIGATION */
+
+  search.addEventListener("input", renderMedia);
+  filter.addEventListener("change", renderMedia);
+
+  get("ml-refresh").onclick = () => {
+
+    if (!busy) void loadMedia();
+
+  };
+
+  document.querySelectorAll("[data-open-media]")
+    .forEach(button => {
+
+      button.addEventListener("click", () => {
+        void openMedia();
+      });
+
+    });
+
+  document.querySelectorAll(
+    "[data-open-projects], [data-open-case-studies]"
+  ).forEach(button => {
+
+    button.addEventListener("click", () => {
+      section.hidden = true;
+    }, { capture: true });
+
+  });
+
+  window.addEventListener("beforeunload", event => {
+
+    if (busy || assigning) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
+
+  });
+
+</script>

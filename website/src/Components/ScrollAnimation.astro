@@ -1,0 +1,70 @@
+
+---
+---
+
+<script>
+
+  const motion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  if (
+    !motion.matches &&
+    "IntersectionObserver" in window
+  ) {
+
+    const cards = document.querySelectorAll<HTMLElement>(
+      ".project-card"
+    );
+
+    const observer = new IntersectionObserver(
+      entries => {
+
+        let delay = 0;
+
+        entries.forEach(entry => {
+
+          if (!entry.isIntersecting) return;
+
+          observer.unobserve(entry.target);
+
+          if (motion.matches) return;
+
+          entry.target.animate(
+            [
+              {
+                opacity: 0,
+                translate: "0 28px"
+              },
+              {
+                opacity: 1,
+                translate: "0 0"
+              }
+            ],
+            {
+              duration: 800,
+              delay: Math.min(delay, 240),
+              easing: "cubic-bezier(.22, 1, .36, 1)",
+              fill: "backwards"
+            }
+          );
+
+          delay += 120;
+
+        });
+
+      },
+      {
+        threshold: 0.08
+      }
+    );
+
+    cards.forEach(card => {
+
+      observer.observe(card);
+
+    });
+
+  }
+
+</script>

@@ -1,0 +1,1575 @@
+
+---
+import ScrollAnimation from "../Components/ScrollAnimation.astro";
+import PageTransition from "../Components/PageTransition.astro";
+import Header from "../Components/Header.astro";
+import "../Styles/fonts.css";
+import Footer from "../Components/Footer.astro";
+import resume from "../Data/Resume.json";
+
+const profile = resume.profile;
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Resume", href: "/resume" },
+  { label: "Projects", href: "/projects" },
+  { label: "Contact", href: "/contact" },
+];
+
+const icons = {
+  email: "M4 5H20A1 1 0 0 1 21 6V18A1 1 0 0 1 20 19H4A1 1 0 0 1 3 18V6A1 1 0 0 1 4 5ZM3 7L12 13L21 7",
+
+  linkedin: "M3 9H7V21H3ZM3 3H7V7H3ZM10 9H14V11C16 7 21 9 21 13V21H17V14C17 11 14 11 14 14V21H10Z",
+
+  phone: "M22 16.9V20A2 2 0 0 1 19.8 22C10.4 21 3 13.6 2 4.2A2 2 0 0 1 4 2H7A2 2 0 0 1 9 3.7L10 7.5A2 2 0 0 1 9.5 9.5L8 11C9.5 14 10 14.5 13 16L14.5 14.5A2 2 0 0 1 16.5 14L20.3 15A2 2 0 0 1 22 16.9Z",
+
+  location: "M20 10C20 16 12 22 12 22S4 16 4 10A8 8 0 1 1 20 10ZM15 10A3 3 0 1 1 9 10A3 3 0 0 1 15 10Z",
+
+  copy: "M8 8H21V21H8ZM16 5V3H3V16H5",
+
+  external: "M14 3H21V10M21 3L10 14M18 13V21H3V6H11",
+
+  send: "M22 2L15 22L11 13L2 9L22 2ZM22 2L11 13",
+};
+
+const linkedinUrl = profile.linkedin.startsWith("https://")
+  ? profile.linkedin
+  : `https://${profile.linkedin}`;
+
+const contactItems = [
+  {
+    type: "email",
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    icon: icons.email,
+    action: "Copy",
+    actionIcon: icons.copy,
+  },
+  {
+    type: "linkedin",
+    label: "LinkedIn",
+    value: profile.linkedin.replace(/^https?:\/\//, ""),
+    href: linkedinUrl,
+    icon: icons.linkedin,
+    action: "Open",
+    actionIcon: icons.external,
+  },
+  {
+    type: "phone",
+    label: "Phone",
+    value: profile.phone,
+    href: `tel:${profile.phone.replace(/[^\d+]/g, "")}`,
+    icon: icons.phone,
+    action: "Call",
+    actionIcon: icons.phone,
+  },
+  {
+    type: "location",
+    label: "Location",
+    value: profile.location,
+    href: "",
+    icon: icons.location,
+    action: "",
+    actionIcon: "",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <meta name="description" content="Get in touch for UI/UX design projects, collaborations and career opportunities." />
+
+  <title>Contact — Dhanush S | Let's Work Together</title>
+
+  <link rel="icon" href="/favicon.ico" />
+
+  <link rel="preconnect"
+    href="https://fonts.googleapis.com" />
+
+  <link rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <PageTransition />
+</head>
+
+<body>
+
+  <!-- 01. COMMON HEADER -->
+
+  <Header />
+
+
+  <!-- 02. CONTACT PAGE -->
+
+  <main class="contact-page">
+
+    <div class="contact-layout">
+
+
+      <!-- LEFT COLUMN -->
+
+      <section
+        class="contact-intro"
+        aria-labelledby="contact-title"
+      >
+
+        <!-- HELLO BADGE -->
+
+        <div class="hello-badge">
+
+          <span>Hello!</span>
+
+          <svg
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
+
+            <path
+              d="M5 3C7 10 6 16 5 21
+                 M26 3C24 13 17 20 12 25
+                 M33 25C27 30 21 32 15 32"
+              stroke="#FFA86A"
+              stroke-width="3.5"
+              stroke-linecap="round"
+            />
+
+          </svg>
+
+        </div>
+
+
+        <!-- HEADING -->
+
+        <h1 id="contact-title">
+
+          Let's work <span>together</span>
+
+        </h1>
+
+        <p class="contact-description">
+
+          Have a role, project or idea in mind?
+          Send me a message and I’ll reply by email.
+
+        </p>
+
+
+        <!-- CONTACT INFORMATION CARDS -->
+
+        <div class="contact-list">
+
+          {contactItems.map(item => (
+
+            <article class="contact-card">
+
+              <div
+                class="contact-icon"
+                aria-hidden="true"
+              >
+
+                <svg viewBox="0 0 24 24" fill="none">
+
+                  <path
+                    d={item.icon}
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+
+                </svg>
+
+              </div>
+
+
+              <div class="contact-detail">
+
+                <span class="detail-label">
+
+                  {item.label}
+
+                </span>
+
+                {item.href ? (
+
+                  <a
+                    class="detail-value"
+                    href={item.href}
+                    target={
+                      item.type === "linkedin"
+                        ? "_blank"
+                        : undefined
+                    }
+                    rel="noopener noreferrer"
+                  >
+
+                    {item.value}
+
+                  </a>
+
+                ) : (
+
+                  <p class="detail-value">
+
+                    {item.value}
+
+                  </p>
+
+                )}
+
+              </div>
+
+
+              <!-- COPY EMAIL BUTTON -->
+
+              {item.type === "email" && (
+
+                <button
+                  class="contact-action"
+                  type="button"
+                  data-copy-email={profile.email}
+                  aria-label="Copy email address"
+                >
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+
+                    <path
+                      d={icons.copy}
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                  </svg>
+
+                  <span data-copy-label>Copy</span>
+
+                </button>
+
+              )}
+
+
+              <!-- LINKEDIN AND PHONE ACTIONS -->
+
+              {(item.type === "linkedin" ||
+                item.type === "phone") && (
+
+                <a
+                  class="contact-action"
+                  href={item.href}
+                  target={
+                    item.type === "linkedin"
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel="noopener noreferrer"
+                >
+
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+
+                    <path
+                      d={item.actionIcon}
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+
+                  </svg>
+
+                  <span>{item.action}</span>
+
+                </a>
+
+              )}
+
+            </article>
+
+          ))}
+
+        </div>
+
+        <p
+          class="copy-status"
+          data-copy-status
+          role="status"
+          aria-live="polite"
+        ></p>
+
+      </section>
+
+
+      <!-- RIGHT COLUMN: CONTACT FORM -->
+
+      <section
+        class="contact-form-card"
+        aria-labelledby="form-title"
+      >
+
+        <div class="form-heading">
+
+          <h2 id="form-title">
+
+            Send a message
+
+          </h2>
+
+          <p>All fields are required.</p>
+
+        </div>
+
+
+        <form
+          id="contact-form" method="post"
+          data-recipient={profile.email}
+        >
+
+          <!-- NAME FIELD -->
+
+          <div class="form-field">
+
+            <label for="contact-name">
+
+              Name
+
+            </label>
+
+            <input
+              type="text"
+              id="contact-name"
+              name="name"
+              placeholder="Your name"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+
+          </div>
+
+
+          <!-- EMAIL FIELD -->
+
+          <div class="form-field">
+
+            <label for="contact-email">
+
+              Email
+
+            </label>
+
+            <input
+              type="email"
+              id="contact-email"
+              name="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+
+          </div>
+
+
+          <!-- MESSAGE FIELD -->
+
+          <div class="form-field">
+
+            <label for="contact-message">
+
+              Message
+
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              placeholder="Tell me about your project or role"
+              rows="5"
+              maxlength="3000"
+              required
+            ></textarea>
+
+          </div>
+
+
+          <!-- SEND MESSAGE BUTTON -->
+
+          <button
+            class="send-button"
+            type="submit"
+            disabled
+          >
+
+            <span>Send message</span>
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+
+              <path
+                d={icons.send}
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+            </svg>
+
+          </button>
+
+
+          <p class="privacy-note">
+
+            I only use your details to reply to you.
+
+          </p>
+
+          <p class="delivery-note">
+
+            Your message is delivered directly to my enquiry inbox.
+
+          </p>
+
+
+          <!-- FORM FEEDBACK -->
+
+          <div
+            class="form-status"
+            data-form-status
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+
+
+          <noscript>
+
+            <p>
+              Please enable JavaScript or
+              <a href={`mailto:${profile.email}`}>
+                email me directly.
+              </a>
+            </p>
+
+          </noscript>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <!-- 03. EXISTING FOOTER -->
+
+  <Footer />
+
+  <ScrollAnimation />
+</body>
+
+</html>
+
+
+<style>
+
+  /* =====================================
+     01. GLOBAL DESIGN SYSTEM
+  ===================================== */
+
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(body) {
+    margin: 0;
+
+    background: #ffffff;
+    color: #344054;
+
+    font-family:
+      "Lufga",
+      "Urbanist",
+      sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+  }
+
+
+  /* =====================================
+     02. COMMON HEADER
+  ===================================== */
+
+  .contact-header {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 26px 20px 0;
+  }
+
+  .contact-header nav {
+    width: min(660px, 100%);
+    height: 66px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px;
+    gap: 8px;
+
+    background: #171717;
+    border-radius: 60px;
+  }
+
+  .contact-header nav a {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 400;
+
+    text-decoration: none;
+    border-radius: 60px;
+
+    transition:
+      background-color 250ms ease;
+  }
+
+  .contact-header nav a.active {
+    background: #fd853a;
+    font-weight: 700;
+  }
+
+  .contact-header nav a:not(.active):hover {
+    background: rgba(255,255,255,.09);
+  }
+
+
+  /* =====================================
+     03. CONTACT PAGE LAYOUT
+  ===================================== */
+
+  .contact-page {
+
+    --orange: #fd853a;
+    --heading: #344054;
+    --muted: #667085;
+    --border: #dfe3e9;
+    --surface: #f0f1f3;
+
+    width: 90%;
+    max-width: 1298px;
+
+    margin: 0 auto;
+
+    padding: 56px 0 120px;
+
+  }
+
+  .contact-layout {
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 654fr)
+      minmax(0, 580fr);
+
+    gap: clamp(32px, 4.45vw, 64px);
+
+    align-items: start;
+
+  }
+
+
+  /* =====================================
+     04. LEFT COLUMN
+  ===================================== */
+
+  .contact-intro {
+    min-width: 0;
+    padding-top: 20px;
+  }
+
+
+  /* HELLO BADGE */
+
+  .hello-badge {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 8px 24px;
+
+    border: 1px solid #171717;
+    border-radius: 50px;
+
+    color: #171717;
+    font-size: 20px;
+    font-weight: 600;
+
+    margin-bottom: 28px;
+  }
+
+  .hello-badge svg {
+    position: absolute;
+
+    right: -27px;
+    top: -22px;
+
+    width: 34px;
+    height: 34px;
+
+    pointer-events: none;
+  }
+
+
+  /* CONTACT HEADING */
+
+  .contact-intro h1 {
+    margin: 0 0 28px;
+
+    font-size: clamp(40px, 4.45vw, 64px);
+
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.035em;
+
+    color: var(--heading);
+  }
+
+  .contact-intro h1 span {
+    color: var(--orange);
+  }
+
+  .contact-description {
+    margin: 0 0 30px;
+
+    color: var(--muted);
+
+    font-size: clamp(17px, 1.39vw, 20px);
+
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+
+  /* =====================================
+     05. CONTACT INFORMATION CARDS
+  ===================================== */
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-card {
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    min-height: 86px;
+
+    padding: 16px 20px 16px 16px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    transition:
+      border-color 250ms ease,
+      background-color 250ms ease;
+
+  }
+
+  .contact-card:hover {
+    border-color: #f7c6a5;
+    background: #fffdfb;
+  }
+
+
+  /* CONTACT ICONS */
+
+  .contact-icon {
+
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    background: #ffead5;
+    color: #d93e0b;
+
+    border-radius: 50%;
+
+  }
+
+  .contact-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+
+  /* CONTACT TEXT */
+
+  .contact-detail {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    flex: 1;
+    min-width: 0;
+
+  }
+
+  .detail-label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+
+  .detail-value {
+    margin: 0;
+
+    font-size: clamp(16px, 1.53vw, 22px);
+
+    font-weight: 600;
+    line-height: 1.35;
+
+    color: var(--heading);
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+
+    transition: color 200ms ease;
+  }
+
+  a.detail-value:hover {
+    color: #a8440a;
+  }
+
+
+  /* =====================================
+     06. COPY, OPEN AND CALL BUTTONS
+  ===================================== */
+
+  .contact-action {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 44px;
+
+    padding: 10px 17px;
+
+    background: var(--surface);
+
+    color: var(--heading);
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition:
+      background-color 250ms ease,
+      color 250ms ease,
+      transform 250ms ease;
+
+  }
+
+  .contact-action svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-action:hover {
+    background: #171717;
+    color: #ffffff;
+  }
+
+  .contact-action:active {
+    transform: scale(.96);
+  }
+
+  .copy-status {
+    margin: 12px 0 0;
+    color: #475467;
+    font-size: 14px;
+  }
+
+  .copy-status:empty {
+    margin: 0;
+  }
+
+
+  /* =====================================
+     07. CONTACT FORM CARD
+  ===================================== */
+
+  .contact-form-card {
+
+    min-width: 0;
+
+    padding: 40px;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 35px;
+
+    box-shadow:
+      0 20px 48px
+      rgba(16, 24, 40, .07);
+
+  }
+
+  .form-heading {
+    margin-bottom: 24px;
+  }
+
+  .form-heading h2 {
+    margin: 0 0 20px;
+
+    font-size: 30px;
+    font-weight: 600;
+
+    line-height: 1.3;
+    letter-spacing: -.02em;
+
+    color: var(--heading);
+  }
+
+  .form-heading p {
+    margin: 0;
+
+    font-size: 14px;
+    color: var(--muted);
+
+    line-height: 1.5;
+  }
+
+  #contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+
+  /* =====================================
+     08. FORM FIELDS
+  ===================================== */
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-field label {
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: var(--heading);
+
+    line-height: 1.4;
+
+  }
+
+  .form-field input,
+  .form-field textarea {
+
+    width: 100%;
+    min-width: 0;
+
+    outline: none;
+
+    background: #ffffff;
+
+    border: 1px solid var(--border);
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: var(--heading);
+
+    transition:
+      border-color 250ms ease,
+      box-shadow 250ms ease;
+
+  }
+
+  .form-field input {
+    height: 58px;
+    border-radius: 50px;
+    padding: 16px 24px;
+  }
+
+  .form-field textarea {
+
+    min-height: 160px;
+
+    padding: 18px 24px;
+
+    border-radius: 24px;
+
+    resize: vertical;
+
+  }
+
+  .form-field input::placeholder,
+  .form-field textarea::placeholder {
+    color: #667085;
+    opacity: 1;
+  }
+
+  .form-field input:hover,
+  .form-field textarea:hover {
+    border-color: #b7bec9;
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+
+    border-color: var(--orange);
+
+    box-shadow:
+      0 0 0 4px
+      rgba(253,133,58,.10);
+
+  }
+
+
+  /* =====================================
+     09. SEND MESSAGE BUTTON
+  ===================================== */
+
+  .send-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    min-height: 66px;
+
+    padding: 16px 24px;
+
+    background: var(--orange);
+
+    color: #ffffff;
+
+    border: 1px solid var(--orange);
+
+    border-radius: 60px;
+
+    font-family: inherit;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      transform 300ms ease;
+
+  }
+
+  .send-button svg {
+
+    width: 22px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    transition:
+      transform 744ms
+      cubic-bezier(.22, 1, .36, 1);
+
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+
+    .send-button:not(:disabled):hover {
+
+      background: #ec7027;
+      border-color: #ec7027;
+
+    }
+
+    .send-button:not(:disabled):hover svg {
+
+      transform: translate(4px, -4px);
+
+    }
+
+  }
+
+  .send-button:not(:disabled):active {
+    transform: scale(.98);
+  }
+
+  .send-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+  }
+
+
+  /* =====================================
+     10. FORM FEEDBACK
+  ===================================== */
+
+  .privacy-note,
+  .delivery-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .delivery-note {
+    margin-top: -12px;
+    font-size: 13px;
+  }
+
+  .form-status {
+
+    padding: 14px 16px;
+
+    background: #fff4e9;
+
+    border: 1px solid #f7d6ba;
+
+    border-radius: 14px;
+
+    color: #844411;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+  }
+
+  .form-status[hidden] {
+    display: none;
+  }
+
+
+  /* ACCESSIBILITY */
+
+  a:focus-visible,
+  button:focus-visible {
+
+    outline: 2px solid var(--orange, #fd853a);
+    outline-offset: 4px;
+
+  }
+
+
+  /* =====================================
+     11. SMALL DESKTOP OPTIMIZATION
+  ===================================== */
+
+  @media (min-width: 1025px)
+  and (max-width: 1350px) {
+
+    .contact-layout {
+      gap: 32px;
+    }
+
+    .contact-form-card {
+      padding: 32px;
+    }
+
+    .contact-card {
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+    }
+
+    .contact-action {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+
+  }
+
+
+  /* =====================================
+     12. LAPTOP HEIGHT OPTIMIZATION
+  ===================================== */
+
+  @media (min-width: 1025px)
+  and (max-height: 850px) {
+
+    .contact-page {
+      padding-top: 44px;
+      padding-bottom: 80px;
+    }
+
+    .hello-badge {
+      margin-bottom: 22px;
+    }
+
+    .contact-intro h1 {
+      margin-bottom: 22px;
+    }
+
+    .contact-description {
+      margin-bottom: 24px;
+    }
+
+    .contact-form-card {
+      padding-top: 32px;
+      padding-bottom: 32px;
+    }
+
+    .form-field input {
+      height: 54px;
+    }
+
+    .form-field textarea {
+      min-height: 140px;
+    }
+
+  }
+
+
+  /* =====================================
+     13. TABLET RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 1024px) {
+
+    .contact-page {
+      padding: 48px 0 80px;
+    }
+
+    .contact-layout {
+
+      grid-template-columns:
+        minmax(0, 1fr);
+
+      gap: 44px;
+
+    }
+
+    .contact-intro {
+      padding-top: 12px;
+    }
+
+    .contact-intro h1 {
+      font-size: 54px;
+    }
+
+    .contact-form-card {
+      padding: 32px;
+      border-radius: 30px;
+    }
+
+  }
+
+
+  /* =====================================
+     14. MOBILE RESPONSIVE
+  ===================================== */
+
+  @media (max-width: 680px) {
+
+    .contact-header {
+      padding: 18px 14px 0;
+    }
+
+    .contact-header nav {
+      height: 54px;
+      padding: 5px;
+      gap: 2px;
+    }
+
+    .contact-header nav a {
+      font-size: 12px;
+    }
+
+    .contact-page {
+      width: calc(100% - 40px);
+      padding: 40px 0 56px;
+    }
+
+    .contact-layout {
+      gap: 32px;
+    }
+
+    .hello-badge {
+
+      font-size: 16px;
+
+      min-height: 36px;
+
+      padding: 7px 20px;
+
+      margin-bottom: 24px;
+
+    }
+
+    .hello-badge svg {
+      width: 28px;
+      height: 28px;
+      right: -23px;
+      top: -18px;
+    }
+
+    .contact-intro h1 {
+
+      font-size: clamp(38px, 9vw, 46px);
+
+      margin-bottom: 18px;
+
+    }
+
+    .contact-description {
+
+      font-size: 16px;
+
+      margin-bottom: 26px;
+
+    }
+
+    .contact-card {
+
+      min-height: 78px;
+
+      border-radius: 20px;
+
+      padding: 12px;
+
+      gap: 12px;
+
+    }
+
+    .contact-icon {
+
+      width: 40px;
+      height: 40px;
+
+    }
+
+    .contact-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .detail-label {
+      font-size: 12px;
+    }
+
+    .detail-value {
+      font-size: 15px;
+    }
+
+    .contact-action {
+      min-height: 38px;
+      padding: 8px 12px;
+      font-size: 13px;
+      gap: 5px;
+    }
+
+    .contact-action svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .contact-form-card {
+
+      padding: 24px;
+
+      border-radius: 24px;
+
+    }
+
+    .form-heading h2 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      font-size: 15px;
+    }
+
+    .form-field input {
+
+      height: 54px;
+
+      padding: 14px 18px;
+
+      font-size: 16px;
+
+    }
+
+    .form-field textarea {
+
+      min-height: 150px;
+
+      padding: 16px 18px;
+
+      border-radius: 18px;
+
+      font-size: 16px;
+
+    }
+
+    .send-button {
+
+      min-height: 56px;
+
+      font-size: 18px;
+
+    }
+
+  }
+
+
+  /* VERY SMALL MOBILE SCREENS */
+
+  @media (max-width: 380px) {
+
+    .contact-card {
+      flex-wrap: wrap;
+    }
+
+    .contact-detail {
+      flex-basis: calc(100% - 52px);
+    }
+
+    .contact-action {
+      margin-left: 52px;
+    }
+
+    .contact-form-card {
+      padding: 20px;
+    }
+
+  }
+
+
+  /* =====================================
+     15. REDUCED MOTION
+  ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+
+    .send-button:hover svg,
+    .send-button:active,
+    .contact-action:active {
+      transform: none;
+    }
+
+  }
+
+</style>
+
+
+<script>
+  import { bindEnquiry } from "../lib/websiteEnquiry";
+
+
+  function initializeContactPage() {
+
+    /* ===================================
+       01. COPY EMAIL FUNCTIONALITY
+    ==================================== */
+
+    const copyButton =
+      document.querySelector<HTMLButtonElement>(
+        "[data-copy-email]"
+      );
+
+    const copyStatus =
+      document.querySelector<HTMLElement>(
+        "[data-copy-status]"
+      );
+
+    const copyLabel =
+      copyButton?.querySelector<HTMLElement>(
+        "[data-copy-label]"
+      );
+
+
+    if (
+      copyButton &&
+      copyLabel &&
+      !copyButton.dataset.initialized
+    ) {
+
+      copyButton.dataset.initialized = "true";
+
+      let resetTimer: number | undefined;
+
+      copyButton.addEventListener(
+        "click",
+        async () => {
+
+          const email =
+            copyButton.dataset.copyEmail || "";
+
+          try {
+
+            if (!navigator.clipboard) {
+
+              throw new Error(
+                "Clipboard unavailable"
+              );
+
+            }
+
+            await navigator.clipboard.writeText(
+              email
+            );
+
+            copyLabel.textContent = "Copied!";
+
+            if (copyStatus) {
+
+              copyStatus.textContent =
+                "Email address copied to clipboard.";
+
+            }
+
+            window.clearTimeout(resetTimer);
+
+            resetTimer = window.setTimeout(
+              () => {
+
+                copyLabel.textContent = "Copy";
+
+                if (copyStatus) {
+                  copyStatus.textContent = "";
+                }
+
+              },
+              2400
+            );
+
+          } catch {
+
+            if (copyStatus) {
+
+              copyStatus.textContent =
+                `Please copy the email manually: ${email}`;
+
+            }
+
+          }
+
+        }
+      );
+
+    }
+
+
+    const form = document.querySelector<HTMLFormElement>(
+      "#contact-form"
+    );
+
+    if (form) void bindEnquiry(form, "contact");
+
+  }
+
+
+  initializeContactPage();
+
+  document.addEventListener(
+    "astro:page-load",
+    initializeContactPage
+  );
+
+</script>

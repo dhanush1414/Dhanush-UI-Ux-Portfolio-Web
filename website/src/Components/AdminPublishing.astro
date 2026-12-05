@@ -1,0 +1,498 @@
+---
+---
+
+<section class="publishing-panel" id="admin-publishing">
+  <div class="pub-header">
+    <div class="pub-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="9"/>
+        <ellipse cx="12" cy="12" rx="4" ry="9"/>
+        <path d="M3 12h18"/>
+      </svg>
+    </div>
+
+    <div class="pub-heading">
+      <h2>Website Publishing</h2>
+      <p>Review and publish your portfolio updates.</p>
+    </div>
+
+    <span class="pub-badge" id="pub-badge">
+      Checking status
+    </span>
+  </div>
+
+  <div class="pub-stats">
+    <div>
+      <span>Published version</span>
+      <strong id="pub-version">—</strong>
+    </div>
+    <div>
+      <span>Last published</span>
+      <strong id="pub-date">—</strong>
+    </div>
+  </div>
+
+  <div class="pub-info" id="pub-message"
+    role="status" aria-live="polite">
+    Draft changes remain private until publishing.
+  </div>
+
+  <div id="pub-review-panel" hidden>
+    <h3>Draft content summary</h3>
+    <div id="pub-review-list"></div>
+    <p class="pub-note">
+      This release includes text content only.
+      Projects and uploaded files are excluded.
+    </p>
+  </div>
+
+  <div class="pub-actions">
+    <a
+      href="/projects/?cms-preview=draft"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="pub-preview-link"
+    >
+      Preview projects
+    </a>
+
+    <a
+      href="/?cms-preview=draft"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="pub-preview-link"
+    >
+      Preview website
+    </a>
+
+
+    <button type="button" class="pub-secondary"
+      id="pub-review">
+      Review drafts
+    </button>
+
+    <button type="button" class="pub-primary"
+      id="pub-submit" disabled>
+      Publish changes
+    </button>
+  </div>
+</section>
+
+<script>
+  import { supabase } from "../lib/supabase";
+  import { publishWebsite } from "../lib/publishWebsite";
+
+  const root = document.querySelector<HTMLElement>(
+    "#admin-publishing"
+  );
+
+  if (root) {
+    const message = root.querySelector<HTMLElement>(
+      "#pub-message"
+    )!;
+    const badge = root.querySelector<HTMLElement>(
+      "#pub-badge"
+    )!;
+    const version = root.querySelector<HTMLElement>(
+      "#pub-version"
+    )!;
+    const date = root.querySelector<HTMLElement>(
+      "#pub-date"
+    )!;
+    const reviewPanel = root.querySelector<HTMLElement>(
+      "#pub-review-panel"
+    )!;
+    const reviewList = root.querySelector<HTMLElement>(
+      "#pub-review-list"
+    )!;
+    const reviewButton =
+      root.querySelector<HTMLButtonElement>(
+        "#pub-review"
+      )!;
+    const publishButton =
+      root.querySelector<HTMLButtonElement>(
+        "#pub-submit"
+      )!;
+
+    const sections = [
+      "profile",
+      "experience",
+      "education",
+      "skills",
+      "tools",
+      "services",
+      "resume",
+      "settings"
+    ];
+
+    const labels: Record<string, string> = {
+      profile: "Profile & Hero",
+      experience: "Work Experience",
+      education: "Education",
+      skills: "Skills",
+      tools: "Tools",
+      services: "Services",
+      resume: "Resume",
+      settings: "Website Settings"
+    };
+
+    let reviewed = false;
+    let busy = false;
+
+    function notify(
+      text: string,
+      error = false
+    ) {
+      message.textContent = text;
+      message.classList.toggle("pub-error", error);
+    }
+
+    function setBusy(value: boolean) {
+      busy = value;
+      reviewButton.disabled = value;
+      publishButton.disabled = value || !reviewed;
+    }
+
+    async function loadPublishStatus() {
+      const { data, error } = await supabase
+        .from("cms_public_snapshot")
+        .select("version,published_at")
+        .eq("id", "website")
+        .maybeSingle();
+
+      if (error) {
+        badge.textContent = "Status unavailable";
+        notify(error.message, true);
+        return;
+      }
+
+      badge.textContent = data
+        ? "Published snapshot"
+        : "Not published";
+
+      version.textContent = data
+        ? `v${data.version}`
+        : "—";
+
+      date.textContent = data
+        ? new Date(data.published_at)
+            .toLocaleString("en-IN")
+        : "—";
+
+      badge.classList.toggle(
+        "pub-live",
+        Boolean(data)
+      );
+    }
+
+    reviewButton.addEventListener(
+      "click",
+      async () => {
+        if (busy) return;
+
+        reviewed = false;
+        setBusy(true);
+        reviewPanel.hidden = true;
+        notify("Loading draft content...");
+
+        try {
+          const { data, error } = await supabase
+            .from("cms_content")
+            .select("section,title", {
+              count: "exact"
+            })
+            .eq("status", "draft")
+            .in("section", sections)
+            .order("sort_order");
+
+          if (error) throw error;
+
+          const records = data || [];
+
+          reviewList.replaceChildren();
+
+          for (const section of sections) {
+            const count = records.filter(
+              item => item.section === section
+            ).length;
+
+            const row = document.createElement("div");
+            row.className = "pub-review-row";
+
+            const name = document.createElement("span");
+            name.textContent = labels[section];
+
+            const total = document.createElement("strong");
+            total.textContent = String(count);
+
+            row.append(name, total);
+            reviewList.append(row);
+          }
+
+          reviewPanel.hidden = false;
+          reviewed = records.length > 0;
+
+          notify(
+            reviewed
+              ? `${records.length} draft records found. Review your saved content before publishing.`
+              : "No draft content available."
+          );
+
+        } catch (error) {
+          notify(
+            error instanceof Error
+              ? error.message
+              : String((error as any)?.message || error),
+            true
+          );
+        } finally {
+          setBusy(false);
+        }
+      }
+    );
+
+    publishButton.addEventListener(
+      "click",
+      async () => {
+        if (busy || !reviewed) return;
+
+        const confirmed = window.confirm(
+          "Publish all current draft text content? " +
+          "This updates the public database snapshot. " +
+          "Selected profile and resume files are included. Projects publish separately."
+        );
+
+        if (!confirmed) return;
+
+        setBusy(true);
+        publishButton.textContent = "Publishing...";
+        notify("Publishing website content...");
+
+        try {
+          const { data, error } = await publishWebsite();
+
+          if (error) throw error;
+
+          if (!data?.success) {
+            throw new Error("Publishing was not confirmed.");
+          }
+
+          reviewed = false;
+
+          await loadPublishStatus();
+
+          notify(
+            `Snapshot v${data.version} published successfully.`
+          );
+
+        } catch (error) {
+          notify(
+            error instanceof Error
+              ? error.message
+              : String((error as any)?.message || error),
+            true
+          );
+        } finally {
+          publishButton.textContent = "Publish changes";
+          setBusy(false);
+        }
+      }
+    );
+
+    void loadPublishStatus();
+  }
+</script>
+
+<style>
+  .publishing-panel {
+    background: #fff;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    font-family: Inter, sans-serif;
+    color: #344054;
+  }
+
+  .pub-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .pub-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #fff1e7;
+    color: #c45b1d;
+    display: grid;
+    place-items: center;
+  }
+
+  .pub-heading {
+    flex: 1;
+  }
+
+  .pub-heading h2 {
+    font-size: 18px;
+    font-weight: 650;
+    margin: 0 0 5px;
+    color: #101828;
+  }
+
+  .pub-heading p {
+    font-size: 13px;
+    color: #667085;
+    margin: 0;
+  }
+
+  .pub-badge {
+    background: #f2f4f7;
+    color: #475467;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .pub-badge.pub-live {
+    color: #027a48;
+    background: #ecfdf3;
+  }
+
+  .pub-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    margin-top: 18px;
+    border-top: 1px solid #eaecf0;
+  }
+
+  .pub-stats span {
+    font-size: 12px;
+    color: #667085;
+    display: block;
+    margin-bottom: 7px;
+  }
+
+  .pub-stats strong {
+    font-size: 16px;
+    color: #101828;
+  }
+
+  .pub-info {
+    padding: 13px 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .pub-info.pub-error {
+    background: #fef3f2;
+    color: #b42318;
+  }
+
+  #pub-review-panel {
+    margin-top: 20px;
+    border: 1px solid #eaecf0;
+    padding: 16px;
+    border-radius: 8px;
+  }
+
+  #pub-review-panel h3 {
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
+
+  #pub-review-list :global(.pub-review-row) {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eaecf0;
+    font-size: 13px;
+  }
+
+  .pub-note {
+    color: #667085;
+    font-size: 12px;
+    margin: 14px 0 0;
+  }
+
+  .pub-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .pub-actions button {
+    border-radius: 8px;
+    padding: 11px 18px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .pub-secondary {
+    background: #fff;
+    color: #344054;
+    border: 1px solid #d0d5dd;
+  }
+
+  .pub-primary {
+    background: #fd853a;
+    color: #182230;
+    border: 1px solid #fd853a;
+  }
+
+  .pub-actions button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (max-width: 600px) {
+    .publishing-panel {
+      padding: 16px;
+    }
+
+    .pub-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .pub-actions button {
+      flex: 1;
+    }
+  }
+</style>
+
+<style>
+  .pub-preview-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pub-preview-link:hover {
+    background: #f9fafb;
+    border-color: #fd853a;
+  }
+</style>
