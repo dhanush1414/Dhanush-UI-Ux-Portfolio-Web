@@ -111,8 +111,8 @@
 <style is:global>
 
   #admin-case-studies .cs-primary {
-    background: #fd853a;
-    color: #182230;
+    background: var(--cta-orange);
+    color: #fff;
     border: 0;
     font-weight: 600;
   }
@@ -203,8 +203,8 @@
     position: relative;
     margin: 10px 0;
     padding: 12px 24px;
-    background: #fd853a;
-    color: #182230;
+    background: var(--cta-orange);
+    color: #fff;
     border-radius: 6px;
     font-weight: 600;
     cursor: pointer;
@@ -632,10 +632,12 @@
           const path =
             `case-studies/${selectedId}/${crypto.randomUUID()}.${extension}`;
 
+          const bytes = await file.arrayBuffer();
+
           const { error: uploadError } =
             await supabase.storage
               .from(BUCKET)
-              .upload(path, file, {
+              .upload(path, bytes, {
                 contentType: file.type,
                 upsert: false
               });
