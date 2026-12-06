@@ -115,9 +115,13 @@ async function verify(container: HTMLElement) {
 
           size: "flexible",
 
-          appearance: "interaction-only",
+          appearance: "always",
 
-          retry: "never",
+          retry: "auto",
+
+          "before-interactive-callback": () => {
+            container.scrollIntoView({ block: "center" });
+          },
 
           callback: (token: string) => {
 
@@ -298,7 +302,7 @@ export async function bindEnquiry(
 
     try {
 
-      feedback("Verifying your request...");
+      feedback("Complete the security check to send your message.");
 
       const token = await verify(challenge);
 

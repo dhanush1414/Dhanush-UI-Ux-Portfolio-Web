@@ -632,10 +632,12 @@
           const path =
             `case-studies/${selectedId}/${crypto.randomUUID()}.${extension}`;
 
+          const bytes = await file.arrayBuffer();
+
           const { error: uploadError } =
             await supabase.storage
               .from(BUCKET)
-              .upload(path, file, {
+              .upload(path, bytes, {
                 contentType: file.type,
                 upsert: false
               });
