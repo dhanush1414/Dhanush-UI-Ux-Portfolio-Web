@@ -103,12 +103,8 @@ const statistics = [
 
     <aside class="sidebar" id="sidebar">
 
-      <a href="/admin/dashboard/" class="brand">
-        <span class="brand-logo">D</span>
-        <span class="brand-text">
-          <strong>Portfolio Studio</strong>
-          <small>Admin workspace</small>
-        </span>
+      <a href="/admin/dashboard/" class="brand" aria-label="Portfolio Studio dashboard">
+        <span class="studio-logo-frame"><img class="studio-logo" src="/Images/portfolio-studio-logo.svg" width="172" height="46" alt="Dhanush" /></span>
       </a>
 
       <nav class="navigation" aria-label="Admin navigation">
@@ -529,17 +525,9 @@ const statistics = [
     flex-shrink: 0;
   }
 
-  .brand-logo {
-    width: 38px;
-    height: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    border-radius: 8px;
-    background: var(--primary);
-    font-size: 23px;
-    font-weight: 700;
-  }
+  .studio-logo { display: block; width: 150px; height: auto; }
+  .studio-logo-frame { display: block; overflow: hidden; }
+  .collapsed .studio-logo-frame { width: 40px; }
 
   .brand-text strong {
     font-size: 15px;
