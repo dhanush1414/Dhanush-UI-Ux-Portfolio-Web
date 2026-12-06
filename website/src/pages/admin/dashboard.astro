@@ -116,7 +116,11 @@ const statistics = [
         {navigation.map(group => (
           <div class="nav-group">
 
-            <p class="nav-heading">{group.group}</p>
+            {group.items.length > 1 ? (
+              <button class="nav-heading group-toggle" type="button" aria-expanded="true">
+                {group.group}<span aria-hidden="true">⌄</span>
+              </button>
+            ) : <p class="nav-heading">{group.group}</p>}
 
             {group.items.map(item => (
               item.label === "Dashboard" ? (
@@ -261,7 +265,7 @@ const statistics = [
         <section class="stats-grid" aria-label="Portfolio statistics">
 
           {statistics.map(stat => (
-            <article class="stat-card">
+            <article class="stat-card" data-tone={stat.color}>
 
               <div class="stat-top">
 
@@ -422,7 +426,7 @@ const statistics = [
     --text: #182230;
     --muted: #667085;
     --border: #e4e7ec;
-    --background: #f5f6f8;
+    --background: #f4f5f8;
     --sidebar-width: 248px;
     --topbar-height: 70px;
   }
@@ -670,7 +674,7 @@ const statistics = [
   }
 
   .secondary:hover,
-  .icon-button:hover { background: #f5f6f8; }
+  .icon-button:hover { background: #f4f5f8; }
 
   .account {
     display: flex;
@@ -1081,6 +1085,37 @@ const statistics = [
     }
   }
 
+  .sidebar { --muted: #adbac8; --border: #364353; background: #1b2531; color: white; }
+  .sidebar .brand { color: white; }
+  .sidebar .brand-logo { color: #1b2531; }
+  .sidebar .nav-item { color: #d3dde8; }
+  .sidebar .nav-item:not(:disabled):hover { background: #324152; color: white; }
+  .sidebar .nav-item.active { background: #46352c; color: #ffae7a; box-shadow: inset 3px 0 #fd853a; }
+  .group-toggle { border: 0; background: transparent; padding: 4px 0; display: flex; width: calc(100% - 20px); justify-content: space-between; }
+  .group-toggle[aria-expanded="false"] span { transform: rotate(-90deg); }
+  .admin-app:not(.collapsed) .group-toggle[aria-expanded="false"] ~ .nav-item { display: none; }
+  .stat-card { background: linear-gradient(115deg, var(--start), var(--end)); color: white; border: 0; font-variant-numeric: tabular-nums; }
+  .stat-card[data-tone="orange"] { --start: #943c13; --end: #b85420; }
+  .stat-card[data-tone="green"] { --start: #235448; --end: #367760; }
+  .stat-card[data-tone="blue"] { --start: #2c4774; --end: #466ba1; }
+  .stat-card[data-tone="purple"] { --start: #51416f; --end: #785c9e; }
+  .stat-card .stat-icon { background: #ffffff25; color: white; }
+  .stat-card p { color: white; font-weight: 500; }
+  .workspace :is(.panel, .publishing-panel) { border-radius: 12px; box-shadow: 0 2px 6px #1b253109; }
+  .workspace th { background: #f6f7fa; }
+  .workspace :is(th, td) { padding-block: 10px; }
+  .workspace tbody tr:hover { background: #fafbfc; }
+  .workspace .empty-icon { background: #fff0e5; color: #a74915; }
+  .workspace dialog { max-height: 90dvh; border-radius: 14px; box-shadow: 0 24px 70px #13203038; }
+  .workspace dialog::backdrop { background: #17212f99; }
+  .admin-app :focus-visible { outline: 2px solid #bf5618; outline-offset: 2px; }
+  .sidebar :focus-visible { outline-color: #fd853a; }
+  .workspace [role="alert"]:not(:empty) { border-inline-start: 3px solid #b44038; }
+  .auth-loading { background: #f4f5f8; }
+  @media (max-width: 600px) {
+    .workspace dialog { max-width: calc(100vw - 24px); }
+    .stat-card p { margin-top: 12px; }
+  }
 </style>
 
 
@@ -1140,6 +1175,12 @@ const statistics = [
 
 
   /* SIDEBAR */
+
+  for (const toggle of document.querySelectorAll(".group-toggle")) {
+    toggle.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+    });
+  }
 
   function syncSidebar() {
 
