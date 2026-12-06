@@ -86,6 +86,15 @@ function loadTurnstile(): Promise<Turnstile> {
 
 async function verify(container: HTMLElement) {
 
+  // Accept a raw site key or an assignment copied from an environment file.
+  const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
+    ?.trim()
+    .replace(/^PUBLIC_TURNSTILE_SITE_KEY\s*=\s*/, "");
+
+  if (!sitekey) {
+    throw new Error("Security verification is unavailable. Please try again later.");
+  }
+
   const api = await loadTurnstile();
 
   let widgetId: string | undefined;
@@ -106,8 +115,7 @@ async function verify(container: HTMLElement) {
 
         widgetId = api.render(container, {
 
-          sitekey:
-            import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
+          sitekey,
 
           action: "enquiry",
 
