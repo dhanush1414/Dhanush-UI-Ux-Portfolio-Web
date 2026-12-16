@@ -26,7 +26,7 @@
       ["draft", "Drafts"],
       ["featured", "Featured"]
     ].map(([id, label]) => (
-      <article class="stat-card">
+      <article class="stat-card" data-tone={id === "all" ? "orange" : id === "published" ? "green" : id === "draft" ? "blue" : "purple"}>
         <p>{label}</p>
         <strong id={`pm-count-${id}`}>—</strong>
       </article>
@@ -228,16 +228,21 @@
             />
           </label>
 
-          <label class="pm-full">
-            Thumbnail URL
-            <input
-              name="thumbnail"
-              placeholder="/Images/project-01.png"
-            />
-            <small>
-              Image uploads will be available in the media module.
-            </small>
-          </label>
+          <div class="pm-full pm-cover-editor">
+            <label>
+              Project thumbnail
+              <input id="pm-cover-file" type="file"
+                accept="image/jpeg,image/png,image/webp,image/avif,image/gif" />
+              <small>JPG, PNG, WebP, AVIF or GIF · Maximum 20 MB. A thumbnail is required for publishing.</small>
+            </label>
+            <img id="pm-cover-preview" alt="Thumbnail preview" hidden />
+            <p id="pm-cover-note" class="muted" role="status"></p>
+            <label>
+              Or use an existing website image path
+              <input name="thumbnail" placeholder="/Images/project-01.png" />
+              <small>Used only when no uploaded thumbnail is assigned. Upload a replacement to change an assigned image.</small>
+            </label>
+          </div>
 
           <label>
             Project status
@@ -348,6 +353,25 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
     margin-bottom: 24px;
+  }
+
+  #admin-projects .pm-cover-editor {
+    display: grid;
+    gap: 10px;
+  }
+
+  #admin-projects #pm-cover-preview {
+    display: block;
+    width: min(100%, 240px);
+    aspect-ratio: 8 / 5;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #f2f4f7;
+    border: 1px solid #e4e7ec;
+  }
+
+  #admin-projects #pm-cover-note {
+    margin: 0;
   }
 
   #admin-projects .pm-stats p {
@@ -684,6 +708,115 @@
   const saveButton = get<HTMLButtonElement>("save-project");
   const deleteButton = get<HTMLButtonElement>("confirm-delete");
 
+  const coverFile = get<HTMLInputElement>("pm-cover-file");
+  const coverPreview = get<HTMLImageElement>("pm-cover-preview");
+  const coverNote = get("pm-cover-note");
+  const coverExtensions: Record<string, string> = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/avif": "avif",
+    "image/gif": "gif"
+  };
+  let coverObjectUrl = "";
+  let coverPreviewVersion = 0;
+  let assignedCoverPath: string | null = null;
+
+  function validateCover(file: File) {
+    if (!coverExtensions[file.type]) {
+      throw new Error("Choose a JPG, PNG, WebP, AVIF or GIF thumbnail.");
+    }
+    if (!file.size || file.size > 20 * 1024 * 1024) {
+      throw new Error("Thumbnail must be non-empty and no larger than 20 MB.");
+    }
+  }
+
+  function isLocalCover(path: string) {
+    const local = path.replace(/%20/g, " ");
+    return /^\/(Images|Projects)\/[a-zA-Z0-9_./ -]+\.(jpg|jpeg|png|webp|avif|gif)$/i.test(local)
+      && !local.includes("..")
+      && /^\/(Images|Projects)\//.test(local);
+  }
+
+  function resetCoverPreview() {
+    coverPreviewVersion++;
+    coverPreview.hidden = true;
+    coverPreview.removeAttribute("src");
+    if (coverObjectUrl) URL.revokeObjectURL(coverObjectUrl);
+    coverObjectUrl = "";
+  }
+
+  async function refreshCoverPreview() {
+    resetCoverPreview();
+    const version = coverPreviewVersion;
+    coverNote.textContent = "";
+    const file = coverFile.files?.[0];
+    if (file) {
+      try {
+        validateCover(file);
+        coverObjectUrl = URL.createObjectURL(file);
+        coverPreview.src = coverObjectUrl;
+        coverPreview.hidden = false;
+        coverNote.textContent = "New thumbnail selected. Save draft to upload and assign it.";
+      } catch (error) {
+        coverNote.textContent = errorText(error);
+      }
+      return;
+    }
+    if (assignedCoverPath) {
+      coverNote.textContent = "Uploaded thumbnail assigned.";
+      try {
+        const { data, error } = await supabase.storage
+          .from("portfolio-drafts").createSignedUrl(assignedCoverPath, 300);
+        if (version !== coverPreviewVersion) return;
+        if (error || !data?.signedUrl) throw error || new Error("Thumbnail unavailable.");
+        coverPreview.src = data.signedUrl;
+        coverPreview.hidden = false;
+      } catch {
+        if (version === coverPreviewVersion) {
+          coverNote.textContent = "Assigned thumbnail cannot be previewed. Select a replacement image.";
+        }
+      }
+      return;
+    }
+    const local = field("thumbnail").value.trim();
+    if (isLocalCover(local)) {
+      coverPreview.src = local;
+      coverPreview.hidden = false;
+      coverNote.textContent = "Using an existing website image.";
+    } else {
+      coverNote.textContent = local
+        ? "This path is not supported for publishing. Upload an image instead."
+        : "No thumbnail assigned yet.";
+    }
+  }
+
+  coverPreview.addEventListener("error", () => {
+    coverPreview.hidden = true;
+    coverNote.textContent = "Thumbnail preview failed. Choose a valid image.";
+  });
+  coverFile.addEventListener("change", () => void refreshCoverPreview());
+  field("thumbnail").addEventListener("input", () => void refreshCoverPreview());
+  editor.addEventListener("close", resetCoverPreview);
+
+  async function uploadCover(file: File) {
+    validateCover(file);
+    const bucket = "portfolio-drafts";
+    const path = `media/${crypto.randomUUID()}.${coverExtensions[file.type]}`;
+    const { error: uploadError } = await supabase.storage.from(bucket)
+      .upload(path, await file.arrayBuffer(), { contentType: file.type, upsert: false });
+    if (uploadError) throw uploadError;
+    const { error: mediaError } = await supabase.from("cms_media").insert({
+      file_name: file.name, bucket, file_path: path, mime_type: file.type,
+      file_size: file.size, alt_text: ""
+    });
+    if (mediaError) {
+      const { error: cleanupError } = await supabase.storage.from(bucket).remove([path]);
+      throw new Error(mediaError.message + (cleanupError ? " File may require cleanup." : ""));
+    }
+    return path;
+  }
+
   let projects: Project[] = [];
   let liveIds = new Set<string>();
   let publishing = false;
@@ -743,9 +876,11 @@
 
     } catch (error) {
 
+      const message = errorText(error);
       notify(
-        errorText(error) +
-        " Refresh and verify the live status before retrying.",
+        message === "Invalid file: thumbnail"
+          ? "Project thumbnail is missing or invalid. Open Edit, upload a JPG, PNG or WebP thumbnail, save the draft and publish again."
+          : message + " Refresh and verify the live status before retrying.",
         true
       );
 
@@ -940,6 +1075,8 @@
 
   function safeImage(source: string) {
 
+    if (!source.trim()) return "";
+
     try {
 
       const url = new URL(source, location.origin);
@@ -1030,7 +1167,11 @@
       }
 
       thumbnail.addEventListener("error", () => {
-        thumbnail.removeAttribute("src");
+        if (thumbnail.getAttribute("src") !== "/favicon.svg") {
+          thumbnail.src = "/favicon.svg";
+        } else {
+          thumbnail.hidden = true;
+        }
       });
 
       const details = document.createElement("div");
@@ -1199,6 +1340,7 @@
     editingId = project?.id || null;
 
     form.reset();
+    assignedCoverPath = project?.thumbnail_draft_path || null;
     get("pm-form-error").hidden = true;
 
     setText(
@@ -1239,6 +1381,7 @@
     }
 
     editor.showModal();
+    void refreshCoverPreview();
   }
 
 
@@ -1282,6 +1425,7 @@
     errorBox.hidden = true;
 
     const payload = {
+      thumbnail_draft_path: assignedCoverPath,
       name: field("name").value.trim(),
       slug: field("slug").value.trim(),
       title: field("title").value.trim(),
@@ -1303,8 +1447,21 @@
         throw new Error("Complete all required fields.");
       }
 
-      if (payload.thumbnail && !safeImage(payload.thumbnail)) {
-        throw new Error("Enter a valid image URL or local path.");
+      const selectedCover = coverFile.files?.[0];
+      if (selectedCover) {
+        // Upload to the private draft bucket; never publish during draft save.
+        saveButton.textContent = "Uploading thumbnail...";
+        const uploadedPath = await uploadCover(selectedCover);
+        assignedCoverPath = uploadedPath;
+        payload.thumbnail_draft_path = uploadedPath;
+        payload.thumbnail = "";
+        field("thumbnail").value = "";
+        coverFile.value = "";
+        void refreshCoverPreview();
+        saveButton.textContent = "Saving...";
+      } else if (payload.thumbnail && !payload.thumbnail_draft_path &&
+                 !isLocalCover(payload.thumbnail)) {
+        throw new Error("Upload a thumbnail image or use a supported /Images/ or /Projects/ path.");
       }
 
       const response = editingId
