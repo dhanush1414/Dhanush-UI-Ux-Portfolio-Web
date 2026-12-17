@@ -1078,8 +1078,9 @@ const statistics = [
   .sidebar .brand { color: white; }
   .sidebar .brand-logo { color: #1b2531; }
   .sidebar .nav-item { color: #d3dde8; }
-  .sidebar .nav-item:not(:disabled):hover { background: #324152; color: white; }
-  .sidebar .nav-item.active { background: #46352c; color: #ffae7a; box-shadow: inset 3px 0 #fd853a; }
+  .sidebar .nav-item:not(:disabled):hover,
+  .sidebar .nav-item.active { background: #324152; color: white; }
+  .sidebar .nav-item.active { box-shadow: inset 3px 0 #fd853a; }
   .group-toggle { border: 0; background: transparent; padding: 4px 0; display: flex; width: calc(100% - 20px); justify-content: space-between; }
   .group-toggle[aria-expanded="false"] span { transform: rotate(-90deg); }
   .admin-app:not(.collapsed) .group-toggle[aria-expanded="false"] ~ .nav-item { display: none; }
