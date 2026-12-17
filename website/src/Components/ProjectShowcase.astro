@@ -20,57 +20,59 @@ const publishedProjects = projects.filter(p => p.published);
 
   <!-- VIEWER HEADER -->
 
-  <header class="showcase-header">
+  <header class="showcase-header-frame">
+    <div class="showcase-header">
 
-    <div class="showcase-project-info">
+      <div class="showcase-project-info">
 
-      <div class="project-avatar">D</div>
+        <div class="project-avatar">D</div>
 
-      <div class="project-heading">
-        <h2 id="showcase-title" data-title></h2>
-        <p data-meta></p>
+        <div class="project-heading">
+          <h2 id="showcase-title" data-title></h2>
+          <p data-meta></p>
+        </div>
+
+      </div>
+
+      <div class="showcase-actions">
+
+        <button
+          type="button"
+          class="share-button"
+          data-share
+          aria-label="Copy project link"
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M10 13A5 5 0 0 0 17 13L21 9A5 5 0 0 0 14 2L11 5M14 11A5 5 0 0 0 7 11L3 15A5 5 0 0 0 10 22L13 19"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span data-share-label>Share</span>
+        </button>
+
+        <button
+          type="button"
+          class="close-button"
+          data-close
+          aria-label="Close case study"
+          autofocus
+        >
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
       </div>
 
     </div>
-
-    <div class="showcase-actions">
-
-      <button
-        type="button"
-        class="share-button"
-        data-share
-        aria-label="Copy project link"
-      >
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M10 13A5 5 0 0 0 17 13L21 9A5 5 0 0 0 14 2L11 5M14 11A5 5 0 0 0 7 11L3 15A5 5 0 0 0 10 22L13 19"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-          />
-        </svg>
-        <span data-share-label>Share</span>
-      </button>
-
-      <button
-        type="button"
-        class="close-button"
-        data-close
-        aria-label="Close case study"
-        autofocus
-      >
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M6 6L18 18M18 6L6 18"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-          />
-        </svg>
-      </button>
-
-    </div>
-
   </header>
 
 
@@ -180,6 +182,8 @@ const publishedProjects = projects.filter(p => p.published);
   /* ===== FULL SCREEN VIEWER ===== */
 
   .project-showcase {
+    --showcase-inline-margin: 70px;
+
     position: fixed;
     inset: 0;
 
@@ -221,11 +225,26 @@ const publishedProjects = projects.filter(p => p.published);
 
   /* ===== VIEWER HEADER ===== */
 
-  .showcase-header {
-    width: calc(100% - 140px);
+  .showcase-header-frame {
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .showcase-header-frame,
+  .showcase-scroll {
+    scrollbar-gutter: stable both-edges;
+    scrollbar-width: thin;
+  }
+
+  .showcase-header,
+  .showcase-content {
+    width: calc(100% - 2 * var(--showcase-inline-margin));
     max-width: 1240px;
 
     margin: 0 auto;
+  }
+
+  .showcase-header {
     padding: 20px 0;
 
     display: flex;
@@ -233,7 +252,6 @@ const publishedProjects = projects.filter(p => p.published);
     justify-content: space-between;
 
     gap: 20px;
-    flex-shrink: 0;
   }
 
   .showcase-project-info {
@@ -367,16 +385,8 @@ const publishedProjects = projects.filter(p => p.published);
     overscroll-behavior: contain;
 
     scrollbar-color: #666666 #252525;
-    scrollbar-width: thin;
 
-    padding: 0 70px 40px;
-  }
-
-  .showcase-content {
-    width: 100%;
-    max-width: 1240px;
-
-    margin: 0 auto;
+    padding-bottom: 40px;
   }
 
 
@@ -407,10 +417,6 @@ const publishedProjects = projects.filter(p => p.published);
   /* ===== A4 / PAGE-BY-PAGE MODE ===== */
 
   .showcase-artwork.pages {
-    max-width: 900px;
-
-    margin: 0 auto;
-
     gap: 16px;
   }
 
@@ -585,11 +591,12 @@ const publishedProjects = projects.filter(p => p.published);
 
   @media (max-width: 680px) {
 
-    .showcase-header {
-      width: 100%;
-      padding: 14px;
+    .project-showcase {
+      --showcase-inline-margin: 14px;
+    }
 
-      box-sizing: border-box;
+    .showcase-header {
+      padding: 14px 0;
       gap: 10px;
     }
 
@@ -619,7 +626,7 @@ const publishedProjects = projects.filter(p => p.published);
     }
 
     .showcase-scroll {
-      padding: 0 12px 30px;
+      padding-bottom: 30px;
     }
 
     .showcase-artwork.pages,
