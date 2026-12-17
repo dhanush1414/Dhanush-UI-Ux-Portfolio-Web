@@ -63,7 +63,7 @@ const icons: Record<string, string> = {
 
 const statistics = [
   { id: "total", label: "Total projects", icon: "folder", color: "slate" },
-  { id: "published", label: "Published projects", icon: "check", color: "green" },
+  { id: "published", label: "Live projects", icon: "check", color: "green" },
   { id: "drafts", label: "Draft projects", icon: "file", color: "amber" },
   { id: "enquiries", label: "New enquiries", icon: "mail", color: "blue" }
 ];
@@ -1119,6 +1119,7 @@ const statistics = [
 <script>
 
   import { supabase } from "../../lib/supabase";
+  import { getLiveProjectIds, getProjectStatus } from "../../lib/publishProject";
 
   const ADMIN_ID =
     "63953d11-3756-4d38-b113-9b2f8b7db085";
@@ -1253,50 +1254,56 @@ const statistics = [
 
     try {
 
-      const results = await Promise.all([
-
+      const [total, active, enquiries, recent, liveIds] = await Promise.all([
         supabase.from("cms_projects")
           .select("id", { count: "exact", head: true }),
 
         supabase.from("cms_projects")
           .select("id", { count: "exact", head: true })
-          .eq("status", "published"),
-
-        supabase.from("cms_projects")
-          .select("id", { count: "exact", head: true })
-          .eq("status", "draft"),
+          .neq("status", "archived"),
 
         supabase.from("cms_enquiries")
           .select("id", { count: "exact", head: true })
           .eq("status", "new"),
 
         supabase.from("cms_projects")
-          .select("name, category, status, updated_at")
+          .select("id, name, category, status, updated_at")
           .order("updated_at", { ascending: false })
-          .limit(5)
+          .limit(5),
 
+        getLiveProjectIds()
       ]);
 
       if (!authorized) return;
 
-      const error = results.find(result => result.error);
+      const error = total.error || active.error || enquiries.error || recent.error;
+      if (error) throw error;
 
-      if (error?.error) {
-        throw error.error;
+      // Archived projects can remain live. Subtract only the live projects
+      // that also belong to the non-archived total.
+      const liveProjectIds = [...liveIds];
+      const batchSize = 100;
+      let activeLiveCount = 0;
+      for (let start = 0; start < liveProjectIds.length; start += batchSize) {
+        const { count, error } = await supabase.from("cms_projects")
+          .select("id", { count: "exact", head: true })
+          .neq("status", "archived")
+          .in("id", liveProjectIds.slice(start, start + batchSize));
+
+        if (error) throw error;
+        activeLiveCount += count ?? 0;
       }
 
-      const ids = [
-        "stat-total",
-        "stat-published",
-        "stat-drafts",
-        "stat-enquiries"
-      ];
+      if (!authorized) return;
 
-      ids.forEach((id, index) => {
-        text(id, String(results[index].count ?? "—"));
-      });
+      text("stat-total", String(total.count ?? "—"));
+      text("stat-published", String(liveIds.size));
+      text("stat-drafts", active.count === null
+        ? "—"
+        : String(Math.max(0, active.count - activeLiveCount)));
+      text("stat-enquiries", String(enquiries.count ?? "—"));
 
-      const projects = results[4].data ?? [];
+      const projects = recent.data ?? [];
 
       rows.replaceChildren();
 
@@ -1314,13 +1321,9 @@ const statistics = [
         const status = document.createElement("td");
         const badge = document.createElement("span");
 
-        badge.className = "status";
-
-        if (["draft", "published", "archived"].includes(project.status)) {
-          badge.classList.add(project.status);
-        }
-
-        badge.textContent = project.status;
+        const projectStatus = getProjectStatus(project, liveIds);
+        badge.className = `status ${projectStatus}`;
+        badge.textContent = projectStatus === "published" ? "Live" : projectStatus;
         status.append(badge);
 
         const updated = document.createElement("td");

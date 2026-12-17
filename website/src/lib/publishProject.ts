@@ -34,6 +34,15 @@ export async function getLiveProjectIds() {
 
 }
 
+export function getProjectStatus(
+  project: { id: string; status: string },
+  liveIds: ReadonlySet<string>
+) {
+  if (liveIds.has(project.id)) return "published";
+
+  return project.status === "archived" ? "archived" : "draft";
+}
+
 export async function publishProject(
   projectId: string,
   progress: (message: string) => void
