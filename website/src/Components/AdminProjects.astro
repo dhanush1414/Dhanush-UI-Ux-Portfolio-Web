@@ -676,7 +676,8 @@
   import {
     publishProject,
     unpublishProject,
-    getLiveProjectIds
+    getLiveProjectIds,
+    getProjectStatus
   } from "../lib/publishProject";
 
   type Project = {
@@ -827,15 +828,7 @@
   let publishing = false;
 
   function projectStatus(project: Project) {
-
-    if (liveIds.has(project.id)) {
-      return "published";
-    }
-
-    return project.status === "archived"
-      ? "archived"
-      : "draft";
-
+    return getProjectStatus(project, liveIds);
   }
 
   async function changePublication(
