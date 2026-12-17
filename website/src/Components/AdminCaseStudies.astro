@@ -179,8 +179,8 @@
     height: 52px;
     margin: auto;
     border-radius: 12px;
-    background: #fff0e5;
-    color: #b95012;
+    background: var(--cms-info-background);
+    color: var(--cms-info-text);
   }
 
   .cs-upload-icon svg {
@@ -247,8 +247,8 @@
     min-width: 45px;
     padding: 16px 8px;
     border-radius: 6px;
-    background: #fff0e5;
-    color: #b95012;
+    background: var(--cms-neutral-background);
+    color: var(--cms-neutral-text);
     font-size: 11px;
     font-weight: 600;
     text-align: center;
@@ -281,14 +281,14 @@
   }
 
   .cs-asset-actions button:hover {
-    background: #fff0e5;
+    background: var(--cms-info-background);
   }
 
   .cs-note {
     padding: 16px 24px;
-    background: #f8f9fa;
+    background: var(--cms-info-background);
     border-top: 1px solid #e4e7ec;
-    color: #667085;
+    color: var(--cms-info-text);
     font-size: 12px;
   }
 
@@ -296,13 +296,18 @@
     padding: 14px;
     margin-bottom: 20px;
     border-radius: 6px;
-    background: #ecfdf3;
-    color: #067647;
+    background: var(--cms-live-background);
+    color: var(--cms-live-text);
+  }
+
+  #cs-message.info {
+    background: var(--cms-info-background);
+    color: var(--cms-info-text);
   }
 
   #cs-message.error {
-    background: #fff1f0;
-    color: #b42318;
+    background: var(--cms-error-background);
+    color: var(--cms-error-text);
   }
 
   .cs-preview {
@@ -403,10 +408,11 @@
   let busy = false;
   let dirty = false;
 
-  function notify(message: string, error = false) {
+  function notify(message: string, tone: "success" | "info" | "error" = "success") {
     const box = get("cs-message");
     box.textContent = message;
-    box.classList.toggle("error", error);
+    box.classList.toggle("error", tone === "error");
+    box.classList.toggle("info", tone === "info");
     box.hidden = false;
   }
 
@@ -515,7 +521,7 @@
       download.checked = false;
 
       if (!data?.length) {
-        notify("Create a draft in Projects before adding a case study.");
+        notify("Create a draft in Projects before adding a case study.", "info");
       } else {
         get("cs-message").hidden = true;
       }
@@ -525,7 +531,7 @@
         error instanceof Error
           ? error.message
           : String((error as any)?.message || error),
-        true
+        "error"
       );
     } finally {
       setBusy(false);
@@ -585,7 +591,7 @@
 
     } catch (error: any) {
       project.value = "";
-      notify(error.message || "Unable to load case study.", true);
+      notify(error.message || "Unable to load case study.", "error");
     } finally {
       setBusy(false);
     }
@@ -689,7 +695,7 @@
         failures.length
           ? `${uploaded} uploaded. ${failures.join("; ")}`
           : `${uploaded} file(s) uploaded. Save changes to attach them.`,
-        failures.length > 0
+        failures.length ? "error" : "success"
       );
 
     } finally {
@@ -850,7 +856,7 @@
       if (!preview.open) preview.showModal();
 
     } catch (error: any) {
-      notify(error.message || "Unable to preview file.", true);
+      notify(error.message || "Unable to preview file.", "error");
     }
 
   }
@@ -898,7 +904,7 @@
       notify("Case study saved successfully.");
 
     } catch (error: any) {
-      notify(error.message || "Unable to save case study.", true);
+      notify(error.message || "Unable to save case study.", "error");
     } finally {
       save.textContent = "Save changes";
       setBusy(false);
