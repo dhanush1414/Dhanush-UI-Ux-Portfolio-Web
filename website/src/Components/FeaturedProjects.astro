@@ -39,6 +39,7 @@ const slides = Array.from(
   class="featured-projects"
   id="featured-projects"
   aria-labelledby="featured-title"
+  hidden
 >
 
   <div class="featured-inner">
@@ -1358,12 +1359,7 @@ const slides = Array.from(
 
         }
 
-        if (!projects.length) {
-
-          section.hidden = true;
-          return;
-
-        }
+        if (!projects.length) return;
 
         if (
           track &&
@@ -1517,6 +1513,8 @@ const slides = Array.from(
           (pagination as HTMLElement).hidden =
             groups.length < 2;
 
+          section.hidden = false;
+
         }
 
       } catch (error) {
@@ -1525,6 +1523,8 @@ const slides = Array.from(
           "Featured projects CMS unavailable",
           error
         );
+
+        return;
 
       }
 
