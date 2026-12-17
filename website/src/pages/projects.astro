@@ -5,12 +5,7 @@ import Header from "../Components/Header.astro";
 import "../Styles/fonts.css";
 import Footer from "../Components/Footer.astro";
 import ProjectCard from "../Components/ProjectCard.astro";
-import projectData from "../Data/Projects.json";
 import ProjectShowcase from "../Components/ProjectShowcase.astro";
-
-const projects = projectData.filter(
-  project => project.published
-);
 
 const links = [
   { label: "Home", href: "/" },
@@ -109,55 +104,29 @@ const links = [
 
       <!-- 03. DYNAMIC PROJECTS GRID -->
 
-      {projects.length > 0 ? (
+      <div id="cms-project-loading" class="projects-empty" role="status">
+        <p>Loading projects…</p>
+      </div>
 
-        <>
+      <div class="projects-grid" hidden></div>
 
-          <div class="projects-grid">
+      <template id="cms-project-card-template">
+        <ProjectCard project={{
+          id: 0,
+          slug: "",
+          name: "",
+          title: "",
+          category: "",
+          date: "",
+          thumbnail: ""
+        }} />
+      </template>
 
-            {projects.map(project => (
+      <p class="demo-note" hidden>
+        Sample projects are displayed while the portfolio is being prepared.
+      </p>
 
-              <ProjectCard project={project} />
-
-            ))}
-
-          </div>
-
-          {projects.some(project => project.demo) && (
-            <p class="demo-note">
-              Sample projects are displayed while
-              the portfolio is being prepared.
-            </p>
-          )}
-
-        </>
-
-      ) : (
-
-        <div class="projects-empty">
-
-          <h2>New projects coming soon</h2>
-
-          <p>
-            Check back for my latest design projects.
-          </p>
-
-          <a class="hire-button" href="/contact">
-            Let's talk
-          </a>
-
-        </div>
-
-      )}
-
-    </section>
-
-  
-      <div
-        id="cms-project-empty"
-        class="projects-empty"
-        hidden
-      >
+      <div id="cms-project-empty" class="projects-empty" hidden>
         <h2>New projects coming soon</h2>
         <p>Check back for my latest design projects.</p>
         <a class="hire-button" href="/contact">
@@ -165,6 +134,7 @@ const links = [
         </a>
       </div>
 
+    </section>
 </main>
 
 
@@ -501,11 +471,13 @@ const links = [
       ".projects-grid"
     );
 
-    const template = grid?.querySelector(
-      ".project-card"
-    );
+    const template = document.querySelector<HTMLTemplateElement>(
+      "#cms-project-card-template"
+    )?.content.querySelector(".project-card");
 
-    if (!grid || !template) return;
+    const loading = document.getElementById("cms-project-loading");
+
+    if (!grid || !template || !loading) return;
 
     try {
 
@@ -677,6 +649,10 @@ const links = [
         "Projects CMS unavailable",
         error
       );
+
+    } finally {
+
+      loading.hidden = true;
 
     }
 
