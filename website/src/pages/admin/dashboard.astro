@@ -1083,7 +1083,12 @@ const statistics = [
   .group-toggle { border: 0; background: transparent; padding: 4px 0; display: flex; width: calc(100% - 20px); justify-content: space-between; }
   .group-toggle[aria-expanded="false"] span { transform: rotate(-90deg); }
   .admin-app:not(.collapsed) .group-toggle[aria-expanded="false"] ~ .nav-item { display: none; }
-  .stat-card { background: linear-gradient(115deg, var(--start), var(--end)); color: white; border: 0; font-variant-numeric: tabular-nums; }
+  .stat-card {
+    background: #2c4774 linear-gradient(115deg, var(--start, #2c4774), var(--end, #466ba1));
+    color: white;
+    border: 0;
+    font-variant-numeric: tabular-nums;
+  }
   .stat-card[data-tone="orange"] { --start: #943c13; --end: #b85420; }
   .stat-card[data-tone="green"] { --start: #235448; --end: #367760; }
   .stat-card[data-tone="blue"] { --start: #2c4774; --end: #466ba1; }
