@@ -170,10 +170,32 @@ svg {
   font-size: 13px;
 }
 
-.nav-item:hover { background: #eff3f6; }
-.nav-item.active { background: #324152; color: white; }
-.nav-item.active { font-weight: 650; box-shadow: inset 3px 0 var(--primary); }
-.sidebar :focus-visible { outline-color: #f7ad73; outline-offset: -2px; }
+/* Keep navigation selection independent of workflow colors such as Live and Draft. */
+.admin-app {
+  --menu-accent: #fe9f43;
+  --menu-selected: rgba(254, 159, 67, .08);
+  --menu-ink: #984b0d;
+}
+.nav-item { border-radius: 5px; font-size: 14px; font-weight: 500; }
+.nav-item:hover, #admin-catalog .cat-tab:hover { background: #f5f6f7; color: #212b36; }
+.sidebar .nav-item:is(.active, [aria-current="page"]), #admin-catalog .cat-tab.selected {
+  background: var(--menu-selected);
+  color: var(--menu-ink);
+  font-weight: 600;
+}
+.sidebar .nav-item:is(.active, [aria-current="page"]) { box-shadow: inset 3px 0 var(--menu-accent); }
+.sidebar .nav-item:is(.active, [aria-current="page"]) svg { color: var(--menu-accent); }
+#admin-catalog .cat-tab.selected { border-bottom-color: var(--menu-accent); }
+.sidebar :focus-visible, #admin-catalog .cat-tab:focus-visible {
+  outline: 2px solid var(--menu-ink);
+  outline-offset: -2px;
+}
+@media (forced-colors: active) {
+  .sidebar .nav-item[aria-current="page"], #admin-catalog .cat-tab.selected {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
 
 .sidebar-bottom { padding: 10px 12px; border-top: 1px solid var(--sidebar-border); }
 .sidebar-overlay { display: none; }
