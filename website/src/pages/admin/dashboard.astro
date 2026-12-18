@@ -129,7 +129,8 @@ const commands = [
     <aside class="sidebar" id="sidebar">
 
       <a href="/admin/dashboard/" class="brand" aria-label="Portfolio Studio dashboard">
-        <span class="studio-logo-frame"><img class="studio-logo" src="/Images/portfolio-studio-logo.svg" width="172" height="46" alt="Dhanush" /></span>
+        <span class="studio-logo-frame"><img class="studio-logo" src="/Images/portfolio-studio-logo.svg" width="172" height="46" alt="" /></span>
+        <span class="brand-wordmark">Dhanush<strong>Portfolio Studio</strong></span>
       </a>
 
       <nav class="navigation" aria-label="Admin navigation">
@@ -256,7 +257,7 @@ const commands = [
         <header class="overview-heading">
           <div class="overview-title">
             <h1>Portfolio overview</h1>
-            <p>Manage your projects, content, and website publishing.</p>
+            <p>Projects, enquiries and publishing at a glance.</p>
           </div>
           <div class="overview-actions">
             <button id="refresh-dashboard" class="button secondary" type="button">
@@ -300,6 +301,22 @@ const commands = [
 
         <div class="dashboard-grid">
           <div class="overview-stack">
+            <section class="panel" aria-labelledby="portfolio-status-title">
+              <header class="panel-heading"><h2 id="portfolio-status-title">Publishing breakdown</h2></header>
+              <div class="breakdown">
+                <div class="breakdown-ring" id="breakdown-ring" aria-hidden="true">
+                  <div><strong id="breakdown-percent">—</strong><small>live</small></div>
+                </div>
+                <dl class="breakdown-list">
+                  {["Live", "Draft", "Archived"].map(label => (
+                    <div data-state={label.toLowerCase()}>
+                      <dt>{label}</dt><dd id={"breakdown-" + label.toLowerCase()}>—</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+
             <section class="panel recent-panel" aria-labelledby="recent-projects-title">
               <header class="panel-heading">
                 <h2 id="recent-projects-title">Recent projects</h2>
@@ -332,6 +349,11 @@ const commands = [
               </div>
             </section>
 
+
+          </div>
+
+          <div class="overview-stack">
+            <AdminPublishing />
             <section class="panel shortcuts-panel" aria-labelledby="quick-actions-title">
               <header class="panel-heading"><h2 id="quick-actions-title">Quick actions</h2></header>
               <div class="quick-actions">
@@ -347,8 +369,6 @@ const commands = [
               </div>
             </section>
           </div>
-
-          <AdminPublishing />
         </div>
 
         <footer class="connection-panel">
@@ -421,6 +441,18 @@ const commands = [
     if (element) element.textContent = value;
   }
 
+
+  function renderBreakdown(total: number | null, live = 0, draft = 0) {
+    const ring = document.getElementById("breakdown-ring")!;
+    const livePercent = total ? 100 * live / total : 0;
+    const activePercent = total ? 100 * (live + draft) / total : 0;
+    ring.style.setProperty("--live-share", livePercent + "%");
+    ring.style.setProperty("--active-share", activePercent + "%");
+    text("breakdown-percent", total ? Math.round(livePercent) + "%" : "—");
+    text("breakdown-live", total === null ? "—" : String(live));
+    text("breakdown-draft", total === null ? "—" : String(draft));
+    text("breakdown-archived", total === null ? "—" : String(Math.max(0, total - live - draft)));
+  }
 
   function showError(message: string) {
     errorBanner.textContent = message;
@@ -560,11 +592,11 @@ const commands = [
 
       if (!authorized) return;
 
+      const drafts = active.count === null ? null : Math.max(0, active.count - activeLiveCount);
+      renderBreakdown(drafts === null ? null : total.count, liveIds.size, drafts ?? 0);
       text("stat-total", String(total.count ?? "—"));
       text("stat-published", String(liveIds.size));
-      text("stat-drafts", active.count === null
-        ? "—"
-        : String(Math.max(0, active.count - activeLiveCount)));
+      text("stat-drafts", String(drafts ?? "—"));
       text("stat-enquiries", String(enquiries.count ?? "—"));
 
       const projects = recent.data ?? [];
@@ -646,6 +678,7 @@ const commands = [
       ["total", "published", "drafts", "enquiries"]
         .forEach(id => text(`stat-${id}`, "—"));
 
+      renderBreakdown(null);
       dot.classList.add("failed");
 
       text("connection-text", "Database connection failed");
