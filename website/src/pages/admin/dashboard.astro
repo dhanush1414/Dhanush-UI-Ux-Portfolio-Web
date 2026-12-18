@@ -445,12 +445,10 @@ const commands = [
 
   let authorized = false;
 
-
   function text(id: string, value: string) {
     const element = document.getElementById(id);
     if (element) element.textContent = value;
   }
-
 
   function renderBreakdown(total: number | null, live = 0, draft = 0) {
     const ring = document.getElementById("breakdown-ring")!;
@@ -469,13 +467,11 @@ const commands = [
     errorBanner.hidden = false;
   }
 
-
   function redirectToLogin() {
     authorized = false;
     app.hidden = true;
     window.location.replace("/admin/");
   }
-
 
   /* SIDEBAR */
 
@@ -486,7 +482,6 @@ const commands = [
   }
 
   function syncSidebar() {
-
     const open = mobile.matches
       ? app.classList.contains("mobile-open")
       : !app.classList.contains("collapsed");
@@ -498,7 +493,6 @@ const commands = [
 
     sidebar.inert = mobile.matches && !open;
     overlay.hidden = !mobile.matches || !open;
-
   }
 
   document.querySelectorAll<HTMLButtonElement>("[data-header-target]").forEach(button => {
@@ -506,7 +500,6 @@ const commands = [
   });
 
   sidebarToggle.addEventListener("click", () => {
-
     if (mobile.matches) {
       app.classList.toggle("mobile-open");
     } else {
@@ -514,7 +507,6 @@ const commands = [
     }
 
     syncSidebar();
-
   });
 
   function closeMobileSidebar() {
@@ -539,11 +531,9 @@ const commands = [
 
   syncSidebar();
 
-
   /* REAL DATABASE STATISTICS */
 
   async function loadDashboard() {
-
     if (!authorized) return;
 
     refreshButton.disabled = true;
@@ -563,7 +553,6 @@ const commands = [
     text("connection-text", "Checking database...");
 
     try {
-
       const [total, active, enquiries, recent, liveIds] = await Promise.all([
         supabase.from("cms_projects")
           .select("id", { count: "exact", head: true }),
@@ -618,7 +607,6 @@ const commands = [
       rows.replaceChildren();
 
       for (const project of projects) {
-
         const row = document.createElement("tr");
 
         const name = document.createElement("td");
@@ -648,7 +636,6 @@ const commands = [
 
         row.append(name, category, status, updated);
         rows.append(row);
-
       }
 
       empty.hidden = projects.length > 0;
@@ -670,7 +657,6 @@ const commands = [
       );
 
     } catch (error) {
-
       if (!authorized) return;
 
       console.error("Dashboard error:", error);
@@ -699,28 +685,21 @@ const commands = [
       text("last-updated", "");
 
     } finally {
-
       refreshButton.disabled = false;
-
     }
-
   }
 
   refreshButton.addEventListener("click", loadDashboard);
 
-
   /* SECURE ADMIN SESSION CHECK */
 
   async function initialize() {
-
     try {
-
       const { data, error } =
         await supabase.auth.getUser();
 
       if (error || !data.user ||
           data.user.id !== ADMIN_ID) {
-
         if (data.user && data.user.id !== ADMIN_ID) {
           await supabase.auth.signOut({ scope: "local" });
         }
@@ -739,22 +718,16 @@ const commands = [
       await loadDashboard();
 
     } catch {
-
       redirectToLogin();
-
     }
-
   }
-
 
   /* SIGN OUT */
 
   signOut.addEventListener("click", async () => {
-
     signOut.disabled = true;
 
     try {
-
       const { error } = await supabase.auth.signOut({
         scope: "local"
       });
@@ -764,20 +737,15 @@ const commands = [
       redirectToLogin();
 
     } catch {
-
       showError("Sign out failed. Please try again.");
       signOut.disabled = false;
-
     }
-
   });
 
   supabase.auth.onAuthStateChange(event => {
-
     if (event === "SIGNED_OUT") {
       redirectToLogin();
     }
-
   });
 
   initialize();

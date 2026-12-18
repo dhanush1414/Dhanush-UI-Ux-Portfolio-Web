@@ -474,6 +474,7 @@
 
 <script>
 
+  import { getElement as get, setText as text } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
 
   type Section = "skills" | "tools" | "services";
@@ -489,10 +490,6 @@
       description?: string;
     };
   };
-
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
 
   const panel = get("admin-catalog");
   const form = get<HTMLFormElement>("cat-form");
@@ -522,10 +519,6 @@
     tools: "tool",
     services: "service"
   };
-
-  function text(id: string, value: string) {
-    get(id).textContent = value;
-  }
 
   function field(name: string) {
     return form.elements.namedItem(name) as
@@ -562,11 +555,9 @@
     return "";
   }
 
-
   /* NAVIGATION */
 
   async function openCatalog(next: Section) {
-
     if (busy) return;
 
     section = next;
@@ -640,11 +631,9 @@
     await loadRecords();
   }
 
-
   /* LOAD DATABASE RECORDS */
 
   async function loadRecords() {
-
     const request = ++requestId;
     const currentSection = section;
 
@@ -663,7 +652,6 @@
     text("cat-count", "Loading...");
 
     try {
-
       const { data, error } = await supabase
         .from("cms_content")
         .select("id, title, content, sort_order")
@@ -687,7 +675,6 @@
       add.disabled = false;
 
     } catch (error) {
-
       if (request !== requestId) return;
 
       text("cat-empty-title", "Unable to load records");
@@ -696,26 +683,20 @@
       notify(errorText(error), true);
 
     } finally {
-
       if (request === requestId) {
         refresh.disabled = false;
       }
-
     }
-
   }
-
 
   /* RENDER RECORDS */
 
   function renderRecords() {
-
     if (!loaded) return;
 
     const query = search.value.trim().toLowerCase();
 
     const filtered = records.filter(record => {
-
       const content = record.content || {};
 
       return [
@@ -723,14 +704,12 @@
         content.category,
         content.description
       ].join(" ").toLowerCase().includes(query);
-
     });
 
     const rows = get("cat-rows");
     rows.replaceChildren();
 
     for (const record of filtered) {
-
       const content = record.content || {};
       const row = document.createElement("tr");
 
@@ -806,7 +785,6 @@
       );
 
       rows.append(row);
-
     }
 
     get("cat-empty").hidden = filtered.length > 0;
@@ -817,14 +795,11 @@
         : "No records yet");
 
     text("cat-count", `${filtered.length} records`);
-
   }
-
 
   /* ADD AND EDIT */
 
   function openEditor(record?: CatalogRecord) {
-
     if (busy || !loaded) return;
 
     editing = record || null;
@@ -838,35 +813,29 @@
     );
 
     if (record) {
-
       const content = record.content || {};
 
       for (const key of [
         "name", "category", "icon", "description"
       ]) {
-
         field(key).value = String(
           content[key as keyof typeof content] ?? ""
         );
-
       }
 
       field("sort_order").value =
         String(record.sort_order);
 
     } else {
-
       field("sort_order").value = String(
         records.reduce(
           (max, item) => Math.max(max, item.sort_order),
           0
         ) + 1
       );
-
     }
 
     editor.showModal();
-
   }
 
   add.onclick = () => openEditor();
@@ -882,11 +851,9 @@
     if (busy) event.preventDefault();
   });
 
-
   /* SAVE DRAFT */
 
   form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     if (busy || !loaded) return;
@@ -919,7 +886,6 @@
     save.textContent = "Saving...";
 
     try {
-
       const payload = {
         title: content.name,
         content,
@@ -961,27 +927,21 @@
       await loadRecords();
 
     } catch (error) {
-
       errorBox.textContent = errorText(error);
       errorBox.hidden = false;
 
     } finally {
-
       busy = false;
       save.disabled = false;
       save.textContent = "Save draft";
 
       renderRecords();
-
     }
-
   });
-
 
   /* DELETE RECORD */
 
   function openDelete(record: CatalogRecord) {
-
     if (busy) return;
 
     removing = record;
@@ -992,7 +952,6 @@
     get("cat-delete-error").hidden = true;
 
     deleteDialog.showModal();
-
   }
 
   get("cat-delete-cancel").onclick = () => {
@@ -1004,7 +963,6 @@
   });
 
   get("cat-delete-confirm").onclick = async () => {
-
     if (!removing || busy) return;
 
     const button =
@@ -1015,7 +973,6 @@
     button.textContent = "Deleting...";
 
     try {
-
       const { error } = await supabase
         .from("cms_content")
         .delete()
@@ -1034,42 +991,33 @@
       await loadRecords();
 
     } catch (error) {
-
       text("cat-delete-error", errorText(error));
       get("cat-delete-error").hidden = false;
 
     } finally {
-
       busy = false;
       button.disabled = false;
       button.textContent = "Delete record";
 
       renderRecords();
-
     }
-
   };
-
 
   /* EVENTS */
 
   search.addEventListener("input", renderRecords);
 
   refresh.onclick = () => {
-
     if (!busy) {
       get("cat-message").hidden = true;
       void loadRecords();
     }
-
   };
 
   document.querySelectorAll<HTMLElement>(
     "[data-open-catalog], [data-cat-tab]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
-
       const next =
         button.dataset.openCatalog ||
         button.dataset.catTab;
@@ -1081,9 +1029,7 @@
       ) {
         void openCatalog(next);
       }
-
     });
-
   });
 
   document.querySelectorAll(
@@ -1093,20 +1039,16 @@
     "[data-open-profile], " +
     "[data-open-career]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
       panel.hidden = true;
     }, { capture: true });
-
   });
 
   window.addEventListener("beforeunload", event => {
-
     if (busy) {
       event.preventDefault();
       event.returnValue = "";
     }
-
   });
 
 </script>

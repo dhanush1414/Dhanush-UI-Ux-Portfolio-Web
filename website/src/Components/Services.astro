@@ -1403,37 +1403,29 @@ const slides = Array.from(
   ========================================= */
 
   function initializeServices() {
-
     document
       .querySelectorAll<HTMLElement>(
         ".services-section"
       )
       .forEach((section) => {
-
         if (section.dataset.initialized === "true") {
-
           return;
-
         }
 
         section.dataset.initialized = "true";
-
 
         /* =====================================
            01. INFINITE ANIMATION OPTIMIZATION
         ====================================== */
 
         if ("IntersectionObserver" in window) {
-
           const observer =
             new IntersectionObserver(
               ([entry]) => {
-
                 section.classList.toggle(
                   "is-offscreen",
                   !entry.isIntersecting
                 );
-
               },
               {
                 threshold: 0.01
@@ -1447,9 +1439,7 @@ const slides = Array.from(
             () => observer.disconnect(),
             { once: true }
           );
-
         }
-
 
         /* =====================================
            02. PAUSE / RESUME POPCORN
@@ -1463,7 +1453,6 @@ const slides = Array.from(
         motionToggle?.addEventListener(
           "click",
           () => {
-
             const paused =
               section.classList.toggle(
                 "is-motion-paused"
@@ -1483,10 +1472,8 @@ const slides = Array.from(
                 ? "Resume background animation"
                 : "Pause background animation"
             );
-
           }
         );
-
 
         /* =====================================
            03. CAROUSEL ELEMENTS
@@ -1524,9 +1511,7 @@ const slides = Array.from(
           !track ||
           !slides.length
         ) {
-
           return;
-
         }
 
         let currentSlide = 0;
@@ -1537,13 +1522,11 @@ const slides = Array.from(
 
         let trackingTouch = false;
 
-
         /* =====================================
            04. CHANGE ACTIVE SLIDE
         ====================================== */
 
         function goToSlide(index: number) {
-
           currentSlide =
             (index + slides.length) %
             slides.length;
@@ -1551,11 +1534,9 @@ const slides = Array.from(
           track!.style.transform =
             `translateX(-${currentSlide * 100}%)`;
 
-
           /* Update pagination */
 
           dots.forEach((dot, i) => {
-
             const active =
               i === currentSlide;
 
@@ -1565,27 +1546,21 @@ const slides = Array.from(
             );
 
             if (active) {
-
               dot.setAttribute(
                 "aria-current",
                 "true"
               );
 
             } else {
-
               dot.removeAttribute(
                 "aria-current"
               );
-
             }
-
           });
-
 
           /* Update slide visibility */
 
           slides.forEach((slide, i) => {
-
             const active =
               i === currentSlide;
 
@@ -1595,11 +1570,9 @@ const slides = Array.from(
                 document.activeElement
               )
             ) {
-
               carousel!.focus({
                 preventScroll: true
               });
-
             }
 
             slide.inert = !active;
@@ -1608,35 +1581,26 @@ const slides = Array.from(
               "aria-hidden",
               String(!active)
             );
-
           });
-
 
           /* Accessible slide announcement */
 
           if (status) {
-
             status.textContent =
               `Slide ${currentSlide + 1} of ${slides.length}`;
-
           }
-
         }
-
 
         /* =====================================
            05. PAGINATION CLICK
         ====================================== */
 
         dots.forEach((dot, i) => {
-
           dot.addEventListener(
             "click",
             () => goToSlide(i)
           );
-
         });
-
 
         /* =====================================
            06. KEYBOARD NAVIGATION
@@ -1645,26 +1609,19 @@ const slides = Array.from(
         section.addEventListener(
           "keydown",
           (event) => {
-
             if (event.key === "ArrowRight") {
-
               event.preventDefault();
 
               goToSlide(currentSlide + 1);
-
             }
 
             if (event.key === "ArrowLeft") {
-
               event.preventDefault();
 
               goToSlide(currentSlide - 1);
-
             }
-
           }
         );
-
 
         /* =====================================
            07. MOBILE SWIPE
@@ -1673,7 +1630,6 @@ const slides = Array.from(
         carousel.addEventListener(
           "touchstart",
           (event) => {
-
             trackingTouch =
               event.touches.length === 1;
 
@@ -1684,27 +1640,21 @@ const slides = Array.from(
 
             startY =
               event.touches[0].clientY;
-
           },
           { passive: true }
         );
-
 
         carousel.addEventListener(
           "touchcancel",
           () => {
-
             trackingTouch = false;
-
           },
           { passive: true }
         );
 
-
         carousel.addEventListener(
           "touchend",
           (event) => {
-
             if (!trackingTouch) return;
 
             trackingTouch = false;
@@ -1723,28 +1673,20 @@ const slides = Array.from(
             ) return;
 
             if (deltaX > 50) {
-
               goToSlide(currentSlide + 1);
-
             }
 
             if (deltaX < -50) {
-
               goToSlide(currentSlide - 1);
-
             }
-
           },
           { passive: true }
         );
 
-
         /* INITIALIZE FIRST SLIDE */
 
         goToSlide(0);
-
       });
-
   }
 
   initializeServices();
@@ -1761,7 +1703,6 @@ const slides = Array.from(
   import { getWebsiteContent } from "../lib/websiteContent";
 
   async function connectServices() {
-
     const section = document.querySelector<HTMLElement>(
       "#services"
     );
@@ -1788,7 +1729,6 @@ const slides = Array.from(
     };
 
     try {
-
       const result = await getWebsiteContent();
 
       if (
@@ -1826,14 +1766,12 @@ const slides = Array.from(
       const cardTemplate = template.cloneNode(true);
 
       slides.forEach((slide, slideIndex) => {
-
         const fragment =
           document.createDocumentFragment();
 
         const count = Math.min(3, services.length);
 
         for (let index = 0; index < count; index++) {
-
           const position =
             (slideIndex * 3 + index) % services.length;
 
@@ -1876,24 +1814,19 @@ const slides = Array.from(
           }
 
           fragment.append(card);
-
         }
 
         slide.replaceChildren(fragment);
-
       });
 
       section.hidden = false;
 
     } catch (error) {
-
       console.warn(
         "Services CMS unavailable",
         error
       );
-
     }
-
   }
 
   void connectServices();

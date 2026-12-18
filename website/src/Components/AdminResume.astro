@@ -354,11 +354,8 @@
 
 <script>
 
+  import { getElement as get, setText as text } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
-
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
 
   type Media = {
     file_name: string;
@@ -408,10 +405,6 @@
   let dirty = false;
   let previewRequest = 0;
 
-  function text(id: string, value: string) {
-    get(id).textContent = value;
-  }
-
   function notify(message: string, error = false) {
     const box = get("ar-message");
     box.textContent = message;
@@ -429,14 +422,12 @@
     });
   }
 
-
   /* LOAD DOCUMENTS FROM MEDIA LIBRARY */
 
   async function loadMedia(
     originalPath = "",
     pdfPath = ""
   ) {
-
     const { data, error } = await supabase
       .from("cms_media")
       .select("file_name, file_path, mime_type")
@@ -457,48 +448,37 @@
     );
 
     for (const file of media) {
-
       original.add(
         new Option(file.file_name, file.file_path)
       );
 
       if (file.mime_type === "application/pdf") {
-
         pdf.add(
           new Option(file.file_name, file.file_path)
         );
-
       }
-
     }
 
     for (const [select, path] of [
       [original, originalPath],
       [pdf, pdfPath]
     ] as const) {
-
       if (path && !Array.from(select.options)
         .some(option => option.value === path)) {
-
         select.add(
           new Option("Previously selected file", path)
         );
-
       }
 
       select.value = path;
-
     }
 
     await updatePreview();
-
   }
-
 
   /* PRIVATE PREVIEW LINK */
 
   async function updatePreview() {
-
     const request = ++previewRequest;
 
     preview.hidden = true;
@@ -531,18 +511,15 @@
         : "");
 
     if (!path) {
-
       if (!original.value) {
         preview.href = "/resume/";
         preview.hidden = false;
       }
 
       return;
-
     }
 
     try {
-
       const { data, error } =
         await supabase.storage
           .from(BUCKET)
@@ -555,20 +532,15 @@
       preview.hidden = false;
 
     } catch {
-
       if (request === previewRequest) {
         notify("Unable to preview this document.", true);
       }
-
     }
-
   }
-
 
   /* LOAD SAVED DRAFT */
 
   async function loadResume() {
-
     if (busy) return;
 
     loaded = false;
@@ -577,7 +549,6 @@
     get("ar-message").hidden = true;
 
     try {
-
       const { data, error } = await supabase
         .from("cms_content")
         .select("id, content")
@@ -595,11 +566,9 @@
 
       for (const [key, value] of
         Object.entries(savedContent)) {
-
         const field = form.elements.namedItem(key);
 
         if (field instanceof HTMLInputElement) {
-
           if (field.type === "checkbox") {
             field.checked = value === true;
           } else {
@@ -609,11 +578,8 @@
         } else if (
           field instanceof HTMLTextAreaElement
         ) {
-
           field.value = String(value ?? "");
-
         }
-
       }
 
       await loadMedia(
@@ -625,22 +591,16 @@
       dirty = false;
 
     } catch (error: any) {
-
       notify(error.message || "Unable to load resume.", true);
 
     } finally {
-
       setBusy(false);
-
     }
-
   }
-
 
   /* SAVE RESUME SETTINGS */
 
   form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     if (busy || !loaded) return;
@@ -680,7 +640,6 @@
     });
 
     try {
-
       const payload = {
         title: "Resume settings",
         content,
@@ -718,26 +677,20 @@
       notify("Resume draft saved successfully.");
 
     } catch (error: any) {
-
       notify(error.message || "Unable to save resume.", true);
 
     } finally {
-
       saveButtons.forEach(button => {
         button.textContent = "Save draft";
       });
 
       setBusy(false);
-
     }
-
   });
-
 
   /* OPEN RESUME MODULE */
 
   async function openResume() {
-
     document.querySelectorAll<HTMLElement>(
       ".workspace > .dashboard-content"
     ).forEach(item => {
@@ -770,13 +723,11 @@
     get("sidebar-overlay").hidden = true;
 
     if (matchMedia("(max-width: 800px)").matches) {
-
       get("sidebar").setAttribute("inert", "");
 
       get("toggle-sidebar").setAttribute(
         "aria-expanded", "false"
       );
-
     }
 
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -784,11 +735,9 @@
     if (busy) return;
 
     if (!dirty) {
-
       await loadResume();
 
     } else {
-
       setBusy(true);
 
       try {
@@ -798,11 +747,8 @@
       } finally {
         setBusy(false);
       }
-
     }
-
   }
-
 
   /* EVENTS */
 
@@ -811,41 +757,31 @@
   });
 
   [original, pdf].forEach(select => {
-
     select.addEventListener("change", () => {
-
       dirty = true;
       void updatePreview();
-
     });
-
   });
 
   reload.onclick = () => {
-
     if (dirty && !confirm("Discard unsaved changes?")) {
       return;
     }
 
     void loadResume();
-
   };
 
   get("ar-media").onclick = () => {
-
     document.querySelector<HTMLButtonElement>(
       ".nav-item[data-open-media]"
     )?.click();
-
   };
 
   document.querySelectorAll("[data-open-resume]")
     .forEach(button => {
-
       button.addEventListener("click", () => {
         void openResume();
       });
-
     });
 
   document.querySelectorAll(
@@ -856,20 +792,16 @@
     "[data-open-career], " +
     "[data-open-catalog]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
       panel.hidden = true;
     }, { capture: true });
-
   });
 
   window.addEventListener("beforeunload", event => {
-
     if (dirty || busy) {
       event.preventDefault();
       event.returnValue = "";
     }
-
   });
 
 </script>

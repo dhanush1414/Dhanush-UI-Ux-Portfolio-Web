@@ -427,6 +427,7 @@
 
 <script>
 
+  import { getElement as get, setText as text } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
 
   type MediaFile = {
@@ -439,10 +440,6 @@
     created_at: string;
     alt_text: string;
   };
-
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
 
   const section = get("admin-media");
   const files = get<HTMLInputElement>("ml-files");
@@ -475,18 +472,12 @@
   let assigning = false;
   let loadId = 0;
 
-  function text(id: string, value: string) {
-    get(id).textContent = value;
-  }
-
   function notify(message: string, error = false) {
-
     const box = get("ml-message");
 
     box.textContent = message;
     box.classList.toggle("error", error);
     box.hidden = false;
-
   }
 
   function isImage(file: MediaFile) {
@@ -494,15 +485,12 @@
   }
 
   function formatSize(bytes: number) {
-
     return bytes >= 1048576
       ? (bytes / 1048576).toFixed(1) + " MB"
       : Math.ceil(bytes / 1024) + " KB";
-
   }
 
   function setBusy(value: boolean) {
-
     busy = value;
     files.disabled = value;
 
@@ -512,14 +500,11 @@
       });
 
     renderMedia();
-
   }
-
 
   /* OPEN MEDIA LIBRARY */
 
   async function openMedia() {
-
     document.querySelectorAll<HTMLElement>(
       "main.dashboard-content, #admin-projects, #admin-case-studies"
     ).forEach(panel => {
@@ -549,30 +534,24 @@
     get("sidebar-overlay").hidden = true;
 
     if (matchMedia("(max-width: 800px)").matches) {
-
       get("sidebar").setAttribute("inert", "");
 
       get("toggle-sidebar").setAttribute(
         "aria-expanded", "false"
       );
-
     }
 
     window.scrollTo(0, 0);
 
     if (!busy) await loadMedia();
-
   }
-
 
   /* LOAD MEDIA FROM DATABASE */
 
   async function loadMedia() {
-
     const request = ++loadId;
 
     try {
-
       const { data, error } = await supabase
         .from("cms_media")
         .select("*")
@@ -595,7 +574,6 @@
       renderMedia();
 
     } catch (error: any) {
-
       if (request !== loadId) return;
 
       media = [];
@@ -607,20 +585,15 @@
       text("ml-empty-title", "Unable to load media");
 
       notify(error.message || "Unable to load files.", true);
-
     }
-
   }
-
 
   /* RENDER MEDIA TABLE */
 
   function renderMedia() {
-
     const query = search.value.trim().toLowerCase();
 
     const filtered = media.filter(file => {
-
       const match = file.file_name
         .toLowerCase().includes(query);
 
@@ -629,7 +602,6 @@
         (filter.value === "image" && isImage(file)) ||
         (filter.value === "document" && !isImage(file))
       );
-
     });
 
     const rows = get("ml-rows");
@@ -637,7 +609,6 @@
     rows.replaceChildren();
 
     for (const file of filtered) {
-
       const row = document.createElement("tr");
 
       const name = document.createElement("td");
@@ -669,11 +640,9 @@
       ];
 
       for (const value of values) {
-
         const cell = document.createElement("td");
         cell.textContent = value;
         row.append(cell);
-
       }
 
       const actionCell = document.createElement("td");
@@ -682,7 +651,6 @@
       actions.className = "ml-actions";
 
       function action(label: string, callback: () => void) {
-
         const button = document.createElement("button");
 
         button.className = "ml-action";
@@ -692,7 +660,6 @@
         button.onclick = callback;
 
         actions.append(button);
-
       }
 
       action("Preview", () => {
@@ -700,17 +667,14 @@
       });
 
       if (isImage(file) && file.bucket === BUCKET) {
-
         action("Set thumbnail", () => {
           void openAssignment(file);
         });
-
       }
 
       actionCell.append(actions);
       row.append(actionCell);
       rows.append(row);
-
     }
 
     get("ml-empty").hidden = filtered.length > 0;
@@ -719,9 +683,7 @@
       media.length ? "No matching files" : "No media files yet");
 
     text("ml-count", `${filtered.length} files`);
-
   }
-
 
   /* FILE UPLOAD */
 
@@ -729,7 +691,6 @@
   get("ml-select").onclick = () => files.click();
 
   files.addEventListener("change", async () => {
-
     if (busy) return;
 
     const selected = Array.from(files.files || []);
@@ -743,13 +704,10 @@
     const failures: string[] = [];
 
     try {
-
       for (const file of selected) {
-
         text("ml-progress", `Uploading ${file.name}...`);
 
         try {
-
           const extension = extensions[file.type];
 
           if (!extension) {
@@ -780,18 +738,15 @@
 
           const { error: mediaError } =
             await supabase.from("cms_media").insert({
-
               file_name: file.name,
               bucket: BUCKET,
               file_path: path,
               mime_type: file.type,
               file_size: file.size,
               alt_text: ""
-
             });
 
           if (mediaError) {
-
             const { error: cleanupError } =
               await supabase.storage
                 .from(BUCKET).remove([path]);
@@ -800,19 +755,15 @@
               mediaError.message +
               (cleanupError ? " File may require cleanup." : "")
             );
-
           }
 
           completed++;
 
         } catch (error: any) {
-
           failures.push(
             `${file.name}: ${error.message || "Upload failed"}`
           );
-
         }
-
       }
 
       notify(
@@ -824,25 +775,18 @@
       await loadMedia();
 
     } finally {
-
       text("ml-progress", "");
       setBusy(false);
-
     }
-
   });
-
 
   /* FILE PREVIEW */
 
   async function previewFile(file: MediaFile) {
-
     try {
-
       let url = "";
 
       if (file.bucket === BUCKET) {
-
         const { data, error } =
           await supabase.storage
             .from(BUCKET)
@@ -853,7 +797,6 @@
         url = data.signedUrl;
 
       } else {
-
         if (!["portfolio-media", "portfolio-documents"]
           .includes(file.bucket)) {
           throw new Error("Unknown storage bucket.");
@@ -862,7 +805,6 @@
         url = supabase.storage
           .from(file.bucket)
           .getPublicUrl(file.file_path).data.publicUrl;
-
       }
 
       const body = get("ml-preview-body");
@@ -872,7 +814,6 @@
       text("ml-preview-title", file.file_name);
 
       if (isImage(file)) {
-
         const image = document.createElement("img");
 
         image.src = url;
@@ -881,7 +822,6 @@
         body.append(image);
 
       } else {
-
         const link = document.createElement("a");
 
         link.href = url;
@@ -891,17 +831,13 @@
         link.textContent = "Open document";
 
         body.append(link);
-
       }
 
       if (!preview.open) preview.showModal();
 
     } catch (error: any) {
-
       notify(error.message || "Preview failed.", true);
-
     }
-
   }
 
   get("ml-close-preview").onclick = () => preview.close();
@@ -910,11 +846,9 @@
     get("ml-preview-body").replaceChildren();
   });
 
-
   /* SET PROJECT THUMBNAIL */
 
   async function openAssignment(file: MediaFile) {
-
     selectedFile = file;
 
     text("ml-selected-file", file.file_name);
@@ -931,7 +865,6 @@
     assign.showModal();
 
     try {
-
       const { data, error } = await supabase
         .from("cms_projects")
         .select("id, name")
@@ -941,9 +874,7 @@
       if (error) throw error;
 
       for (const item of data || []) {
-
         project.add(new Option(item.name, item.id));
-
       }
 
       if (!data?.length) {
@@ -953,26 +884,19 @@
       }
 
     } catch (error: any) {
-
       text("ml-assign-error", error.message);
       get("ml-assign-error").hidden = false;
 
     } finally {
-
       project.disabled = false;
-
     }
-
   }
 
   project.addEventListener("change", () => {
-
     assignButton.disabled = assigning || !project.value;
-
   });
 
   assignButton.onclick = async () => {
-
     if (assigning || !selectedFile || !project.value) return;
 
     assigning = true;
@@ -983,7 +907,6 @@
     get("ml-assign-error").hidden = true;
 
     try {
-
       const { error } = await supabase
         .from("cms_projects")
         .update({
@@ -1001,33 +924,24 @@
       notify("Project thumbnail updated successfully.");
 
     } catch (error: any) {
-
       text("ml-assign-error", error.message);
       get("ml-assign-error").hidden = false;
 
     } finally {
-
       assigning = false;
       project.disabled = false;
       assignButton.disabled = !project.value;
       assignButton.textContent = "Set thumbnail";
-
     }
-
   };
 
   get("ml-cancel-assign").onclick = () => {
-
     if (!assigning) assign.close();
-
   };
 
   assign.addEventListener("cancel", event => {
-
     if (assigning) event.preventDefault();
-
   });
-
 
   /* SEARCH AND NAVIGATION */
 
@@ -1035,37 +949,29 @@
   filter.addEventListener("change", renderMedia);
 
   get("ml-refresh").onclick = () => {
-
     if (!busy) void loadMedia();
-
   };
 
   document.querySelectorAll("[data-open-media]")
     .forEach(button => {
-
       button.addEventListener("click", () => {
         void openMedia();
       });
-
     });
 
   document.querySelectorAll(
     "[data-open-projects], [data-open-case-studies]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
       section.hidden = true;
     }, { capture: true });
-
   });
 
   window.addEventListener("beforeunload", event => {
-
     if (busy || assigning) {
       event.preventDefault();
       event.returnValue = "";
     }
-
   });
 
 </script>

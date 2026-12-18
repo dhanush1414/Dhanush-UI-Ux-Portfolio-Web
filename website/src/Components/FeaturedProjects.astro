@@ -1288,7 +1288,6 @@ const slides = Array.from(
     projectHref
   } from "../lib/websiteProjects";
 
-
   /* =========================================
      FUNCTIONAL PROJECT CAROUSEL
   ========================================= */
@@ -1296,11 +1295,9 @@ const slides = Array.from(
   document
     .querySelectorAll<HTMLElement>(".featured-projects")
     .forEach(async (section) => {
-
       // Load CMS cards before carousel initialization.
 
       try {
-
         const website = await getWebsiteContent();
 
         const preferences =
@@ -1309,12 +1306,10 @@ const slides = Array.from(
           )?.content || {};
 
         if (preferences.show_featured_projects === false) {
-
           (section as HTMLElement).hidden = true;
           (section as HTMLElement).style.display = "none";
 
           return;
-
         }
 
         const result = await getWebsiteProjects();
@@ -1346,7 +1341,6 @@ const slides = Array.from(
         );
 
         if (draft) {
-
           const seeAll =
             section.querySelector<HTMLAnchorElement>(
               ".see-all"
@@ -1356,7 +1350,6 @@ const slides = Array.from(
             seeAll.href =
               "/projects/?cms-preview=draft";
           }
-
         }
 
         if (!projects.length) return;
@@ -1368,23 +1361,19 @@ const slides = Array.from(
           pagination &&
           dotTemplate
         ) {
-
           const groups = [];
 
           if (result.source === "demo") {
-
             for (let i = 0; i < 4; i++) {
               groups.push(projects);
             }
 
           } else {
-
             for (let i = 0; i < projects.length; i += 3) {
               groups.push(
                 projects.slice(i, i + 3)
               );
             }
-
           }
 
           const slideFragment =
@@ -1394,7 +1383,6 @@ const slides = Array.from(
             document.createDocumentFragment();
 
           groups.forEach((group, index) => {
-
             const slide =
               slideTemplate.cloneNode(true) as HTMLElement;
 
@@ -1406,7 +1394,6 @@ const slides = Array.from(
             );
 
             group.forEach(project => {
-
               const card =
                 cardTemplate.cloneNode(true) as HTMLElement;
 
@@ -1441,7 +1428,6 @@ const slides = Array.from(
               );
 
               if (image) {
-
                 if (project.thumbnail) {
                   image.src = project.thumbnail;
                 } else {
@@ -1450,25 +1436,20 @@ const slides = Array.from(
                 }
 
                 image.alt = project.title;
-
               }
 
               if (visual) {
-
                 visual.href = href;
 
                 visual.setAttribute(
                   "aria-label",
                   "View " + project.title
                 );
-
               }
 
               if (title) {
-
                 title.textContent = project.title;
                 title.href = href;
-
               }
 
               if (category) {
@@ -1487,7 +1468,6 @@ const slides = Array.from(
               }
 
               slide.append(card);
-
             });
 
             slideFragment.append(slide);
@@ -1503,7 +1483,6 @@ const slides = Array.from(
             );
 
             dotFragment.append(dot);
-
           });
 
           track.replaceChildren(slideFragment);
@@ -1514,21 +1493,16 @@ const slides = Array.from(
             groups.length < 2;
 
           section.hidden = false;
-
         }
 
       } catch (error) {
-
         console.warn(
           "Featured projects CMS unavailable",
           error
         );
 
         return;
-
       }
-
-
 
       const carousel =
         section.querySelector<HTMLElement>(
@@ -1571,27 +1545,22 @@ const slides = Array.from(
 
       let trackingTouch = false;
 
-
       /* =====================================
          CHANGE CURRENT SLIDE
       ====================================== */
 
       function goToSlide(index: number) {
-
         activeSlide =
           (index + slides.length) % slides.length;
-
 
         /* Smooth horizontal movement */
 
         track!.style.transform =
           `translateX(-${activeSlide * 100}%)`;
 
-
         /* Update active pagination */
 
         dots.forEach((dot, dotIndex) => {
-
           const isActive =
             dotIndex === activeSlide;
 
@@ -1601,27 +1570,21 @@ const slides = Array.from(
           );
 
           if (isActive) {
-
             dot.setAttribute(
               "aria-current",
               "true"
             );
 
           } else {
-
             dot.removeAttribute(
               "aria-current"
             );
-
           }
-
         });
-
 
         /* Disable inactive slide interactions */
 
         slides.forEach((slide, slideIndex) => {
-
           const isActive =
             slideIndex === activeSlide;
 
@@ -1640,61 +1603,43 @@ const slides = Array.from(
             "aria-hidden",
             String(!isActive)
           );
-
         });
-
 
         /* Accessibility announcement */
 
         if (status) {
-
           status.textContent =
             `Slide ${activeSlide + 1} of ${slides.length}`;
-
         }
-
       }
-
 
       /* =====================================
          PAGINATION CLICK
       ====================================== */
 
       dots.forEach((dot, index) => {
-
         dot.addEventListener("click", () => {
-
           goToSlide(index);
-
         });
-
       });
-
 
       /* =====================================
          KEYBOARD LEFT / RIGHT NAVIGATION
       ====================================== */
 
       section.addEventListener("keydown", (event) => {
-
         if (event.key === "ArrowRight") {
-
           event.preventDefault();
 
           goToSlide(activeSlide + 1);
-
         }
 
         if (event.key === "ArrowLeft") {
-
           event.preventDefault();
 
           goToSlide(activeSlide - 1);
-
         }
-
       });
-
 
       /* =====================================
          MOBILE TOUCH SWIPE
@@ -1703,7 +1648,6 @@ const slides = Array.from(
       carousel.addEventListener(
         "touchstart",
         (event) => {
-
           trackingTouch =
             event.touches.length === 1;
 
@@ -1714,27 +1658,21 @@ const slides = Array.from(
 
           touchStartY =
             event.touches[0].clientY;
-
         },
         { passive: true }
       );
-
 
       carousel.addEventListener(
         "touchcancel",
         () => {
-
           trackingTouch = false;
-
         },
         { passive: true }
       );
 
-
       carousel.addEventListener(
         "touchend",
         (event) => {
-
           if (!trackingTouch) return;
 
           trackingTouch = false;
@@ -1751,7 +1689,6 @@ const slides = Array.from(
           const differenceY =
             touchStartY - touchEndY;
 
-
           /* Preserve vertical page scrolling */
 
           if (
@@ -1759,33 +1696,24 @@ const slides = Array.from(
             Math.abs(differenceY) * 1.5
           ) return;
 
-
           /* Swipe left */
 
           if (differenceX > 50) {
-
             goToSlide(activeSlide + 1);
-
           }
-
 
           /* Swipe right */
 
           if (differenceX < -50) {
-
             goToSlide(activeSlide - 1);
-
           }
-
         },
         { passive: true }
       );
 
-
       /* Initialize first slide */
 
       goToSlide(0);
-
     });
 
 </script>

@@ -608,6 +608,7 @@
 
 <script>
 
+  import { getElement as get, setText as text } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
 
   type Enquiry = {
@@ -619,14 +620,6 @@
     status: string;
     created_at: string;
   };
-
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
-
-  function text(id: string, value: string) {
-    get(id).textContent = value;
-  }
 
   function notify(
     id: string,
@@ -657,7 +650,6 @@
   /* LOAD ENQUIRIES */
 
   async function loadEnquiries() {
-
     const request = ++enquiryRequest;
     const refresh =
       get<HTMLButtonElement>("mg-refresh");
@@ -679,7 +671,6 @@
     }
 
     try {
-
       const results = await Promise.all([
 
         supabase.from("cms_enquiries")
@@ -723,7 +714,6 @@
       renderEnquiries();
 
     } catch (error: any) {
-
       if (request !== enquiryRequest) return;
 
       text("mg-empty-title", "Unable to load enquiries");
@@ -735,24 +725,18 @@
       );
 
     } finally {
-
       if (request === enquiryRequest) {
         refresh.disabled = false;
       }
-
     }
-
   }
-
 
   /* RENDER TABLE */
 
   function renderEnquiries() {
-
     const query = search.value.trim().toLowerCase();
 
     const filtered = enquiries.filter(item => {
-
       const matches = [
         item.name,
         item.email,
@@ -762,14 +746,12 @@
 
       return matches &&
         (!filter.value || item.status === filter.value);
-
     });
 
     const rows = get("mg-rows");
     rows.replaceChildren();
 
     for (const item of filtered) {
-
       const row = document.createElement("tr");
 
       const values = [
@@ -781,11 +763,9 @@
       ];
 
       for (const value of values) {
-
         const cell = document.createElement("td");
         cell.textContent = value;
         row.append(cell);
-
       }
 
       const status = document.createElement("td");
@@ -813,7 +793,6 @@
       row.append(status, action);
 
       rows.append(row);
-
     }
 
     get("mg-empty").hidden = filtered.length > 0;
@@ -829,14 +808,11 @@
       "mg-result-count",
       `${filtered.length} displayed enquiries`
     );
-
   }
-
 
   /* VIEW MESSAGE */
 
   function openEnquiry(item: Enquiry) {
-
     selected = item;
 
     text("mg-detail-name", item.name);
@@ -862,7 +838,6 @@
     reply.removeAttribute("href");
 
     if (emailValid) {
-
       reply.href =
         "mailto:" +
         encodeURIComponent(item.email).replace("%40", "@") +
@@ -870,20 +845,16 @@
         encodeURIComponent(
           "Re: " + (item.subject || "Portfolio enquiry")
         );
-
     }
 
     get("mg-view-error").hidden = true;
 
     dialog.showModal();
-
   }
-
 
   /* UPDATE ENQUIRY STATUS */
 
   get("mg-save-status").onclick = async () => {
-
     if (!selected || enquirySaving) return;
 
     const button =
@@ -895,7 +866,6 @@
     button.textContent = "Saving...";
 
     try {
-
       const { error } = await supabase
         .from("cms_enquiries")
         .update({ status: detailStatus.value })
@@ -914,7 +884,6 @@
       }
 
     } catch (error: any) {
-
       notify(
         "mg-view-error",
         error.message || "Unable to update status.",
@@ -922,14 +891,11 @@
       );
 
     } finally {
-
       enquirySaving = false;
       button.disabled = false;
       detailStatus.disabled = false;
       button.textContent = "Save status";
-
     }
-
   };
 
   get("mg-close").onclick = () => {
@@ -946,7 +912,6 @@
   get("mg-refresh").onclick = () => {
     void loadEnquiries();
   };
-
 
   /* SETTINGS */
 
@@ -969,7 +934,6 @@
   let savedContent: Record<string, unknown> = {};
 
   function setSettingsBusy(value: boolean) {
-
     settingsBusy = value;
 
     fields.disabled = value || !settingsLoaded;
@@ -979,14 +943,11 @@
     saveButtons.forEach(button => {
       button.disabled = value || !settingsLoaded;
     });
-
   }
-
 
   /* LOAD SETTINGS */
 
   async function loadSettings() {
-
     if (settingsBusy) return;
 
     settingsLoaded = false;
@@ -995,7 +956,6 @@
     get("mg-settings-message").hidden = true;
 
     try {
-
       const { data, error } = await supabase
         .from("cms_content")
         .select("id, content")
@@ -1013,11 +973,9 @@
 
       for (const [key, value] of
         Object.entries(savedContent)) {
-
         const field = form.elements.namedItem(key);
 
         if (field instanceof HTMLInputElement) {
-
           if (field.type === "checkbox") {
             field.checked = value === true;
           } else {
@@ -1028,18 +986,14 @@
           field instanceof HTMLTextAreaElement ||
           field instanceof HTMLSelectElement
         ) {
-
           field.value = String(value ?? "");
-
         }
-
       }
 
       settingsLoaded = true;
       settingsDirty = false;
 
     } catch (error: any) {
-
       notify(
         "mg-settings-message",
         error.message || "Unable to load settings.",
@@ -1047,18 +1001,13 @@
       );
 
     } finally {
-
       setSettingsBusy(false);
-
     }
-
   }
-
 
   /* SAVE SETTINGS */
 
   form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     if (!settingsLoaded || settingsBusy) return;
@@ -1080,7 +1029,6 @@
     }
 
     if (!String(content.site_name || "").trim()) {
-
       notify(
         "mg-settings-message",
         "Website name is required.",
@@ -1088,7 +1036,6 @@
       );
 
       return;
-
     }
 
     setSettingsBusy(true);
@@ -1098,7 +1045,6 @@
     });
 
     try {
-
       const payload = {
         title: "Website settings",
         content,
@@ -1139,7 +1085,6 @@
       );
 
     } catch (error: any) {
-
       notify(
         "mg-settings-message",
         error.message || "Unable to save settings.",
@@ -1147,15 +1092,12 @@
       );
 
     } finally {
-
       saveButtons.forEach(button => {
         button.textContent = "Save draft";
       });
 
       setSettingsBusy(false);
-
     }
-
   });
 
   form.addEventListener("input", () => {
@@ -1167,23 +1109,19 @@
   });
 
   get("mg-reload").onclick = () => {
-
     if (
       settingsDirty &&
       !confirm("Discard unsaved settings?")
     ) return;
 
     void loadSettings();
-
   };
-
 
   /* MODULE NAVIGATION */
 
   async function openManagement(
     next: "enquiries" | "settings"
   ) {
-
     document.querySelectorAll<HTMLElement>(
       ".workspace > .dashboard-content"
     ).forEach(item => {
@@ -1221,43 +1159,33 @@
     get("sidebar-overlay").hidden = true;
 
     if (matchMedia("(max-width: 800px)").matches) {
-
       get("sidebar").setAttribute("inert", "");
 
       get("toggle-sidebar").setAttribute(
         "aria-expanded", "false"
       );
-
     }
 
     window.scrollTo({ top: 0, behavior: "instant" });
 
     if (next === "enquiries") {
-
       await loadEnquiries();
 
     } else if (!settingsDirty && !settingsBusy) {
-
       await loadSettings();
-
     }
-
   }
 
   document.querySelectorAll<HTMLElement>(
     "[data-open-management]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
-
       const next = button.dataset.openManagement;
 
       if (next === "enquiries" || next === "settings") {
         void openManagement(next);
       }
-
     });
-
   });
 
   document.querySelectorAll(
@@ -1269,15 +1197,12 @@
     "[data-open-catalog], " +
     "[data-open-resume]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
       panel.hidden = true;
     }, { capture: true });
-
   });
 
   window.addEventListener("beforeunload", event => {
-
     if (
       settingsDirty ||
       settingsBusy ||
@@ -1286,7 +1211,6 @@
       event.preventDefault();
       event.returnValue = "";
     }
-
   });
 
 </script>

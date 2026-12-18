@@ -1461,9 +1461,7 @@ const contactItems = [
 <script>
   import { bindEnquiry } from "../lib/websiteEnquiry";
 
-
   function initializeContactPage() {
-
     /* ===================================
        01. COPY EMAIL FUNCTIONALITY
     ==================================== */
@@ -1483,13 +1481,11 @@ const contactItems = [
         "[data-copy-label]"
       );
 
-
     if (
       copyButton &&
       copyLabel &&
       !copyButton.dataset.initialized
     ) {
-
       copyButton.dataset.initialized = "true";
 
       let resetTimer: number | undefined;
@@ -1497,18 +1493,14 @@ const contactItems = [
       copyButton.addEventListener(
         "click",
         async () => {
-
           const email =
             copyButton.dataset.copyEmail || "";
 
           try {
-
             if (!navigator.clipboard) {
-
               throw new Error(
                 "Clipboard unavailable"
               );
-
             }
 
             await navigator.clipboard.writeText(
@@ -1518,52 +1510,39 @@ const contactItems = [
             copyLabel.textContent = "Copied!";
 
             if (copyStatus) {
-
               copyStatus.textContent =
                 "Email address copied to clipboard.";
-
             }
 
             window.clearTimeout(resetTimer);
 
             resetTimer = window.setTimeout(
               () => {
-
                 copyLabel.textContent = "Copy";
 
                 if (copyStatus) {
                   copyStatus.textContent = "";
                 }
-
               },
               2400
             );
 
           } catch {
-
             if (copyStatus) {
-
               copyStatus.textContent =
                 `Please copy the email manually: ${email}`;
-
             }
-
           }
-
         }
       );
-
     }
-
 
     const form = document.querySelector<HTMLFormElement>(
       "#contact-form"
     );
 
     if (form) void bindEnquiry(form, "contact");
-
   }
-
 
   initializeContactPage();
 

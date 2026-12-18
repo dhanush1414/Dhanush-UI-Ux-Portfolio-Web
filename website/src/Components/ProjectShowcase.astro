@@ -675,7 +675,6 @@ const publishedProjects = projects.filter(p => p.published);
     projectHref
   } from "../lib/websiteProjects";
 
-
   import workerUrl from
     "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
@@ -701,9 +700,7 @@ const publishedProjects = projects.filter(p => p.published);
     };
   }
 
-
   async function initializeShowcase() {
-
     const dialog =
       document.querySelector<HTMLDialogElement>(
         "[data-project-showcase]"
@@ -712,7 +709,6 @@ const publishedProjects = projects.filter(p => p.published);
     if (!dialog || dialog.dataset.initialized) return;
 
     dialog.dataset.initialized = "true";
-
 
     let projectData;
 
@@ -764,7 +760,6 @@ const publishedProjects = projects.filter(p => p.published);
       "";
 
     if (initialSlug && !projects.some(p => p.slug === initialSlug)) {
-
       const notice = document.createElement("p");
 
       notice.setAttribute("role", "status");
@@ -773,11 +768,9 @@ const publishedProjects = projects.filter(p => p.published);
       document.querySelector("main")?.append(notice);
 
       return;
-
     }
 
     if (!projects.length) return;
-
 
     let currentIndex = 0;
     let renderVersion = 0;
@@ -786,7 +779,6 @@ const publishedProjects = projects.filter(p => p.published);
     let statusTimer: number | undefined;
 
     let pdfCleanup: (() => void)[] = [];
-
 
     /* ===== STOP OLD PDF RENDERING ===== */
 
@@ -797,11 +789,9 @@ const publishedProjects = projects.filter(p => p.published);
       pdfCleanup = [];
     }
 
-
     /* ===== FEEDBACK MESSAGE ===== */
 
     function showStatus(message: string) {
-
       status.textContent = message;
       status.hidden = false;
 
@@ -810,26 +800,20 @@ const publishedProjects = projects.filter(p => p.published);
       statusTimer = window.setTimeout(() => {
         status.hidden = true;
       }, 2500);
-
     }
 
-
     function createMessage(message: string) {
-
       const element = document.createElement("div");
 
       element.className = "viewer-message";
       element.textContent = message;
 
       return element;
-
     }
-
 
     /* ===== IMAGE RENDERING ===== */
 
     function renderImage(asset: Asset) {
-
       const image = new Image();
 
       image.className = "showcase-image";
@@ -839,17 +823,13 @@ const publishedProjects = projects.filter(p => p.published);
       image.decoding = "async";
 
       image.addEventListener("error", () => {
-
         image.replaceWith(
           createMessage("This case study image is unavailable.")
         );
-
       }, { once: true });
 
       artwork.append(image);
-
     }
-
 
     /* ===== PDF PAGE-BY-PAGE RENDERING ===== */
 
@@ -858,7 +838,6 @@ const publishedProjects = projects.filter(p => p.published);
       version: number,
       allowDownload: boolean
     ) {
-
       const container = document.createElement("div");
 
       container.className = "pdf-document";
@@ -869,7 +848,6 @@ const publishedProjects = projects.filter(p => p.published);
       artwork.append(container);
 
       try {
-
         const pdfjs = await import("pdfjs-dist");
 
         if (version !== renderVersion) return;
@@ -891,9 +869,7 @@ const publishedProjects = projects.filter(p => p.published);
 
         loading.remove();
 
-
         if (allowDownload) {
-
           const download = document.createElement("a");
 
           download.href = asset.src;
@@ -902,9 +878,7 @@ const publishedProjects = projects.filter(p => p.published);
           download.textContent = "Download PDF";
 
           container.append(download);
-
         }
-
 
         /* Render all pages in their original order */
 
@@ -913,7 +887,6 @@ const publishedProjects = projects.filter(p => p.published);
           pageNumber <= pdf.numPages;
           pageNumber++
         ) {
-
           if (version !== renderVersion) return;
 
           const page = await pdf.getPage(pageNumber);
@@ -972,11 +945,9 @@ const publishedProjects = projects.filter(p => p.published);
           container.append(pageWrapper);
 
           page.cleanup();
-
         }
 
       } catch (error) {
-
         if (version !== renderVersion) return;
 
         console.error("Case study PDF error:", error);
@@ -988,16 +959,12 @@ const publishedProjects = projects.filter(p => p.published);
             "Unable to load the PDF. Please try again."
           )
         );
-
       }
-
     }
-
 
     /* ===== DISPLAY SELECTED PROJECT ===== */
 
     async function displayProject(index: number) {
-
       cancelRendering();
 
       const version = renderVersion;
@@ -1023,11 +990,9 @@ const publishedProjects = projects.filter(p => p.published);
 
       scrollArea.scrollTop = 0;
 
-
       const assets = project.showcase?.assets || [];
 
       if (!assets.length) {
-
         artwork.append(
           createMessage(
             "Case study content will be available soon."
@@ -1035,39 +1000,29 @@ const publishedProjects = projects.filter(p => p.published);
         );
 
         return;
-
       }
-
 
       /* Display assets in CMS upload order */
 
       for (const asset of assets) {
-
         if (version !== renderVersion) return;
 
         if (asset.type === "image") {
-
           renderImage(asset);
 
         } else if (asset.type === "pdf") {
-
           await renderPdf(
             asset,
             version,
             Boolean(project.showcase?.allowDownload)
           );
-
         }
-
       }
-
     }
-
 
     /* ===== OPEN VIEWER ===== */
 
     function openProject(slug: string) {
-
       const index = projects.findIndex(
         project => project.slug === slug
       );
@@ -1075,7 +1030,6 @@ const publishedProjects = projects.filter(p => p.published);
       if (index < 0) return false;
 
       if (!dialog.open) {
-
         previousFocus =
           document.activeElement instanceof HTMLElement
             ? document.activeElement
@@ -1087,15 +1041,12 @@ const publishedProjects = projects.filter(p => p.published);
         dialog.showModal();
 
         document.body.style.overflow = "hidden";
-
       }
 
       void displayProject(index);
 
       return true;
-
     }
-
 
     /* ===== CLOSE VIEWER ===== */
 
@@ -1104,9 +1055,7 @@ const publishedProjects = projects.filter(p => p.published);
         dialog.close();
       });
 
-
     dialog.addEventListener("close", () => {
-
       cancelRendering();
 
       artwork.replaceChildren();
@@ -1115,33 +1064,26 @@ const publishedProjects = projects.filter(p => p.published);
         previousOverflow;
 
       if (initialSlug) {
-
         window.location.assign(
           draft
             ? "/projects/?cms-preview=draft"
             : "/projects/"
         );
         return;
-
       }
 
       previousFocus?.focus({
         preventScroll: true
       });
-
     });
-
 
     /* ===== CLOSE BY CLICKING EMPTY SPACE ===== */
 
     scrollArea.addEventListener("click", event => {
-
       if (event.target === scrollArea) {
         dialog.close();
       }
-
     });
-
 
     /* ===== NEXT AND PREVIOUS PROJECT ===== */
 
@@ -1156,56 +1098,43 @@ const publishedProjects = projects.filter(p => p.published);
       );
 
     nextButtons.forEach(button => {
-
       button.hidden = projects.length < 2;
 
       button.addEventListener("click", () => {
         void displayProject(currentIndex + 1);
       });
-
     });
 
     previousButtons.forEach(button => {
-
       button.hidden = projects.length < 2;
 
       button.addEventListener("click", () => {
         void displayProject(currentIndex - 1);
       });
-
     });
-
 
     /* ===== KEYBOARD NAVIGATION ===== */
 
     dialog.addEventListener("keydown", event => {
-
       if (projects.length < 2) return;
 
       if (event.key === "ArrowRight") {
-
         event.preventDefault();
 
         void displayProject(currentIndex + 1);
-
       }
 
       if (event.key === "ArrowLeft") {
-
         event.preventDefault();
 
         void displayProject(currentIndex - 1);
-
       }
-
     });
-
 
     /* ===== COPY SHAREABLE PROJECT URL ===== */
 
     dialog.querySelector("[data-share]")
       ?.addEventListener("click", async () => {
-
         const project = projects[currentIndex];
 
         if (draft) return;
@@ -1216,24 +1145,18 @@ const publishedProjects = projects.filter(p => p.published);
         ).href;
 
         try {
-
           await navigator.clipboard.writeText(url);
 
           showStatus("Project link copied!");
 
         } catch {
-
           window.prompt("Copy project link:", url);
-
         }
-
       });
-
 
     /* ===== CONNECT EXISTING PROJECT CARD LINKS ===== */
 
     document.addEventListener("click", event => {
-
       if (
         event.defaultPrevented ||
         event.button !== 0 ||
@@ -1289,18 +1212,13 @@ const publishedProjects = projects.filter(p => p.published);
       if (openProject(slug)) {
         event.preventDefault();
       }
-
     });
-
 
     /* ===== DIRECT PROJECT LINK ===== */
 
     if (initialSlug) {
-
       openProject(initialSlug);
-
     }
-
   }
 
   void initializeShowcase();

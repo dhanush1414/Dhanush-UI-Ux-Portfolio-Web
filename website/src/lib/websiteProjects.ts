@@ -1,4 +1,5 @@
 
+import { isDraftPreview } from "./previewMode";
 import { supabase } from "./supabase";
 import { getWebsiteContent } from "./websiteContent";
 import demoProjects from "../Data/Projects.json";
@@ -35,13 +36,11 @@ function text(value: unknown) {
 }
 
 function safePublicAsset(value: unknown) {
-
   const src = text(value);
 
   if (!src) return "";
 
   try {
-
     const url = new URL(
       src,
       window.location.origin
@@ -88,11 +87,9 @@ function safePublicAsset(value: unknown) {
   }
 
   return "";
-
 }
 
 async function signDraft(path: string) {
-
   if (!path) return "";
 
   const { data, error } = await supabase
@@ -106,14 +103,12 @@ async function signDraft(path: string) {
   }
 
   return data?.signedUrl || "";
-
 }
 
 async function normalizeProject(
   row: Record<string, any>,
   draft: boolean
 ): Promise<WebsiteProject | null> {
-
   const slug = text(row.slug);
 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
@@ -127,11 +122,9 @@ async function normalizeProject(
   let thumbnail = safePublicAsset(row.thumbnail);
 
   if (draft && text(row.thumbnail_draft_path)) {
-
     thumbnail =
       await signDraft(row.thumbnail_draft_path) ||
       thumbnail;
-
   }
 
   const assets: Asset[] = [];
@@ -141,7 +134,6 @@ async function normalizeProject(
     : [];
 
   for (const item of items) {
-
     if (
       !item ||
       !["image", "pdf"].includes(item.type)
@@ -164,7 +156,6 @@ async function normalizeProject(
       src,
       alt: text(item.alt) || title
     });
-
   }
 
   return {
@@ -192,14 +183,12 @@ async function normalizeProject(
       assets
     }
   };
-
 }
 
 export function projectHref(
   slug: string,
   draft = false
 ) {
-
   const params = new URLSearchParams();
 
   if (draft) {
@@ -209,20 +198,15 @@ export function projectHref(
   params.set("project", slug);
 
   return "/projects/?" + params.toString();
-
 }
 
 async function loadProjects() {
-
-  const draft = new URLSearchParams(
-    window.location.search
-  ).get("cms-preview") === "draft";
+  const draft = isDraftPreview();
 
   let rows: Record<string, any>[] = [];
   let source: "demo" | "cms" = "cms";
 
   if (draft) {
-
     // Verify authenticated admin first.
     await getWebsiteContent();
 
@@ -242,7 +226,6 @@ async function loadProjects() {
     rows = data || [];
 
   } else {
-
     const { data, error } = await supabase
       .from("cms_public_snapshot")
       .select("payload")
@@ -254,11 +237,9 @@ async function loadProjects() {
     const published = data?.payload?.projects;
 
     if (Array.isArray(published)) {
-
       rows = published;
 
     } else {
-
       // Preserve existing demo projects
       // until first project publication.
       source = "demo";
@@ -266,9 +247,7 @@ async function loadProjects() {
       rows = demoProjects.filter(
         project => project.published
       );
-
     }
-
   }
 
   const normalized = await Promise.all(
@@ -287,15 +266,12 @@ async function loadProjects() {
     source,
     projects
   };
-
 }
 
 let cached: ReturnType<typeof loadProjects> | undefined;
 
 export function getWebsiteProjects() {
-
   cached ??= loadProjects();
 
   return cached;
-
 }

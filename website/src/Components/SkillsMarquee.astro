@@ -299,12 +299,10 @@ const skills = [
 <script>
   document.querySelectorAll(".skills-marquee")
     .forEach((section) => {
-
       const button =
         section.querySelector(".marquee-toggle");
 
       button?.addEventListener("click", () => {
-
         const paused =
           section.classList.toggle("is-paused");
 
@@ -317,9 +315,7 @@ const skills = [
             ? "Play skills animation"
             : "Pause skills animation"
         );
-
       });
-
     });
 </script>
 
@@ -328,7 +324,6 @@ const skills = [
   import { getWebsiteContent } from "../lib/websiteContent";
 
   async function connectSkillsMarquee() {
-
     const section = document.querySelector<HTMLElement>(
       ".skills-marquee"
     );
@@ -346,7 +341,6 @@ const skills = [
     }
 
     try {
-
       const result = await getWebsiteContent();
 
       if (
@@ -379,12 +373,10 @@ const skills = [
       }
 
       for (const group of groups) {
-
         const fragment =
           document.createDocumentFragment();
 
         for (const name of names) {
-
           const item = template.cloneNode(true) as HTMLElement;
 
           const label = item.querySelector("span");
@@ -394,11 +386,9 @@ const skills = [
           }
 
           fragment.append(item);
-
         }
 
         group.replaceChildren(fragment);
-
       }
 
       section.setAttribute(
@@ -409,11 +399,8 @@ const skills = [
       section.hidden = false;
 
     } catch (error) {
-
       console.warn("Marquee CMS unavailable", error);
-
     }
-
   }
 
   void connectSkillsMarquee();

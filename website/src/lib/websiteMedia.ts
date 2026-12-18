@@ -6,13 +6,11 @@ export function publicWebsiteMedia(
   value: unknown,
   bucket: string
 ) {
-
   if (typeof value !== "string" || !value) {
     return "";
   }
 
   try {
-
     const url = new URL(value);
 
     const origin = new URL(
@@ -39,13 +37,11 @@ export function publicWebsiteMedia(
   } catch {
     return "";
   }
-
 }
 
 export async function connectPortrait(
   selector: string
 ) {
-
   const image =
     document.querySelector<HTMLImageElement>(
       selector
@@ -54,13 +50,11 @@ export async function connectPortrait(
   if (!image) return;
 
   try {
-
     const result = await getWebsiteContent();
 
     let url = "";
 
     if (result.mode === "draft") {
-
       const profile = result.content.profile?.find(
         row => row.item_key === "main-draft"
       )?.content;
@@ -72,7 +66,6 @@ export async function connectPortrait(
         /^media\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp|avif|gif)$/i
           .test(path)
       ) {
-
         const { data, error } =
           await supabase.storage
             .from("portfolio-drafts")
@@ -81,16 +74,13 @@ export async function connectPortrait(
         if (error) throw error;
 
         url = data.signedUrl;
-
       }
 
     } else {
-
       url = publicWebsiteMedia(
         result.media.portrait_url,
         "portfolio-media"
       );
-
     }
 
     if (!url || !image.isConnected) return;
@@ -102,21 +92,16 @@ export async function connectPortrait(
     replacement.referrerPolicy = "no-referrer";
 
     replacement.onload = () => {
-
       if (!image.isConnected) return;
 
       image.removeAttribute("srcset");
       image.referrerPolicy = "no-referrer";
       image.src = url;
-
     };
 
     replacement.src = url;
 
   } catch (error) {
-
     console.warn("Portrait CMS unavailable", error);
-
   }
-
 }

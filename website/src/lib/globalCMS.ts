@@ -1,13 +1,12 @@
 
+import { isDraftPreview } from "./previewMode";
 import { getWebsiteContent } from "./websiteContent";
 
 const clean = (value: unknown) =>
   typeof value === "string" ? value.trim() : "";
 
 function linkedinURL(value: string) {
-
   try {
-
     const url = new URL(
       value.startsWith("https://")
         ? value
@@ -29,20 +28,16 @@ function linkedinURL(value: string) {
   } catch {}
 
   return "";
-
 }
 
 function preservePreviewNavigation() {
-
   if (
-    new URLSearchParams(location.search)
-      .get("cms-preview") !== "draft"
+    !isDraftPreview()
   ) return;
 
   document.querySelectorAll<HTMLAnchorElement>(
     "a[href]"
   ).forEach(link => {
-
     if (
       link.hasAttribute("download") ||
       /exit preview/i.test(link.textContent || "")
@@ -53,7 +48,6 @@ function preservePreviewNavigation() {
     if (href.startsWith("#")) return;
 
     try {
-
       const url = new URL(href, location.origin);
 
       if (url.origin !== location.origin) return;
@@ -72,13 +66,10 @@ function preservePreviewNavigation() {
         url.search + url.hash;
 
     } catch {}
-
   });
-
 }
 
 export async function applyGlobalCMS() {
-
   const footer = document.querySelector<HTMLElement>(
     ".site-footer"
   );
@@ -90,7 +81,6 @@ export async function applyGlobalCMS() {
   preservePreviewNavigation();
 
   try {
-
     const result = await getWebsiteContent();
 
     if (!footer.isConnected) return;
@@ -121,11 +111,9 @@ export async function applyGlobalCMS() {
     // Update direct email links.
 
     if (emailValid) {
-
       document.querySelectorAll<HTMLAnchorElement>(
         'a[href^="mailto:"]'
       ).forEach(link => {
-
         if (link.href.includes("?")) return;
 
         link.href = "mailto:" + email;
@@ -133,7 +121,6 @@ export async function applyGlobalCMS() {
         if (link.closest(".footer-contact")) {
           link.textContent = email;
         }
-
       });
 
       document.querySelectorAll<HTMLElement>(
@@ -141,55 +128,43 @@ export async function applyGlobalCMS() {
       ).forEach(button => {
         button.dataset.copyEmail = email;
       });
-
     }
 
     // Update telephone links.
 
     if (phoneValid) {
-
       document.querySelectorAll<HTMLAnchorElement>(
         'a[href^="tel:"]'
       ).forEach(link => {
-
         link.href = "tel:" + phoneNumber;
 
         if (link.closest(".footer-contact")) {
           link.textContent = phone;
         }
-
       });
-
     }
 
     // Update footer LinkedIn link.
 
     if (linkedin) {
-
       footer.querySelectorAll<HTMLAnchorElement>(
         ".footer-contact a"
       ).forEach(link => {
-
         if (
           linkedinURL(link.href)
         ) {
-
           link.href = linkedin;
 
           link.textContent =
             linkedin.replace(/^https:\/\//, "");
-
         }
-
       });
-
     }
 
     // Update existing Contact page information cards.
 
     document.querySelectorAll(".contact-card")
       .forEach(card => {
-
         const label =
           card.querySelector(".detail-label")
             ?.textContent?.trim();
@@ -205,30 +180,25 @@ export async function applyGlobalCMS() {
         let href = "";
 
         if (label === "Email" && emailValid) {
-
           display = email;
           href = "mailto:" + email;
 
         } else if (
           label === "Phone" && phoneValid
         ) {
-
           display = phone;
           href = "tel:" + phoneNumber;
 
         } else if (
           label === "LinkedIn" && linkedin
         ) {
-
           display =
             linkedin.replace(/^https:\/\//, "");
 
           href = linkedin;
 
         } else if (label === "Location") {
-
           display = locationName;
-
         }
 
         if (!display) return;
@@ -250,7 +220,6 @@ export async function applyGlobalCMS() {
         if (action && href) {
           action.href = href;
         }
-
       });
 
     // Footer copyright.
@@ -269,32 +238,25 @@ export async function applyGlobalCMS() {
     // Keep normal Contact links available.
 
     if (settings.available_for_work === false) {
-
       document.querySelectorAll<HTMLElement>(
         "a, button"
       ).forEach(element => {
-
         const label = element.textContent
           ?.replace(/\s+/g, " ")
           .trim()
           .toLowerCase();
 
         if (label === "hire me") {
-
           element.hidden = true;
           element.style.display = "none";
-
         }
-
       });
-
     }
 
     // Home page metadata.
     // Build-time SEO integration remains separate.
 
     if (location.pathname === "/") {
-
       const title =
         clean(settings.meta_title) ||
         clean(settings.site_name);
@@ -311,13 +273,9 @@ export async function applyGlobalCMS() {
       if (description && meta) {
         meta.setAttribute("content", description);
       }
-
     }
 
   } catch (error) {
-
     console.warn("Global CMS unavailable", error);
-
   }
-
 }

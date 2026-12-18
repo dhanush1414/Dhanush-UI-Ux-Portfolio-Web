@@ -367,6 +367,7 @@
 
 <script>
 
+  import { getElement as get } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
 
   type Asset = {
@@ -377,10 +378,6 @@
     src?: string;
     alt?: string;
   };
-
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
 
   const section = get("admin-case-studies");
   const project = get<HTMLSelectElement>("cs-project");
@@ -430,11 +427,9 @@
     save.disabled = busy || !selectedId;
   }
 
-
   /* OPEN CASE STUDIES MODULE */
 
   async function openCaseStudies() {
-
     const dashboard = document.querySelector<HTMLElement>(
       "main.dashboard-content"
     );
@@ -486,15 +481,12 @@
     if (!dirty && !busy) await loadProjects();
   }
 
-
   /* LOAD DRAFT PROJECTS */
 
   async function loadProjects() {
-
     setBusy(true);
 
     try {
-
       const { data, error } = await supabase
         .from("cms_projects")
         .select("id, name")
@@ -537,11 +529,9 @@
     }
   }
 
-
   /* LOAD SELECTED CASE STUDY */
 
   project.addEventListener("change", async () => {
-
     if (dirty && !confirm("Discard unsaved case study changes?")) {
       project.value = selectedId;
       return;
@@ -559,7 +549,6 @@
     setBusy(true);
 
     try {
-
       if (!id) return;
 
       const { data, error } = await supabase
@@ -596,11 +585,9 @@
     }
   });
 
-
   /* UPLOAD TO PRIVATE STORAGE */
 
   files.addEventListener("change", async () => {
-
     if (!selectedId || busy) return;
 
     const selectedFiles = Array.from(files.files || []);
@@ -616,14 +603,11 @@
     const failures: string[] = [];
 
     try {
-
       for (const file of selectedFiles) {
-
         get("cs-progress").textContent =
           `Uploading ${uploaded + failures.length + 1} of ${selectedFiles.length}: ${file.name}`;
 
         try {
-
           const extension = extensions[file.type];
 
           if (!extension) {
@@ -681,13 +665,10 @@
           renderAssets();
 
         } catch (error: any) {
-
           failures.push(
             `${file.name}: ${error.message || "Upload failed"}`
           );
-
         }
-
       }
 
       notify(
@@ -698,18 +679,14 @@
       );
 
     } finally {
-
       get("cs-progress").textContent = "";
       setBusy(false);
-
     }
   });
-
 
   /* RENDER ASSET LIST */
 
   function renderAssets() {
-
     const container = get("cs-assets");
 
     container.replaceChildren();
@@ -718,7 +695,6 @@
       `${assets.length} files`;
 
     for (const [index, asset] of assets.entries()) {
-
       const row = document.createElement("div");
       row.className = "cs-asset";
 
@@ -765,7 +741,6 @@
       });
 
       action("Remove", () => {
-
         if (!confirm("Remove this file from the case study?")) {
           return;
         }
@@ -773,18 +748,14 @@
         assets.splice(index, 1);
         markDirty();
         renderAssets();
-
       });
 
       row.append(type, info, actions);
       container.append(row);
-
     }
   }
 
-
   function moveAsset(index: number, direction: number) {
-
     const next = index + direction;
 
     if (next < 0 || next >= assets.length) return;
@@ -794,20 +765,15 @@
 
     markDirty();
     renderAssets();
-
   }
-
 
   /* PRIVATE ASSET PREVIEW */
 
   async function previewAsset(asset: Asset) {
-
     try {
-
       let url = "";
 
       if (asset.bucket && asset.path) {
-
         const { data, error } = await supabase.storage
           .from(asset.bucket)
           .createSignedUrl(asset.path, 300);
@@ -817,7 +783,6 @@
         url = data.signedUrl;
 
       } else if (asset.src) {
-
         const parsed = new URL(asset.src, location.origin);
 
         if (parsed.protocol !== "https:" &&
@@ -826,7 +791,6 @@
         }
 
         url = parsed.href;
-
       }
 
       if (!url) {
@@ -837,19 +801,16 @@
       body.replaceChildren();
 
       if (asset.type === "pdf") {
-
         const frame = document.createElement("iframe");
         frame.src = url;
         frame.title = "PDF preview";
         body.append(frame);
 
       } else {
-
         const image = document.createElement("img");
         image.src = url;
         image.alt = asset.alt || "Case study image";
         body.append(image);
-
       }
 
       if (!preview.open) preview.showModal();
@@ -857,7 +818,6 @@
     } catch (error: any) {
       notify(error.message || "Unable to preview file.", "error");
     }
-
   }
 
   get("cs-close").onclick = () => preview.close();
@@ -866,21 +826,18 @@
     get("cs-preview-body").replaceChildren();
   });
 
-
   /* SAVE CASE STUDY */
 
   mode.addEventListener("change", markDirty);
   download.addEventListener("change", markDirty);
 
   save.onclick = async () => {
-
     if (!selectedId || !dirty || busy) return;
 
     setBusy(true);
     save.textContent = "Saving...";
 
     try {
-
       const { error } = await supabase
         .from("cms_projects")
         .update({
@@ -908,9 +865,7 @@
       save.textContent = "Save changes";
       setBusy(false);
     }
-
   };
-
 
   /* NAVIGATION */
 

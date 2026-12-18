@@ -12,18 +12,15 @@
     !motion.matches &&
     "IntersectionObserver" in window
   ) {
-
     const cards = document.querySelectorAll<HTMLElement>(
       ".project-card"
     );
 
     const observer = new IntersectionObserver(
       entries => {
-
         let delay = 0;
 
         entries.forEach(entry => {
-
           if (!entry.isIntersecting) return;
 
           observer.unobserve(entry.target);
@@ -50,9 +47,7 @@
           );
 
           delay += 120;
-
         });
-
       },
       {
         threshold: 0.08
@@ -60,11 +55,8 @@
     );
 
     cards.forEach(card => {
-
       observer.observe(card);
-
     });
-
   }
 
 </script>

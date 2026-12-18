@@ -4,18 +4,15 @@ const ADMIN =
   "63953d11-3756-4d38-b113-9b2f8b7db085";
 
 async function verifyAdmin() {
-
   const { data, error } =
     await supabase.auth.getUser();
 
   if (error || data.user?.id !== ADMIN) {
     throw new Error("Admin login required.");
   }
-
 }
 
 export async function getLiveProjectIds() {
-
   const { data, error } = await supabase
     .from("cms_public_snapshot")
     .select("payload")
@@ -31,7 +28,6 @@ export async function getLiveProjectIds() {
       ? projects.map((p: any) => String(p.id))
       : []
   );
-
 }
 
 export function getProjectStatus(
@@ -47,7 +43,6 @@ export async function publishProject(
   projectId: string,
   progress: (message: string) => void
 ) {
-
   await verifyAdmin();
 
   const { data: project, error } = await supabase
@@ -95,7 +90,6 @@ export async function publishProject(
     privatePath: string,
     slot: string
   ) {
-
     if (!["image", "pdf"].includes(type)) {
       throw new Error("Unsupported asset type.");
     }
@@ -117,7 +111,6 @@ export async function publishProject(
     }
 
     if (privatePath) {
-
       if (
         !/^(media|case-studies)\/[a-zA-Z0-9_./-]+$/
           .test(privatePath) ||
@@ -127,7 +120,6 @@ export async function publishProject(
       }
 
       transfers.push({
-
         source: privatePath,
 
         bucket: type === "pdf"
@@ -136,11 +128,9 @@ export async function publishProject(
 
         destination:
           `${prefix}/${slot}.${extension}`
-
       });
 
     } else {
-
       const local = path.replace(/%20/g, " ");
 
       if (
@@ -152,9 +142,7 @@ export async function publishProject(
           "Use an uploaded file or a local website asset."
         );
       }
-
     }
-
   }
 
   prepare(
@@ -165,7 +153,6 @@ export async function publishProject(
   );
 
   assets.forEach((asset: any, index: number) => {
-
     if (!asset) {
       throw new Error("Invalid case study asset.");
     }
@@ -192,11 +179,9 @@ export async function publishProject(
         : "",
       `asset-${index + 1}`
     );
-
   });
 
   for (const [index, file] of transfers.entries()) {
-
     progress(
       `Publishing file ${index + 1} of ${transfers.length}...`
     );
@@ -213,7 +198,6 @@ export async function publishProject(
         );
 
     if (copyError) throw copyError;
-
   }
 
   progress("Updating live project snapshot...");
@@ -232,13 +216,11 @@ export async function publishProject(
   }
 
   return data;
-
 }
 
 export async function unpublishProject(
   projectId: string
 ) {
-
   await verifyAdmin();
 
   const { data, error } = await supabase.rpc(
@@ -255,5 +237,4 @@ export async function unpublishProject(
   }
 
   return data;
-
 }
