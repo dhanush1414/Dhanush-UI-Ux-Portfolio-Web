@@ -637,6 +637,15 @@ tbody tr:hover { background: #f8fafd; }
   .stat-value p { font-size: 12px; }
   .stat-action { padding-top: 2px; line-height: 1.2; }
   .panel-heading { padding: 13px 12px; }
+  .recent-panel table { min-width: 0; table-layout: fixed; font-size: 12px; }
+  .recent-panel :is(th, td) { padding-inline: 6px; overflow-wrap: anywhere; }
+  .recent-panel :is(th, td):first-child { padding-inline-start: 10px; }
+  .recent-panel th:nth-child(1) { width: 30%; }
+  .recent-panel th:nth-child(2) { width: 22%; }
+  .recent-panel th:nth-child(3) { width: 23%; }
+  .recent-panel th:nth-child(4) { width: 25%; }
+  .recent-panel td:last-child { white-space: normal; }
+  .recent-panel .status { padding-inline: 5px; font-size: 10px; }
   .quick-actions { padding: 9px; }
   .quick-action { min-height: 45px; padding: 6px; font-size: 12px; }
   .shortcut-icon { width: 28px; height: 28px; }
