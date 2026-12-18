@@ -146,7 +146,7 @@
 
       <div class="pm-dialog-body">
 
-        <div class="pm-form-grid">
+        <fieldset class="pm-form-grid"><legend>Project details</legend>
 
           <label>
             Project name *
@@ -228,6 +228,8 @@
             />
           </label>
 
+        </fieldset>
+        <fieldset class="pm-form-grid"><legend>Cover image</legend>
           <div class="pm-full pm-cover-editor">
             <label>
               Project thumbnail
@@ -244,6 +246,8 @@
             </label>
           </div>
 
+        </fieldset>
+        <fieldset class="pm-form-grid"><legend>Publishing options</legend>
           <label>
             Project status
             <select name="status">
@@ -257,7 +261,7 @@
             Featured project
           </label>
 
-        </div>
+        </fieldset>
 
         <div class="pm-notice">
           Save changes to update your private draft.
@@ -548,7 +552,19 @@
     padding: 24px;
   }
 
+  #admin-projects .pm-form-grid legend {
+    padding: 0 7px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--text);
+  }
+
   #admin-projects .pm-form-grid {
+    margin: 0 0 18px;
+    min-inline-size: 0;
+    padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--border);
+    border-radius: 9px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
