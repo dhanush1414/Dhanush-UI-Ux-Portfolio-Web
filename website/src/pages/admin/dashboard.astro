@@ -61,7 +61,7 @@ const icons: Record<string, string> = {
   mail: "M3 5H21V19H3ZM3 6L12 13L21 6",
   settings: "M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8M12 2V5M12 19V22M2 12H5M19 12H22M5 5L7 7M17 17L19 19M5 19L7 17M17 7L19 5",
   logout: "M10 3H3V21H10M8 12H21M16 7L21 12L16 17",
-  menu: "M4 6H20M4 12H20M4 18H20",
+  menu: "M13 6L7 12L13 18 M20 6L14 12L20 18",
   external: "M7 17L17 7M7 7H17V17",
   refresh: "M20 11A8 8 0 1 0 18 18M20 4V11H13",
   check: "M5 12L10 17L19 7",
@@ -226,6 +226,16 @@ const commands = [
         <AdminCommandMenu {commands} />
 
         <div class="topbar-right">
+          <div class="header-shortcuts">
+            {[
+              { target: "nav-enquiries", label: "Open enquiries", icon: icons.mail },
+              { target: "nav-settings", label: "Open settings", icon: icons.settings }
+            ].map(item => (
+              <button type="button" class="icon-button" data-header-target={item.target} aria-label={item.label} title={item.label}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
+              </button>
+            ))}
+          </div>
 
           <a
             class="button secondary website-link"
@@ -490,6 +500,10 @@ const commands = [
     overlay.hidden = !mobile.matches || !open;
 
   }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-header-target]").forEach(button => {
+    button.addEventListener("click", () => document.getElementById(button.dataset.headerTarget!)?.click());
+  });
 
   sidebarToggle.addEventListener("click", () => {
 
