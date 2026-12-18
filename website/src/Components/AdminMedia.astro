@@ -26,7 +26,7 @@
       ["images", "Images"],
       ["documents", "Documents"]
     ].map(([id, label]) => (
-      <article class="stat-card">
+      <article class="stat-card" data-tone={id === "images" ? "blue" : id === "documents" ? "purple" : "slate"}>
         <p>{label}</p>
         <strong id={`ml-${id}`}>—</strong>
       </article>
@@ -45,13 +45,12 @@
 
       <h3>Upload your media</h3>
 
-      <p>Project images, case studies and resume documents.</p>
+      <p class="upload-limits">Images up to 20 MB · Documents up to 50 MB</p>
 
       <button id="ml-select" class="button ml-primary">
         Select files
       </button>
 
-      <small>Images: 20 MB · Documents: 50 MB</small>
 
       <p id="ml-progress" role="status"></p>
 
