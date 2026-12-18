@@ -938,7 +938,7 @@
 
   /* SWITCH TO PROJECT MANAGEMENT */
 
-  async function openProjects(create = false) {
+  async function openProjects(create: boolean, initialStatus?: string) {
 
     const dashboard = document.querySelector<HTMLElement>(
       "main.dashboard-content"
@@ -983,6 +983,13 @@
     }
 
     window.scrollTo(0, 0);
+
+    if (initialStatus !== undefined) {
+      search.value = "";
+      category.value = "";
+      status.value = initialStatus;
+      page = 1;
+    }
 
     await loadProjects();
 
@@ -1627,11 +1634,14 @@
 
   get("add-project").onclick = () => openEditor();
 
-  document.querySelectorAll("[data-open-projects]")
+  document.querySelectorAll<HTMLElement>("[data-open-projects]")
     .forEach(button => {
 
       button.addEventListener("click", () => {
-        void openProjects(button.hasAttribute("data-new-project"));
+        void openProjects(
+          button.hasAttribute("data-new-project"),
+          button.dataset.projectFilter
+        );
       });
 
     });
