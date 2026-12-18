@@ -55,7 +55,6 @@ const tools = [
   );
 
   for (const layer of document.querySelectorAll<HTMLElement>('[data-tool-trail]')) {
-
     const hero = layer.parentElement;
 
     const tools: string[] = JSON.parse(
@@ -70,14 +69,11 @@ const tools = [
     const controller = new AbortController();
     const signal = controller.signal;
 
-
     /* ==============================
        FULL WIDTH FIX
        ============================== */
 
-
     function syncTrailBounds() {
-
       const bounds = hero!.getBoundingClientRect();
 
       layer.style.top = `${bounds.top}px`;
@@ -96,7 +92,6 @@ const tools = [
         layer.replaceChildren();
         lastPoint = undefined;
       }
-
     }
 
     syncTrailBounds();
@@ -119,7 +114,6 @@ const tools = [
       },
       { passive: true, signal },
     );
-
 
     /* ==============================
        POINTER RESET
@@ -152,7 +146,6 @@ const tools = [
       { signal },
     );
 
-
     /* ==============================
        ORIGINAL ANIMATION
 
@@ -161,9 +154,7 @@ const tools = [
        ============================== */
 
     document.addEventListener('pointermove', (event) => {
-
       if (motion.matches || event.pointerType !== 'mouse') return;
-
 
       /* Full-width hero boundary */
 
@@ -179,7 +170,6 @@ const tools = [
         return;
       }
 
-
       /* Original interactive element exclusion */
 
       if (
@@ -189,7 +179,6 @@ const tools = [
         lastPoint = undefined;
         return;
       }
-
 
       const point = {
         x: event.clientX,
@@ -204,13 +193,11 @@ const tools = [
       const dx = point.x - lastPoint.x;
       const dy = point.y - lastPoint.y;
 
-
       /* Original logo spacing */
 
       if (Math.hypot(dx, dy) < 64) return;
 
       lastPoint = point;
-
 
       const bounds = layer.getBoundingClientRect();
 
@@ -229,13 +216,11 @@ const tools = [
 
       layer.append(icon);
 
-
       /* Original maximum visible logos */
 
       if (layer.childElementCount > 8) {
         layer.firstElementChild?.remove();
       }
-
 
       /* Original rotation and drift */
 
@@ -248,7 +233,6 @@ const tools = [
         -32,
         Math.min(32, dx / 2)
       );
-
 
       /* EXACT ORIGINAL ANIMATION */
 
@@ -279,14 +263,11 @@ const tools = [
         },
       );
 
-
       animation.finished.then(
         () => icon.remove(),
         () => icon.remove(),
       );
-
     }, { passive: true, signal });
-
 
     /* Cleanup during page navigation */
 
@@ -299,6 +280,5 @@ const tools = [
       },
       { once: true },
     );
-
   }
 </script>

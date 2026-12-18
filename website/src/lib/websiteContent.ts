@@ -1,3 +1,4 @@
+import { isDraftPreview } from "./previewMode";
 import { supabase } from "./supabase";
 
 type ContentItem = {
@@ -21,12 +22,7 @@ const sections = [
 ];
 
 async function loadWebsiteContent() {
-  const params = new URLSearchParams(
-    window.location.search
-  );
-
-  const isPreview =
-    params.get("cms-preview") === "draft";
+  const isPreview = isDraftPreview();
 
   if (isPreview) {
     const { data: auth, error: authError } =
@@ -60,7 +56,7 @@ async function loadWebsiteContent() {
       mode: "draft" as const,
       content,
       media: {} as Record<string, unknown>,
-    version: null
+      version: null
     };
   }
 
@@ -84,7 +80,6 @@ async function loadWebsiteContent() {
   };
 }
 
-
 type ContentRequest =
   ReturnType<typeof loadWebsiteContent>;
 
@@ -92,10 +87,7 @@ const pendingContentRequests =
   new Map<string, ContentRequest>();
 
 export function getWebsiteContent(): ContentRequest {
-
-  const draft = new URLSearchParams(
-    window.location.search
-  ).get("cms-preview") === "draft";
+  const draft = isDraftPreview();
 
   const key = draft ? "draft" : "published";
 
@@ -106,13 +98,10 @@ export function getWebsiteContent(): ContentRequest {
 
   const request = loadWebsiteContent()
     .finally(() => {
-
       pendingContentRequests.delete(key);
-
     });
 
   pendingContentRequests.set(key, request);
 
   return request;
-
 }

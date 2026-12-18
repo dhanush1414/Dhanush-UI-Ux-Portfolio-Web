@@ -466,7 +466,6 @@ const links = [
   } from "../lib/websiteProjects";
 
   async function connectProjectsGrid() {
-
     const grid = document.querySelector<HTMLElement>(
       ".projects-grid"
     );
@@ -480,7 +479,6 @@ const links = [
     if (!grid || !template || !loading) return;
 
     try {
-
       const result = await getWebsiteProjects();
 
       const draft = result.mode === "draft";
@@ -489,7 +487,6 @@ const links = [
         document.createDocumentFragment();
 
       result.projects.forEach((project, index) => {
-
         const card = template.cloneNode(true) as HTMLElement;
 
         const link =
@@ -512,7 +509,6 @@ const links = [
           card.querySelectorAll(".project-meta span");
 
         if (link) {
-
           link.href = projectHref(
             project.slug,
             draft
@@ -522,11 +518,9 @@ const links = [
             "aria-label",
             "View project: " + project.title
           );
-
         }
 
         if (image) {
-
           if (project.thumbnail) {
             image.src = project.thumbnail;
           } else {
@@ -536,7 +530,6 @@ const links = [
 
           image.alt =
             project.name + " project preview";
-
         }
 
         if (title) {
@@ -549,7 +542,6 @@ const links = [
 
         [project.author, project.date]
           .forEach((text, i) => {
-
             const item = meta[i];
 
             if (!item) return;
@@ -563,7 +555,6 @@ const links = [
             item.append(
               document.createTextNode(text)
             );
-
           });
 
         // Prevent duplicate SVG clip-path IDs.
@@ -579,16 +570,13 @@ const links = [
           "cms-project-clip-" + index;
 
         if (clip && visual) {
-
           clip.id = clipId;
 
           visual.style.clipPath =
             `url(#${clipId})`;
-
         }
 
         fragment.append(card);
-
       });
 
       grid.replaceChildren(fragment);
@@ -602,12 +590,10 @@ const links = [
         );
 
       if (note) {
-
         note.hidden =
           !result.projects.some(
             project => project.demo
           );
-
       }
 
       const empty =
@@ -616,14 +602,11 @@ const links = [
         );
 
       if (empty) {
-
         empty.hidden =
           result.projects.length > 0;
-
       }
 
       if (draft) {
-
         const bar =
           document.createElement("div");
 
@@ -640,22 +623,17 @@ const links = [
 
         bar.append(exit);
         document.body.append(bar);
-
       }
 
     } catch (error) {
-
       console.warn(
         "Projects CMS unavailable",
         error
       );
 
     } finally {
-
       loading.hidden = true;
-
     }
-
   }
 
   void connectProjectsGrid();

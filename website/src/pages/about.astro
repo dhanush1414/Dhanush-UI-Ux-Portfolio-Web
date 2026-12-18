@@ -1173,14 +1173,13 @@ const rings = [
 
 
 <script>
+  import { isDraftPreview } from "../lib/previewMode";
   import { getWebsiteContent } from "../lib/websiteContent";
 
   async function connectAboutContent() {
     const main = document.querySelector("main");
 
-    const isPreview = new URLSearchParams(
-      window.location.search
-    ).get("cms-preview") === "draft";
+    const isPreview = isDraftPreview();
 
     function notice(message: string) {
       const bar = document.createElement("div");

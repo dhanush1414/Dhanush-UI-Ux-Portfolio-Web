@@ -1,7 +1,6 @@
 import { supabase } from "./supabase";
 
 export async function publishWebsite() {
-
   const { data: auth, error: authError } =
     await supabase.auth.getUser();
 
@@ -44,7 +43,6 @@ export async function publishWebsite() {
     slot: string,
     kind: "image" | "document" | "pdf"
   ) {
-
     const path = typeof value === "string"
       ? value.trim()
       : "";
@@ -78,7 +76,6 @@ export async function publishWebsite() {
         : "portfolio-documents",
       destination: `${prefix}/${slot}.${ext}`
     });
-
   }
 
   prepare(
@@ -131,7 +128,6 @@ export async function publishWebsite() {
   }
 
   for (const file of transfers) {
-
     const { error: copyError } =
       await supabase.storage
         .from("portfolio-drafts")
@@ -144,7 +140,6 @@ export async function publishWebsite() {
         );
 
     if (copyError) throw copyError;
-
   }
 
   return await supabase.rpc(
@@ -155,5 +150,4 @@ export async function publishWebsite() {
       p_expected_resume: resume
     }
   );
-
 }

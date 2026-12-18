@@ -689,6 +689,7 @@
 
 <script>
 
+  import { getElement as get } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
 
   import {
@@ -714,10 +715,6 @@
     sort_order: number;
     updated_at: string;
   };
-
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
 
   const section = get<HTMLElement>("admin-projects");
   const form = get<HTMLFormElement>("project-form");
@@ -853,7 +850,6 @@
     project: Project,
     remove = false
   ) {
-
     if (publishing || saving || deleting) return;
 
     const action = remove
@@ -870,18 +866,14 @@
     renderProjects();
 
     try {
-
       if (remove) {
-
         await unpublishProject(project.id);
 
       } else {
-
         await publishProject(
           project.id,
           text => notify(text, "info")
         );
-
       }
 
       notify(
@@ -891,7 +883,6 @@
       await loadProjects();
 
     } catch (error) {
-
       const message = errorText(error);
       notify(
         message === "Invalid file: thumbnail"
@@ -901,12 +892,9 @@
       );
 
     } finally {
-
       publishing = false;
       renderProjects();
-
     }
-
   }
 
   let editingId: string | null = null;
@@ -919,17 +907,14 @@
 
   const pageSize = 10;
 
-
   function field(name: string) {
     return form.elements.namedItem(name) as
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
   }
 
-
   function setText(id: string, value: string) {
     get(id).textContent = value;
   }
-
 
   function notify(message: string, tone: "success" | "info" | "error" = "success") {
     const element = get("pm-message");
@@ -939,7 +924,6 @@
     element.classList.toggle("info", tone === "info");
     element.hidden = false;
   }
-
 
   function errorText(error: unknown) {
     if (
@@ -953,11 +937,9 @@
     return "An unexpected error occurred.";
   }
 
-
   /* SWITCH TO PROJECT MANAGEMENT */
 
   async function openProjects(create: boolean, initialStatus?: string) {
-
     const dashboard = document.querySelector<HTMLElement>(
       "main.dashboard-content"
     );
@@ -992,7 +974,6 @@
     if (overlay) overlay.hidden = true;
 
     if (window.matchMedia("(max-width: 800px)").matches) {
-
       document.getElementById("sidebar")
         ?.setAttribute("inert", "");
 
@@ -1014,15 +995,12 @@
     if (create) openEditor();
   }
 
-
   /* FETCH REAL PROJECT RECORDS */
 
   async function loadProjects() {
-
     const request = ++requestId;
 
     try {
-
       const { data, error } = await supabase
         .from("cms_projects")
         .select(`
@@ -1079,7 +1057,6 @@
       renderProjects();
 
     } catch (error) {
-
       if (request !== requestId) return;
 
       projects = [];
@@ -1091,18 +1068,14 @@
 
       notify(errorText(error), "error");
     }
-
   }
-
 
   /* SAFE IMAGE SOURCE */
 
   function safeImage(source: string) {
-
     if (!source.trim()) return "";
 
     try {
-
       const url = new URL(source, location.origin);
 
       if (url.protocol === "https:" ||
@@ -1115,15 +1088,12 @@
     return "";
   }
 
-
   /* TABLE RENDERING */
 
   function renderProjects() {
-
     const query = search.value.trim().toLowerCase();
 
     let filtered = projects.filter(project => {
-
       const matchesSearch = [
         project.name,
         project.title,
@@ -1134,7 +1104,6 @@
       return matchesSearch &&
         (!category.value || project.category === category.value) &&
         (!status.value || projectStatus(project) === status.value);
-
     });
 
     if (sort.value === "latest") {
@@ -1163,7 +1132,6 @@
     rows.replaceChildren();
 
     for (const project of visible) {
-
       const row = document.createElement("tr");
 
       const name = document.createElement("td");
@@ -1258,7 +1226,6 @@
         publishing || project.status === "archived";
 
       previewButton.onclick = () => {
-
         const params = new URLSearchParams({
           "cms-preview": "draft",
           project: project.slug
@@ -1269,7 +1236,6 @@
           "_blank",
           "noopener,noreferrer"
         );
-
       };
 
       const publishButton = document.createElement("button");
@@ -1313,7 +1279,6 @@
       more.append(summary, extras);
 
       if (liveIds.has(project.id)) {
-
         const unpublishButton =
           document.createElement("button");
 
@@ -1326,7 +1291,6 @@
         };
 
         extras.append(unpublishButton);
-
       }
 
       extras.append(remove);
@@ -1366,11 +1330,9 @@
     get<HTMLButtonElement>("pm-next").disabled = page >= pages;
   }
 
-
   /* ADD / EDIT */
 
   function openEditor(project?: Project) {
-
     editingId = project?.id || null;
 
     form.reset();
@@ -1383,7 +1345,6 @@
     );
 
     if (project) {
-
       for (const name of [
         "name", "slug", "title", "description",
         "category", "author", "display_date",
@@ -1398,7 +1359,6 @@
         project.featured;
 
     } else {
-
       field("sort_order").value = String(
         projects.reduce(
           (max, p) => Math.max(max, p.sort_order),
@@ -1407,7 +1367,6 @@
       );
 
       field("status").value = "draft";
-
     }
 
     if (project?.status === "published") {
@@ -1418,18 +1377,14 @@
     void refreshCoverPreview();
   }
 
-
   field("name").addEventListener("input", () => {
-
     if (editingId) return;
 
     field("slug").value = field("name").value
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "");
-
   });
-
 
   function closeEditor() {
     if (!saving) editor.close();
@@ -1442,11 +1397,9 @@
     if (saving) event.preventDefault();
   });
 
-
   /* SAVE TO DATABASE */
 
   form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     if (saving) return;
@@ -1476,7 +1429,6 @@
     };
 
     try {
-
       if (!payload.name || !payload.title || !payload.slug) {
         throw new Error("Complete all required fields.");
       }
@@ -1527,25 +1479,19 @@
       await loadProjects();
 
     } catch (error) {
-
       errorBox.textContent = errorText(error);
       errorBox.hidden = false;
 
     } finally {
-
       saving = false;
       saveButton.disabled = false;
       saveButton.textContent = "Save draft";
-
     }
-
   });
-
 
   /* DELETE CONFIRMATION */
 
   function openDelete(project: Project) {
-
     deletingId = project.id;
 
     setText(
@@ -1556,7 +1502,6 @@
     get("delete-error").hidden = true;
 
     deleteDialog.showModal();
-
   }
 
   get("cancel-delete").onclick = () => {
@@ -1568,33 +1513,27 @@
   });
 
   deleteButton.onclick = async () => {
-
     if (!deletingId || deleting || publishing) return;
 
     try {
-
       const currentLiveIds = await getLiveProjectIds();
 
       if (currentLiveIds.has(deletingId)) {
-
         get("delete-error").textContent =
           "Unpublish this project before deleting.";
 
         get("delete-error").hidden = false;
 
         return;
-
       }
 
     } catch (error) {
-
       get("delete-error").textContent =
         errorText(error);
 
       get("delete-error").hidden = false;
 
       return;
-
     }
 
     deleting = true;
@@ -1602,7 +1541,6 @@
     deleteButton.textContent = "Deleting...";
 
     try {
-
       const { error } = await supabase
         .from("cms_projects")
         .delete()
@@ -1619,22 +1557,17 @@
       await loadProjects();
 
     } catch (error) {
-
       const element = get("delete-error");
 
       element.textContent = errorText(error);
       element.hidden = false;
 
     } finally {
-
       deleting = false;
       deleteButton.disabled = false;
       deleteButton.textContent = "Delete project";
-
     }
-
   };
-
 
   /* SEARCH, FILTERS & PAGINATION */
 
@@ -1664,14 +1597,12 @@
 
   document.querySelectorAll<HTMLElement>("[data-open-projects]")
     .forEach(button => {
-
       button.addEventListener("click", () => {
         void openProjects(
           button.hasAttribute("data-new-project"),
           button.dataset.projectFilter
         );
       });
-
     });
 
 </script>

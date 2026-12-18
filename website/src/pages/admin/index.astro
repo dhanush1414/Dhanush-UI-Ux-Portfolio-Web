@@ -714,11 +714,9 @@ import "../../Styles/admin-theme.css";
       "#logout-message"
     )!;
 
-
   /* SHOW / HIDE PASSWORD */
 
   togglePassword.addEventListener("click", () => {
-
     const show = password.type === "password";
 
     password.type = show ? "text" : "password";
@@ -732,20 +730,14 @@ import "../../Styles/admin-theme.css";
       "aria-pressed",
       String(show)
     );
-
   });
 
-
   function showError(message: string) {
-
     errorMessage.textContent = message;
     errorMessage.hidden = false;
-
   }
 
-
   function showLogin() {
-
     authenticatedPanel.hidden = true;
     loginPanel.hidden = false;
 
@@ -754,58 +746,44 @@ import "../../Styles/admin-theme.css";
 
     loginButton.disabled = false;
     loginButton.textContent = "Sign in";
-
   }
-
 
   function showAuthenticated(_userEmail: string) {
   window.location.replace("/admin/dashboard/");
 }
 
-
   /* VERIFY EXISTING SESSION */
 
   async function verifySession() {
-
     try {
-
       const { data, error } =
         await supabase.auth.getUser();
 
       if (!error && data.user) {
-
         if (data.user.id === ADMIN_ID) {
-
           showAuthenticated(data.user.email || "");
           return;
-
         }
 
         await supabase.auth.signOut({
           scope: "local"
         });
-
       }
 
       showLogin();
 
     } catch {
-
       showLogin();
 
       showError(
         "Unable to verify session. Please sign in again."
       );
-
     }
-
   }
-
 
   /* ADMIN LOGIN */
 
   form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     errorMessage.hidden = true;
@@ -814,27 +792,21 @@ import "../../Styles/admin-theme.css";
     loginButton.textContent = "Signing in...";
 
     try {
-
       const { data, error } =
         await supabase.auth.signInWithPassword({
-
           email: email.value.trim(),
           password: password.value
-
         });
 
       if (error || !data.user) {
-
         showError(
           "Unable to sign in. Check your email and password."
         );
 
         return;
-
       }
 
       if (data.user.id !== ADMIN_ID) {
-
         await supabase.auth.signOut({
           scope: "local"
         });
@@ -844,37 +816,29 @@ import "../../Styles/admin-theme.css";
         );
 
         return;
-
       }
 
       showAuthenticated(data.user.email || "");
 
     } catch {
-
       showError(
         "Connection failed. Please try again."
       );
 
     } finally {
-
       loginButton.disabled = false;
       loginButton.textContent = "Sign in";
-
     }
-
   });
-
 
   /* SIGN OUT */
 
   logoutButton.addEventListener("click", async () => {
-
     logoutButton.disabled = true;
 
     logoutMessage.textContent = "";
 
     try {
-
       const { error } =
         await supabase.auth.signOut({
           scope: "local"
@@ -889,25 +853,18 @@ import "../../Styles/admin-theme.css";
       }
 
     } catch {
-
       logoutMessage.textContent =
         "Unable to sign out. Please try again.";
 
     } finally {
-
       logoutButton.disabled = false;
-
     }
-
   });
 
-
   supabase.auth.onAuthStateChange(event => {
-
     if (event === "SIGNED_OUT") {
       showLogin();
     }
-
   });
 
   verifySession();

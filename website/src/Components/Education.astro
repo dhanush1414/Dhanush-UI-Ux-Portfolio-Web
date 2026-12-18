@@ -44,7 +44,6 @@
   import { getWebsiteContent } from "../lib/websiteContent";
 
   async function connectEducation() {
-
     const section = document.querySelector<HTMLElement>(
       "#education"
     );
@@ -60,7 +59,6 @@
     if (!section || !timeline || !template) return;
 
     try {
-
       const result = await getWebsiteContent();
 
       const records = [
@@ -78,7 +76,6 @@
       }
 
       records.forEach((record, index) => {
-
         const item = record.content;
 
         const row = template.cloneNode(true) as HTMLElement;
@@ -92,13 +89,11 @@
         };
 
         for (const [selector, text] of Object.entries(fields)) {
-
           const element = row.querySelector(selector);
 
           if (element) {
             element.textContent = text;
           }
-
         }
 
         row.querySelector(".outer-circle")
@@ -108,7 +103,6 @@
           );
 
         fragment.append(row);
-
       });
 
       timeline.replaceChildren(fragment);
@@ -116,11 +110,8 @@
       section.hidden = records.length === 0;
 
     } catch (error) {
-
       console.warn("Education CMS unavailable", error);
-
     }
-
   }
 
   void connectEducation();

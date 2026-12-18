@@ -1656,6 +1656,7 @@ const metadata = [
 
 <script>
 
+  import { isDraftPreview } from "../lib/previewMode";
   /* =====================================
      01. PDF.JS DOCUMENT RENDERING
   ===================================== */
@@ -1668,21 +1669,15 @@ const metadata = [
   import workerUrl
     from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
-
   pdfjsLib.GlobalWorkerOptions.workerSrc =
     workerUrl;
-
 
   
 
   async function applyResumeCMS(viewer: HTMLElement) {
-
-    const preview = new URLSearchParams(
-      window.location.search
-    ).get("cms-preview") === "draft";
+    const preview = isDraftPreview();
 
     function notice(message: string) {
-
       if (!preview) return;
 
       const bar = document.createElement("div");
@@ -1708,11 +1703,9 @@ const metadata = [
 
       bar.append(exit);
       document.body.append(bar);
-
     }
 
     try {
-
       const result = await getWebsiteContent();
 
       if (
@@ -1757,7 +1750,6 @@ const metadata = [
         path: string,
         downloadName?: string
       ) {
-
         const { data, error } = await supabase
           .storage
           .from("portfolio-drafts")
@@ -1776,13 +1768,11 @@ const metadata = [
         }
 
         return data.signedUrl;
-
       }
 
       // Private files are loaded only in admin preview.
 
       if (result.mode === "draft") {
-
         const originalPath =
           text(resume.original_path);
 
@@ -1790,7 +1780,6 @@ const metadata = [
           text(resume.preview_path);
 
         if (originalPath) {
-
           fileName =
             text(resume.file_name) ||
             originalPath.split("/").pop() ||
@@ -1817,18 +1806,14 @@ const metadata = [
           viewer.dataset.fileSize = "";
 
         } else if (previewPath) {
-
           pdfUrl = await sign(previewPath);
-
         }
-
       }
 
       
       // Public mode only reads the published release.
 
       if (result.mode === "published") {
-
         const publishedOriginal = publicWebsiteMedia(
           result.media.resume_original_url,
           "portfolio-documents"
@@ -1840,7 +1825,6 @@ const metadata = [
         );
 
         if (publishedOriginal) {
-
           originalUrl = publishedOriginal;
 
           format = (
@@ -1867,12 +1851,9 @@ const metadata = [
           viewer.dataset.fileSize = "";
 
         } else if (publishedPreview) {
-
           pdfUrl = publishedPreview;
           viewer.dataset.fileSize = "";
-
         }
-
       }
 
       if (!viewer.isConnected) return;
@@ -1889,7 +1870,6 @@ const metadata = [
       const headingText = text(resume.heading);
 
       if (heading && headingText) {
-
         const words = headingText.split(/\s+/);
         const accent = document.createElement("span");
 
@@ -1901,7 +1881,6 @@ const metadata = [
           ),
           accent
         );
-
       }
 
       // Update description without removing metadata.
@@ -1913,7 +1892,6 @@ const metadata = [
       const description = text(resume.description);
 
       if (intro && description) {
-
         const firstText = Array.from(
           intro.childNodes
         ).find(node =>
@@ -1924,7 +1902,6 @@ const metadata = [
         if (firstText) {
           firstText.textContent = description;
         }
-
       }
 
       const metadata = document.getElementById(
@@ -1934,12 +1911,10 @@ const metadata = [
       const updated = text(resume.updated);
 
       if (metadata) {
-
         metadata.textContent = [
           updated ? `Updated ${updated}` : "",
           format
         ].filter(Boolean).join(" · ");
-
       }
 
       // Update view and download links.
@@ -1947,7 +1922,6 @@ const metadata = [
       document.querySelectorAll<HTMLAnchorElement>(
         ".resume-page a[download]"
       ).forEach(link => {
-
         link.hidden = !allowDownload;
 
         if (!allowDownload) {
@@ -1969,7 +1943,6 @@ const metadata = [
         if (label) {
           label.textContent = `Download ${format} `;
         }
-
       });
 
       const viewButton =
@@ -1978,7 +1951,6 @@ const metadata = [
         );
 
       if (viewButton) {
-
         viewButton.hidden = !pdfUrl;
 
         if (pdfUrl) {
@@ -1987,7 +1959,6 @@ const metadata = [
         } else {
           viewButton.removeAttribute("href");
         }
-
       }
 
       const fallback =
@@ -1996,7 +1967,6 @@ const metadata = [
         );
 
       if (fallback) {
-
         const fallbackUrl =
           pdfUrl || (allowDownload ? downloadUrl : "");
 
@@ -2008,7 +1978,6 @@ const metadata = [
         } else {
           fallback.removeAttribute("href");
         }
-
       }
 
       // Update At a glance sidebar.
@@ -2030,7 +1999,6 @@ const metadata = [
       document.querySelectorAll(
         ".resume-fact .fact-content"
       ).forEach(row => {
-
         const label =
           row.querySelector("span")?.textContent?.trim();
 
@@ -2046,20 +2014,15 @@ const metadata = [
         value.textContent = updatedValue;
 
         if (value instanceof HTMLAnchorElement) {
-
           if (label === "Email") {
-
             value.href = "mailto:" + updatedValue;
 
           } else if (label === "Phone") {
-
             value.href = "tel:" +
               updatedValue.replace(/[^\d+]/g, "");
 
           } else if (label === "LinkedIn") {
-
             try {
-
               const url = new URL(
                 updatedValue.startsWith("https://")
                   ? updatedValue
@@ -2081,30 +2044,22 @@ const metadata = [
             } catch {
               value.removeAttribute("href");
             }
-
           }
-
         }
-
       });
 
       notice("Draft preview - Resume");
 
     } catch (error) {
-
       console.warn("Resume CMS unavailable", error);
 
       notice(
         "Draft preview unavailable - original resume shown"
       );
-
     }
-
   }
 
-
   async function renderResume() {
-
     const viewer =
       document.querySelector<HTMLElement>(
         "[data-resume-viewer]"
@@ -2115,7 +2070,6 @@ const metadata = [
     if (viewer.dataset.initialized) return;
 
     viewer.dataset.initialized = "true";
-
 
     const pages =
       viewer.querySelector<HTMLElement>(
@@ -2129,18 +2083,15 @@ const metadata = [
 
     if (!pages || !errorState) return;
 
-
     await applyResumeCMS(viewer);
 
     if (!viewer.isConnected) return;
 
     const pdfUrl = viewer.dataset.pdfUrl;
 
-
     /* No uploaded preview document */
 
     if (!pdfUrl) {
-
       pages.replaceChildren();
 
       pages.setAttribute(
@@ -2151,9 +2102,7 @@ const metadata = [
       errorState.hidden = false;
 
       return;
-
     }
-
 
     let disposed = false;
 
@@ -2161,49 +2110,38 @@ const metadata = [
       ReturnType<typeof pdfjsLib.getDocument>
       | undefined;
 
-
     try {
-
       /* Load uploaded PDF */
 
       loadingTask = pdfjsLib.getDocument({
-
         url: pdfUrl,
 
         isEvalSupported: false,
 
         useSystemFonts: true
-
       });
-
 
       document.addEventListener(
 
         "astro:before-swap",
 
         () => {
-
           disposed = true;
 
           if (loadingTask) {
-
             void loadingTask.destroy()
               .catch(() => {});
-
           }
-
         },
 
         { once: true }
 
       );
 
-
       const pdf = await loadingTask.promise;
 
       const fragment =
         document.createDocumentFragment();
-
 
       /* ===================================
          02. RENDER EVERY PDF PAGE
@@ -2218,21 +2156,17 @@ const metadata = [
         pageNumber++
 
       ) {
-
         if (disposed || !viewer.isConnected) {
           return;
         }
 
-
         const page =
           await pdf.getPage(pageNumber);
-
 
         const baseViewport =
           page.getViewport({
             scale: 1
           });
-
 
         /* High resolution rendering */
 
@@ -2246,14 +2180,10 @@ const metadata = [
 
         );
 
-
         const viewport =
           page.getViewport({
-
             scale: renderScale
-
           });
-
 
         /* Create PDF sheet */
 
@@ -2262,30 +2192,23 @@ const metadata = [
 
         sheet.className = "pdf-sheet";
 
-
         const canvas =
           document.createElement("canvas");
-
 
         const context =
           canvas.getContext("2d");
 
-
         if (!context) {
-
           throw new Error(
             "Canvas rendering unavailable"
           );
-
         }
-
 
         canvas.width =
           Math.ceil(viewport.width);
 
         canvas.height =
           Math.ceil(viewport.height);
-
 
         canvas.setAttribute(
           "role",
@@ -2300,9 +2223,7 @@ const metadata = [
 
         );
 
-
         await page.render({
-
           canvas,
 
           canvasContext: context,
@@ -2310,25 +2231,20 @@ const metadata = [
           viewport,
 
           background: "#ffffff"
-
         }).promise;
-
 
         sheet.appendChild(canvas);
 
         fragment.appendChild(sheet);
 
         page.cleanup();
-
       }
-
 
       /* Display all completed pages */
 
       if (disposed || !viewer.isConnected) {
         return;
       }
-
 
       pages.replaceChildren(fragment);
 
@@ -2338,7 +2254,6 @@ const metadata = [
       );
 
       errorState.hidden = true;
-
 
       /* ===================================
          03. AUTOMATIC FILE SIZE
@@ -2352,21 +2267,16 @@ const metadata = [
           viewer.dataset.originalUrl
 
       ) {
-
         try {
-
           const info =
             await pdf.getDownloadInfo();
-
 
           const fileSize =
             document.getElementById(
               "resume-file-size"
             );
 
-
           if (fileSize && !disposed) {
-
             const kilobytes = Math.max(
 
               1,
@@ -2375,26 +2285,19 @@ const metadata = [
 
             );
 
-
             fileSize.textContent =
               ` · ${kilobytes} KB`;
-
           }
 
         } catch {
-
           /* File size is optional */
-
         }
-
       }
 
     } catch (error) {
-
       if (disposed || !viewer.isConnected) {
         return;
       }
-
 
       console.error(
 
@@ -2403,7 +2306,6 @@ const metadata = [
         error
 
       );
-
 
       pages.replaceChildren();
 
@@ -2415,21 +2317,14 @@ const metadata = [
       errorState.hidden = false;
 
     } finally {
-
       if (loadingTask && !disposed) {
-
         await loadingTask.destroy()
           .catch(() => {});
-
       }
-
     }
-
   }
 
-
   renderResume();
-
 
   document.addEventListener(
 

@@ -347,9 +347,7 @@ function isActive(href: string) {
     );
 
   if (backToTop) {
-
     function updateButton() {
-
       const visible = window.scrollY > 300;
 
       backToTop!.classList.toggle(
@@ -358,7 +356,6 @@ function isActive(href: string) {
       );
 
       backToTop!.inert = !visible;
-
     }
 
     window.addEventListener(
@@ -373,7 +370,6 @@ function isActive(href: string) {
     );
 
     backToTop.addEventListener("click", () => {
-
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
@@ -384,10 +380,8 @@ function isActive(href: string) {
           ? "instant"
           : "smooth"
       });
-
     });
 
     updateButton();
-
   }
 </script>

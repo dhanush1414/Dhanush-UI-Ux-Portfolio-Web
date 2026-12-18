@@ -1418,33 +1418,25 @@ const links = [
 
   let unlockTimer = 0;
 
-
   /* Release scroll lock after gesture ends */
 
   function releaseLock() {
-
     if (performance.now() - lastWheel < 180) {
-
       unlockTimer =
         window.setTimeout(releaseLock, 180);
 
       return;
-
     }
 
     locked = false;
-
   }
-
 
   /* Desktop wheel interaction */
 
   window.addEventListener("wheel", (event) => {
-
     // Mobile and tablet normal scrolling
 
     if (window.innerWidth < 1025) return;
-
 
     // Reduced motion accessibility
 
@@ -1454,16 +1446,13 @@ const links = [
       ).matches
     ) return;
 
-
     // Check required sections
 
     if (!heroScreen || !nextScreen) return;
 
-
     // Preserve browser zoom
 
     if (event.ctrlKey) return;
-
 
     // Preserve horizontal scrolling
 
@@ -1472,23 +1461,17 @@ const links = [
       Math.abs(event.deltaY)
     ) return;
 
-
     if (event.deltaY === 0) return;
 
-
     lastWheel = performance.now();
-
 
     // Prevent repeated animation
 
     if (locked) {
-
       event.preventDefault();
 
       return;
-
     }
-
 
     const currentY = window.scrollY;
 
@@ -1498,18 +1481,14 @@ const links = [
 
     let target: number | null = null;
 
-
     // Scroll down — Hero to Work Experience
 
     if (
       event.deltaY > 0 &&
       currentY < nextY - 4
     ) {
-
       target = nextY;
-
     }
-
 
     // Scroll up — Work Experience to Hero
 
@@ -1518,32 +1497,24 @@ const links = [
       currentY > 4 &&
       currentY <= nextY + 4
     ) {
-
       target = 0;
-
     }
-
 
     // Allow normal scrolling outside transition
 
     if (target === null) return;
 
-
     event.preventDefault();
 
     locked = true;
 
-
     // Smooth section movement
 
     window.scrollTo({
-
       top: target,
 
       behavior: "smooth"
-
     });
-
 
     window.clearTimeout(unlockTimer);
 
@@ -1554,22 +1525,20 @@ const links = [
       900
 
     );
-
   }, { passive: false });
 
 </script>
 
 
 <script>
+  import { isDraftPreview } from "../lib/previewMode";
   import { getWebsiteContent } from "../lib/websiteContent";
 
   async function connectHeroContent() {
     const hero = document.querySelector(".hero");
     if (!hero) return;
 
-    const isPreview = new URLSearchParams(
-      window.location.search
-    ).get("cms-preview") === "draft";
+    const isPreview = isDraftPreview();
 
     function previewNotice(message: string) {
       const notice = document.createElement("div");

@@ -540,6 +540,7 @@
 
 <script>
 
+  import { getElement as get, setText as text } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
 
   type Section = "experience" | "education";
@@ -560,10 +561,6 @@
     };
   };
 
-  function get<T extends HTMLElement>(id: string) {
-    return document.getElementById(id) as T;
-  }
-
   const panel = get("admin-career");
   const editor = get<HTMLDialogElement>("career-editor");
   const deleteDialog =
@@ -583,10 +580,6 @@
   let busy = false;
   let requestId = 0;
 
-  function text(id: string, value: string) {
-    get(id).textContent = value;
-  }
-
   function field(name: string) {
     return form.elements.namedItem(name) as
       HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
@@ -597,19 +590,15 @@
   }
 
   function notify(message: string, error = false) {
-
     const box = get("career-message");
     box.textContent = message;
     box.classList.toggle("error", error);
     box.hidden = false;
-
   }
-
 
   /* SHARED MODULE NAVIGATION */
 
   async function openCareer(next: Section) {
-
     if (busy) return;
 
     section = next;
@@ -701,24 +690,20 @@
     typeSelect.replaceChildren();
 
     options.forEach(value => {
-
       typeSelect.add(
         new Option(value || "Select type", value)
       );
-
     });
 
     get("admin-app").classList.remove("mobile-open");
     get("sidebar-overlay").hidden = true;
 
     if (matchMedia("(max-width: 800px)").matches) {
-
       get("sidebar").setAttribute("inert", "");
 
       get("toggle-sidebar").setAttribute(
         "aria-expanded", "false"
       );
-
     }
 
     search.value = "";
@@ -730,14 +715,11 @@
     });
 
     await loadRecords();
-
   }
-
 
   /* LOAD RECORDS */
 
   async function loadRecords() {
-
     const request = ++requestId;
     const currentSection = section;
 
@@ -755,7 +737,6 @@
     text("career-count", "Loading...");
 
     try {
-
       const { data, error } = await supabase
         .from("cms_content")
         .select("id, item_key, content, status, sort_order")
@@ -777,7 +758,6 @@
       addButton.disabled = false;
 
     } catch (error) {
-
       if (request !== requestId) return;
 
       text("career-empty-title", "Unable to load records");
@@ -786,24 +766,18 @@
       notify(errorText(error), true);
 
     } finally {
-
       if (request === requestId) {
         refreshButton.disabled = false;
       }
-
     }
-
   }
-
 
   /* RENDER TABLE */
 
   function renderRecords() {
-
     const query = search.value.trim().toLowerCase();
 
     const filtered = records.filter(item => {
-
       const content = item.content || {};
 
       return [
@@ -812,14 +786,12 @@
         content.period,
         content.location
       ].join(" ").toLowerCase().includes(query);
-
     });
 
     const rows = get("career-rows");
     rows.replaceChildren();
 
     for (const item of filtered) {
-
       const content = item.content || {};
       const row = document.createElement("tr");
 
@@ -854,11 +826,9 @@
         content.period || "—",
         String(item.sort_order)
       ]) {
-
         const cell = document.createElement("td");
         cell.textContent = value;
         row.append(cell);
-
       }
 
       const statusCell = document.createElement("td");
@@ -889,7 +859,6 @@
       row.append(statusCell, actionsCell);
 
       rows.append(row);
-
     }
 
     get("career-empty").hidden = filtered.length > 0;
@@ -900,14 +869,11 @@
     );
 
     text("career-count", `${filtered.length} records`);
-
   }
-
 
   /* ADD / EDIT RECORD */
 
   function openEditor(item?: CareerRecord) {
-
     if (busy) return;
 
     editing = item || null;
@@ -922,18 +888,15 @@
     );
 
     if (item) {
-
       const content = item.content || {};
 
       for (const key of [
         "organization", "role", "period",
         "location", "type", "description"
       ]) {
-
         field(key).value = String(
           content[key as keyof typeof content] ?? ""
         );
-
       }
 
       field("sort_order").value = String(item.sort_order);
@@ -942,18 +905,15 @@
         Boolean(content.current);
 
     } else {
-
       field("sort_order").value = String(
         records.reduce(
           (max, item) => Math.max(max, item.sort_order),
           0
         ) + 1
       );
-
     }
 
     editor.showModal();
-
   }
 
   addButton.onclick = () => openEditor();
@@ -969,11 +929,9 @@
     if (busy) event.preventDefault();
   });
 
-
   /* SAVE RECORD */
 
   form.addEventListener("submit", async event => {
-
     event.preventDefault();
 
     if (busy) return;
@@ -992,11 +950,9 @@
     errorBox.hidden = true;
 
     if (!content.organization || !content.role || !content.period) {
-
       errorBox.textContent = "Complete all required fields.";
       errorBox.hidden = false;
       return;
-
     }
 
     const save = get<HTMLButtonElement>("career-save");
@@ -1006,7 +962,6 @@
     save.textContent = "Saving...";
 
     try {
-
       const payload = {
         title: content.role,
         content,
@@ -1050,25 +1005,19 @@
       await loadRecords();
 
     } catch (error) {
-
       errorBox.textContent = errorText(error);
       errorBox.hidden = false;
 
     } finally {
-
       busy = false;
       save.disabled = false;
       save.textContent = "Save draft";
-
     }
-
   });
-
 
   /* DELETE RECORD */
 
   function openDelete(item: CareerRecord) {
-
     if (busy) return;
 
     removing = item;
@@ -1081,23 +1030,17 @@
     get("career-delete-error").hidden = true;
 
     deleteDialog.showModal();
-
   }
 
   get("career-delete-cancel").onclick = () => {
-
     if (!busy) deleteDialog.close();
-
   };
 
   deleteDialog.addEventListener("cancel", event => {
-
     if (busy) event.preventDefault();
-
   });
 
   get("career-delete-confirm").onclick = async () => {
-
     if (!removing || busy) return;
 
     const button =
@@ -1108,7 +1051,6 @@
     button.textContent = "Deleting...";
 
     try {
-
       const { error } = await supabase
         .from("cms_content")
         .delete()
@@ -1128,47 +1070,36 @@
       await loadRecords();
 
     } catch (error) {
-
       text("career-delete-error", errorText(error));
       get("career-delete-error").hidden = false;
 
     } finally {
-
       busy = false;
       button.disabled = false;
       button.textContent = "Delete record";
-
     }
-
   };
-
 
   /* EVENTS */
 
   search.addEventListener("input", renderRecords);
 
   refreshButton.onclick = () => {
-
     if (!busy) {
       get("career-message").hidden = true;
       void loadRecords();
     }
-
   };
 
   document.querySelectorAll<HTMLElement>("[data-open-career]")
     .forEach(button => {
-
       button.addEventListener("click", () => {
-
         const next = button.dataset.openCareer;
 
         if (next === "experience" || next === "education") {
           void openCareer(next);
         }
-
       });
-
     });
 
   document.querySelectorAll(
@@ -1177,24 +1108,16 @@
     "[data-open-media], " +
     "[data-open-profile]"
   ).forEach(button => {
-
     button.addEventListener("click", () => {
-
       panel.hidden = true;
-
     }, { capture: true });
-
   });
 
   window.addEventListener("beforeunload", event => {
-
     if (busy) {
-
       event.preventDefault();
       event.returnValue = "";
-
     }
-
   });
 
 </script>

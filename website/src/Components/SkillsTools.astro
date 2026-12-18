@@ -517,7 +517,6 @@ const skillGroups = [
   import { getWebsiteContent } from "../lib/websiteContent";
 
   async function connectSkillsTools() {
-
     const section = document.querySelector<HTMLElement>(
       "#skills-tools"
     );
@@ -540,7 +539,6 @@ const skillGroups = [
     ) return;
 
     try {
-
       const result = await getWebsiteContent();
 
       if (
@@ -569,7 +567,6 @@ const skillGroups = [
       );
 
       for (const record of records) {
-
         const name = record.content.name;
         const category = record.content.category;
 
@@ -592,14 +589,12 @@ const skillGroups = [
         if (!items.includes(name)) {
           items.push(name);
         }
-
       }
 
       const fragment =
         document.createDocumentFragment();
 
       for (const [category, items] of groups) {
-
         if (!items.length) continue;
 
         const row = rowTemplate.cloneNode(true) as HTMLElement;
@@ -613,16 +608,13 @@ const skillGroups = [
         tags.replaceChildren();
 
         for (const name of items) {
-
           const tag = tagTemplate.cloneNode(true);
 
           tag.textContent = name;
           tags.append(tag);
-
         }
 
         fragment.append(row);
-
       }
 
       container.replaceChildren(fragment);
@@ -631,11 +623,8 @@ const skillGroups = [
         container.children.length === 0;
 
     } catch (error) {
-
       console.warn("Skills CMS unavailable", error);
-
     }
-
   }
 
   void connectSkillsTools();
