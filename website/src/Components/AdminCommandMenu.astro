@@ -1,0 +1,130 @@
+---
+interface Props {
+  commands: { target: string; label: string; icon: string; keywords: string }[];
+}
+
+const { commands } = Astro.props;
+---
+
+<button class="command-trigger" id="open-admin-command" type="button"
+  aria-haspopup="dialog" aria-label="Search admin pages" aria-keyshortcuts="Control+K Meta+K">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="10.5" cy="10.5" r="6.5" />
+    <path d="M16 16l4 4" />
+  </svg>
+  <span>Find a page or action</span>
+  <kbd>Ctrl / ⌘ K</kbd>
+</button>
+
+<dialog id="admin-command" class="command-menu" aria-labelledby="admin-command-title">
+  <header class="command-header">
+    <h2 id="admin-command-title">Go to</h2>
+    <form method="dialog">
+      <button class="icon-button" aria-label="Close search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </form>
+  </header>
+  <div class="command-query">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M16 16l4 4" />
+    </svg>
+    <input id="admin-command-query" type="search" aria-label="Find a page or action"
+      placeholder="Find a page or action…" autocomplete="off" autofocus />
+  </div>
+
+  <p id="admin-command-empty" class="command-empty" role="status" hidden>No matching pages or actions.</p>
+  <ul class="command-results" aria-label="Pages and actions">
+    {commands.map(command => (
+      <li>
+        <button type="button" data-command-target={command.target} data-keywords={command.keywords}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={command.icon} /></svg>
+          <span>{command.label}</span>
+          <svg class="command-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+        </button>
+      </li>
+    ))}
+  </ul>
+</dialog>
+
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>("#open-admin-command")!;
+  const dialog = document.querySelector<HTMLDialogElement>("#admin-command")!;
+  const query = document.querySelector<HTMLInputElement>("#admin-command-query")!;
+  const empty = document.querySelector<HTMLElement>("#admin-command-empty")!;
+  const options = [...dialog.querySelectorAll<HTMLButtonElement>("[data-command-target]")];
+
+  function matches() {
+    return options.filter(option => !option.parentElement?.hidden);
+  }
+
+  function filterOptions() {
+    const terms = query.value.trim().toLowerCase().split(/\s+/);
+    for (const option of options) {
+      const label = (option.textContent + " " + option.dataset.keywords).toLowerCase();
+      option.parentElement!.hidden = !terms.every(term => label.includes(term));
+    }
+    empty.hidden = matches().length > 0;
+  }
+
+  function openSearch() {
+    if (dialog.open || !trigger.getClientRects().length || document.querySelector("dialog[open]")) return;
+    query.value = "";
+    filterOptions();
+    dialog.showModal();
+    query.focus();
+  }
+
+  function activate(option?: HTMLButtonElement) {
+    const target = option && document.getElementById(option.dataset.commandTarget!);
+    if (!target) return;
+
+    dialog.close();
+    target.click();
+
+    if (!document.querySelector("dialog[open]")) {
+      const heading = document.querySelector<HTMLElement>(".workspace > .dashboard-content:not([hidden]) h1");
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  trigger.addEventListener("click", openSearch);
+  query.addEventListener("input", filterOptions);
+
+  for (const option of options) {
+    option.addEventListener("click", () => activate(option));
+  }
+
+  document.addEventListener("keydown", event => {
+    if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey) && !event.altKey &&
+        trigger.getClientRects().length && !document.querySelector("dialog[open]")) {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+
+  dialog.addEventListener("keydown", event => {
+    const results = matches();
+    if (!results.length) return;
+
+    if (event.key === "Enter" && event.target === query) {
+      event.preventDefault();
+      activate(results[0]);
+    }
+
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      const index = results.indexOf(document.activeElement as HTMLButtonElement);
+      if (event.target !== query && index === -1) return;
+
+      event.preventDefault();
+      const next = event.key === "ArrowDown"
+        ? (index + 1) % results.length
+        : (index < 1 ? results.length - 1 : index - 1);
+      results[next].focus();
+    }
+  });
+</script>
