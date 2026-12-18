@@ -239,11 +239,13 @@
             </label>
             <img id="pm-cover-preview" alt="Thumbnail preview" hidden />
             <p id="pm-cover-note" class="muted" role="status"></p>
-            <label>
-              Or use an existing website image path
+            <details class="pm-image-path">
+              <summary>Use a website image path</summary>
+              <label>Website image path
               <input name="thumbnail" placeholder="/Images/project-01.png" />
               <small>Used only when no uploaded thumbnail is assigned. Upload a replacement to change an assigned image.</small>
-            </label>
+              </label>
+            </details>
           </div>
 
         </fieldset>
@@ -1301,6 +1303,15 @@
         publishButton
       );
 
+      const more = document.createElement("details");
+      more.className = "pm-more";
+      const summary = document.createElement("summary");
+      summary.textContent = "More";
+      summary.setAttribute("aria-label", "More actions for " + project.name);
+      const extras = document.createElement("div");
+      extras.className = "pm-extra-actions";
+      more.append(summary, extras);
+
       if (liveIds.has(project.id)) {
 
         const unpublishButton =
@@ -1314,11 +1325,12 @@
           void changePublication(project, true);
         };
 
-        actions.append(unpublishButton);
+        extras.append(unpublishButton);
 
       }
 
-      actions.append(remove);
+      extras.append(remove);
+      actions.append(more);
       actionsCell.append(actions);
 
       row.append(

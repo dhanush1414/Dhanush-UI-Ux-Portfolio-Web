@@ -1,6 +1,6 @@
 
 ---
-import "../../Styles/fonts.css";
+import "../../Styles/admin-theme.css";
 ---
 
 <!doctype html>
@@ -237,12 +237,12 @@ import "../../Styles/fonts.css";
 <style is:global>
 
   :root {
-    --cta-orange: #b74b12;
-    --admin-primary: #fd853a;
+    --cta-orange: #fe9f43;
+    --admin-primary: #fe9f43;
     --admin-dark: #1b2531;
     --admin-muted: #667085;
     --admin-border: #e4e7ec;
-    --admin-background: #f4f5f8;
+    --admin-background: #f7f7f7;
   }
 
   * {
@@ -257,7 +257,7 @@ import "../../Styles/fonts.css";
     margin: 0;
     background: var(--admin-background);
     color: var(--admin-dark);
-    font-family: "Inter", sans-serif;
+    font-family: var(--studio-font);
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
   }
@@ -499,11 +499,11 @@ import "../../Styles/fonts.css";
     margin-top: 6px;
     border: 0;
     background: var(--cta-orange);
-    color: #fff;
+    color: #332010;
   }
 
   .primary-button:hover {
-    background: #9e3f0d;
+    background: #ffb36b;
   }
 
   .primary-button:disabled,

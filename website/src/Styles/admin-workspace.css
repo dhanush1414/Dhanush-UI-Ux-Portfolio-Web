@@ -1,11 +1,13 @@
+@import "./admin-theme.css";
+
 :root {
-  --text: #16253a;
-  --muted: #506078;
+  --text: #212b36;
+  --muted: #646b72;
   --border: #dce4ed;
-  --background: #f7f8fa;
+  --background: #f7f7f7;
   --surface: #fff;
   --panel-radius: 10px;
-  --primary: #fd853a;
+  --primary: #fe9f43;
   --admin-action: #213a58;
   --admin-action-hover: #152b46;
   --cta-orange: var(--admin-action);
@@ -33,7 +35,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 14px/1.5 Inter, system-ui, sans-serif;
+  font: 400 14px/1.5 var(--studio-font);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -80,6 +82,7 @@ svg {
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
 }
 
+#admin-app { font-family: var(--studio-font); }
 .workspace { min-width: 0; }
 
 .sidebar {
@@ -681,6 +684,62 @@ tbody tr:hover { background: #f8fafd; }
   .shortcut-arrow { display: none; }
   .workspace dialog { max-width: calc(100vw - 24px); }
   .workspace :is(.pm-toolbar, .cat-toolbar, .career-toolbar, .mg-toolbar, .ml-toolbar) { padding: 12px; }
+}
+
+/* Shared surfaces for the CMS collection, editor, and settings pages. */
+#admin-app .dashboard-content .page-heading h1 { font-size: clamp(24px, 2.3vw, 32px); font-weight: 700; letter-spacing: -.025em; }
+#admin-app .dashboard-content .panel { border-color: #e6eaed; border-radius: 9px; box-shadow: none; }
+#admin-app .dashboard-content .panel-heading h2 { font-weight: 700; font-size: 16px; }
+#admin-app .dashboard-content :is(.pm-toolbar,.cat-toolbar,.career-toolbar,.mg-toolbar,.ml-toolbar) { background: white; gap: 10px; padding: 16px; }
+#admin-app .dashboard-content table { font-size: 14px; }
+#admin-app .dashboard-content th { background: #f7f8fa; color: #212b36; font-weight: 600; }
+#admin-app .dashboard-content :is(td, th) { border-color: #e6eaed; }
+#admin-app .dashboard-content td { color: #39434d; }
+#admin-app section.dashboard-content .stat-card {
+  background: white; color: #212b36; border: 1px solid #e6eaed;
+  border-inline-start: 4px solid var(--metric-accent, #163752); border-radius: 8px;
+  padding: 14px 16px; min-height: 0;
+}
+#admin-app section.dashboard-content .stat-card p { color: #505a64; margin: 0 0 3px; font-weight: 500; }
+.stat-card[data-tone="green"] { --metric-accent: #08796c; }
+.stat-card[data-tone="amber"] { --metric-accent: #fe9f43; }
+.stat-card[data-tone="blue"] { --metric-accent: #245ace; }
+.stat-card[data-tone="purple"] { --metric-accent: #7657aa; }
+#admin-app .dashboard-content label { font-size: 14px; font-weight: 500; color: #212b36; }
+#admin-app .dashboard-content :is(input:not([type="file"],[type="checkbox"],[type="radio"]), select, textarea) {
+  min-width: 0; max-width: 100%; border: 1px solid #cfd5da; border-radius: 6px; background-color: white;
+  color: #212b36; font: 400 14px/1.5 var(--studio-font); padding: 9px 12px;
+}
+#admin-app .workspace .dashboard-content :is(.pm-primary,.cs-primary,.ml-primary,.cat-primary,.pf-primary,.ar-primary,.career-primary,.mg-primary) {
+  background: #fe9f43; border-color: #fe9f43; color: #332010; font-weight: 600;
+}
+#admin-app .workspace .dashboard-content :is(.pm-primary,.cs-primary,.ml-primary,.cat-primary,.pf-primary,.ar-primary,.career-primary,.mg-primary):enabled:hover { background: #ffb36b; color: #332010; }
+#admin-app .dashboard-content .cs-file-label { color: #332010; background: #fe9f43; font-weight: 600; }
+#admin-app .dashboard-content :is(.cs-upload-zone,.ml-upload-zone) {
+  display: grid; grid-template-columns: auto minmax(0,1fr) auto; grid-template-areas: "icon title choose" "icon size choose" "progress progress progress";
+  align-items: center; column-gap: 14px; text-align: left; background: #fafbfc;
+  padding: 18px; margin: 18px; border-radius: 7px;
+}
+#admin-app .dashboard-content :is(.cs-upload-icon,.ml-upload-icon) { grid-area: icon; background: #fff0e0; color: #8d4a0b; width: 42px; height: 42px; }
+#admin-app .dashboard-content :is(.cs-upload-zone,.ml-upload-zone) h3 { grid-area: title; margin: 0; font-size: 15px; font-weight: 700; }
+#admin-app .upload-limits { grid-area: size; margin: 3px 0 0; color: #646b72; font-size: 13px; }
+#admin-app :is(.cs-file-label,#ml-select) { grid-area: choose; margin: 0; justify-self: start; }
+#admin-app :is(#cs-progress,#ml-progress) { grid-area: progress; margin: 8px 0 0; }
+#admin-app :is(#cs-progress,#ml-progress):empty { display: none; }
+#admin-app .pm-cover-editor input[type=file] { border: 1px dashed #bcc5cd; padding: 12px; border-radius: 6px; width: 100%; background: #fafbfc; }
+#admin-app .pm-image-path { color: #425466; font-size: 13px; }
+#admin-app .pm-image-path summary, #admin-app .pm-more summary { cursor: pointer; padding: 6px 0; font-weight: 600; }
+#admin-app .pm-more { align-self: center; }
+#admin-app .pm-extra-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; }
+#admin-app .pm-extra-actions button { color: #a12e32; }
+@media (max-width: 570px) {
+  #admin-app .dashboard-content :is(.cs-upload-zone,.ml-upload-zone) { grid-template-columns: auto minmax(0,1fr); grid-template-areas: "icon title" "icon size" "choose choose" "progress progress"; margin: 12px; padding: 14px; }
+  #admin-app :is(.cs-file-label,#ml-select) { margin-top: 12px; }
+  #admin-app .dashboard-content :is(.pm-toolbar,.ml-toolbar,.pm-filters,.ml-actions) { align-items: stretch; }
+  #admin-app :is(#pm-search,#ml-search,.pm-filters,.ml-actions) { width: 100%; }
+  #admin-app .pm-filters > select { flex: 1 1 110px; }
+  #admin-app .cs-asset { flex-wrap: wrap; }
+  #admin-app .cs-asset-actions { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
