@@ -1,0 +1,48 @@
+---
+const { panels } = Astro.props;
+---
+<cms-form-steps data-panels={panels}>
+  <nav aria-label="Form steps"></nav>
+</cms-form-steps>
+<style>
+  cms-form-steps nav { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; }
+  nav :global(button) { background:#fff; color:#344054; border:1px solid #d0d5dd; border-radius:8px; padding:9px 12px; cursor:pointer; font:inherit; }
+  nav :global([aria-current="step"]) { background:#171717; color:white; }
+  :global([data-step-hidden]) { display:none !important; }
+</style>
+<script>
+  class FormSteps extends HTMLElement {
+    connectedCallback() {
+      const nav = this.querySelector("nav")!;
+      if (nav.children.length) return;
+      const panels = Array.from(this.parentElement!.querySelectorAll<HTMLElement>(this.dataset.panels!));
+      if (panels.length < 2) return;
+      const buttons = panels.map((panel, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = (index + 1) + ". " + panel.querySelector("h2, legend")?.textContent?.trim();
+        button.addEventListener("click", () => show(index));
+        nav.append(button);
+        return button;
+      });
+      function show(active: number) {
+        panels.forEach((panel, i) => {
+          panel.toggleAttribute("data-step-hidden", i !== active);
+          buttons[i].setAttribute("aria-current", i === active ? "step" : "false");
+        });
+      }
+      const form = this.closest("form");
+      let firstInvalid = false;
+      form?.addEventListener("invalid", event => {
+        const index = panels.findIndex(panel => panel.contains(event.target as Node));
+        if (index < 0 || firstInvalid) return;
+        firstInvalid = true;
+        show(index);
+        setTimeout(() => { firstInvalid = false; }, 0);
+      }, true);
+      this.closest("dialog")?.addEventListener("close", () => show(0));
+      show(0);
+    }
+  }
+  if (!customElements.get("cms-form-steps")) customElements.define("cms-form-steps", FormSteps);
+</script>
