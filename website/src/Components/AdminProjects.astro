@@ -1,5 +1,6 @@
 
 ---
+import FormSteps from './FormSteps.astro';
 ---
 
 <section id="admin-projects" class="dashboard-content" hidden>
@@ -145,6 +146,7 @@
       </div>
 
       <div class="pm-dialog-body">
+      <FormSteps panels="fieldset.pm-form-grid" />
 
         <fieldset class="pm-form-grid"><legend>Project details</legend>
 
@@ -235,7 +237,7 @@
               Project thumbnail
               <input id="pm-cover-file" type="file"
                 accept="image/jpeg,image/png,image/webp,image/avif,image/gif" />
-              <small>JPG, PNG, WebP, AVIF or GIF · Maximum 20 MB. A thumbnail is required for publishing.</small>
+              <small>JPG, PNG, WebP, AVIF or GIF · Maximum 500 KB. A thumbnail is required for publishing.</small>
             </label>
             <img id="pm-cover-preview" alt="Thumbnail preview" hidden />
             <p id="pm-cover-note" class="muted" role="status"></p>
@@ -747,8 +749,8 @@
     if (!coverExtensions[file.type]) {
       throw new Error("Choose a JPG, PNG, WebP, AVIF or GIF thumbnail.");
     }
-    if (!file.size || file.size > 20 * 1024 * 1024) {
-      throw new Error("Thumbnail must be non-empty and no larger than 20 MB.");
+    if (!file.size || file.size > 500_000) {
+      throw new Error("Thumbnail must be non-empty and no larger than 500 KB.");
     }
   }
 
