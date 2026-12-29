@@ -132,6 +132,7 @@
 
     <div class="panel-heading">
       <h2>Set project thumbnail</h2>
+      <p>Maximum thumbnail size is 500 KB.</p>
     </div>
 
     <div class="ml-dialog-body">
@@ -899,6 +900,11 @@
   assignButton.onclick = async () => {
     if (assigning || !selectedFile || !project.value) return;
 
+    if (!selectedFile.file_size || selectedFile.file_size > 500_000) {
+      text("ml-assign-error", "Choose a thumbnail up to 500 KB.");
+      get("ml-assign-error").hidden = false;
+      return;
+    }
     assigning = true;
     assignButton.disabled = true;
     project.disabled = true;

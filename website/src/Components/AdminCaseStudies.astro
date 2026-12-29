@@ -67,7 +67,7 @@
 
       <h3>Upload case study files</h3>
 
-      <p class="upload-limits">JPG, PNG, WebP, AVIF, GIF or PDF · Up to 50 MB per file</p>
+      <p class="upload-limits">JPG, PNG, WebP, AVIF, GIF or PDF · Images up to 2 MB per section · PDFs up to 5 MB. Split long designs into sections.</p>
 
       <label class="cs-file-label">
         Select files
@@ -614,8 +614,9 @@
             throw new Error("Unsupported file type.");
           }
 
-          if (file.size > 50 * 1024 * 1024) {
-            throw new Error("File exceeds 50 MB.");
+          const maxMB = file.type === "application/pdf" ? 5 : 2;
+          if (!file.size || file.size > maxMB * 1_000_000) {
+            throw new Error(`Choose a non-empty file up to ${maxMB} MB.`);
           }
 
           const path =

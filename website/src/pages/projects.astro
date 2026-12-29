@@ -522,6 +522,7 @@ const links = [
 
         if (image) {
           if (project.thumbnail) {
+            image.loading = index === 0 ? "eager" : "lazy";
             image.src = project.thumbnail;
           } else {
             image.removeAttribute("src");
@@ -556,25 +557,6 @@ const links = [
               document.createTextNode(text)
             );
           });
-
-        // Prevent duplicate SVG clip-path IDs.
-
-        const clip = card.querySelector("clipPath");
-
-        const visual =
-          card.querySelector<HTMLElement>(
-            ".project-image"
-          );
-
-        const clipId =
-          "cms-project-clip-" + index;
-
-        if (clip && visual) {
-          clip.id = clipId;
-
-          visual.style.clipPath =
-            `url(#${clipId})`;
-        }
 
         fragment.append(card);
       });
