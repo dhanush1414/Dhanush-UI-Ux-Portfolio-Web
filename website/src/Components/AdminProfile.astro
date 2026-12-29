@@ -1,5 +1,6 @@
 
 ---
+import FormSteps from './FormSteps.astro';
 const fields = [
   { name: "full_name", label: "Full name", value: "Dhanush S" },
   { name: "designation", label: "Designation", value: "Product Designer" },
@@ -42,6 +43,7 @@ const socials = [
     <div id="profile-message" role="status" hidden></div>
 
     <fieldset id="profile-fields" disabled>
+      <FormSteps panels=".pf-panel" />
 
       <!-- PERSONAL INFORMATION -->
 
