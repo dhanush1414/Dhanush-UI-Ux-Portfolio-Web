@@ -1,5 +1,6 @@
 
 ---
+import FormSteps from './FormSteps.astro';
 ---
 
 <section id="admin-management" class="dashboard-content" hidden>
@@ -205,6 +206,7 @@
         role="status" hidden></div>
 
       <fieldset id="mg-settings-fields" disabled>
+      <FormSteps panels=".mg-panel" />
 
         <section class="panel mg-panel">
 
