@@ -1,5 +1,6 @@
 
 ---
+import FormSteps from './FormSteps.astro';
 ---
 
 <section id="admin-resume" class="dashboard-content" hidden>
@@ -21,6 +22,7 @@
     <div id="ar-message" role="status" hidden></div>
 
     <fieldset id="ar-fields" disabled>
+      <FormSteps panels=".ar-panel" />
 
       <section class="panel ar-panel">
 
