@@ -16,7 +16,6 @@ interface Props {
 
 const { project } = Astro.props;
 
-const clipId = `project-clip-${project.id}`;
 
 const projectUrl = `/projects/${project.slug}`;
 
@@ -37,51 +36,7 @@ const author =
 
     <div class="project-visual">
 
-      <!-- HOMEPAGE STYLE IMAGE CUTOUT -->
-
-      <svg
-        class="clip-definitions"
-        width="0"
-        height="0"
-        aria-hidden="true"
-      >
-
-        <defs>
-
-          <clipPath
-            id={clipId}
-            clipPathUnits="objectBoundingBox"
-          >
-
-            <path d="
-              M .038 0
-              H .962
-              Q 1 0 1 .065
-              V .630
-              Q 1 .695 .962 .695
-              H .925
-              Q .820 .695 .820 .875
-              V .935
-              Q .820 1 .782 1
-              H .038
-              Q 0 1 0 .935
-              V .065
-              Q 0 0 .038 0
-              Z
-            " />
-
-          </clipPath>
-
-        </defs>
-
-      </svg>
-
-
-      <div
-        class="project-image"
-        style={`clip-path: url(#${clipId});`}
-      >
-
+      <div class="project-image">
         <img
           src={project.thumbnail}
           alt={`${project.name} project preview`}
@@ -92,29 +47,7 @@ const author =
       </div>
 
 
-      <!-- HOMEPAGE STYLE ARROW -->
 
-      <span
-        class="project-arrow"
-        aria-hidden="true"
-      >
-
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-        >
-
-          <path
-            d="M5 19L19 5M5 5H19V19"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-
-        </svg>
-
-      </span>
 
     </div>
 
@@ -217,7 +150,7 @@ const author =
 
     width: 100%;
 
-    aspect-ratio: 1.7;
+    aspect-ratio: 1;
 
     isolation: isolate;
 
@@ -258,7 +191,7 @@ const author =
 
     height: 100%;
 
-    object-fit: cover;
+    object-fit: contain;
 
     object-position: center;
 
@@ -495,7 +428,7 @@ const author =
 
     .project-visual {
 
-      aspect-ratio: 1.7;
+      aspect-ratio: 1;
 
     }
 
@@ -582,7 +515,7 @@ const author =
 and (prefers-reduced-motion: no-preference) {
 
   .project-link:hover .project-image img {
-    transform: scale(1.08);
+    transform: scale(1);
   }
 
   .project-link:hover .project-arrow {
@@ -595,4 +528,5 @@ and (prefers-reduced-motion: no-preference) {
   }
 
 }
+.project-title, .project-meta { overflow-wrap: anywhere; }
 </style>
