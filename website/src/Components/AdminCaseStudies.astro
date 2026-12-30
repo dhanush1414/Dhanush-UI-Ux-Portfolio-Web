@@ -67,14 +67,14 @@
 
       <h3>Upload case study files</h3>
 
-      <p class="upload-limits">JPG, PNG, WebP, AVIF, GIF or PDF · Images up to 2 MB per section · PDFs up to 5 MB. Split long designs into sections.</p>
+      <p class="upload-limits">Images up to 100 MB are converted to static WebP sections up to 2 MB each. PDF up to 5 MB.</p>
 
       <label class="cs-file-label">
         Select files
         <input
           type="file"
           id="cs-files"
-          accept="image/jpeg,image/png,image/webp,image/avif,image/gif,application/pdf"
+          accept="image/*,application/pdf"
           multiple
           disabled
         />
@@ -366,6 +366,7 @@
 
 
 <script>
+  import { optimizeImage } from "../lib/optimizeImage";
 
   import { getElement as get } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
@@ -603,71 +604,83 @@
     const failures: string[] = [];
 
     try {
-      for (const file of selectedFiles) {
+      for (const [index, source] of selectedFiles.entries()) {
         get("cs-progress").textContent =
-          `Uploading ${uploaded + failures.length + 1} of ${selectedFiles.length}: ${file.name}`;
+          `Preparing ${index + 1} of ${selectedFiles.length}: ${source.name}`;
 
+        const created: string[] = [];
+        const pending: typeof assets = [];
         try {
-          const extension = extensions[file.type];
+          const parts = source.type === "application/pdf" ? [source] : await optimizeImage(source, false);
+          for (const [partIndex, file] of parts.entries()) {
+            get("cs-progress").textContent = `Uploading ${file.name} (${partIndex + 1}/${parts.length})`;
+            const extension = extensions[file.type];
 
-          if (!extension) {
-            throw new Error("Unsupported file type.");
-          }
+            if (!extension) {
+              throw new Error("Unsupported file type.");
+            }
 
-          const maxMB = file.type === "application/pdf" ? 5 : 2;
-          if (!file.size || file.size > maxMB * 1_000_000) {
-            throw new Error(`Choose a non-empty file up to ${maxMB} MB.`);
-          }
+            const maxMB = file.type === "application/pdf" ? 5 : 2;
+            if (!file.size || file.size > maxMB * 1_000_000) {
+              throw new Error(`Choose a non-empty file up to ${maxMB} MB.`);
+            }
 
-          const path =
-            `case-studies/${selectedId}/${crypto.randomUUID()}.${extension}`;
+            const path =
+              `case-studies/${selectedId}/${crypto.randomUUID()}.${extension}`;
 
-          const bytes = await file.arrayBuffer();
+            const bytes = await file.arrayBuffer();
 
-          const { error: uploadError } =
-            await supabase.storage
-              .from(BUCKET)
-              .upload(path, bytes, {
-                contentType: file.type,
-                upsert: false
+            const { error: uploadError } =
+              await supabase.storage
+                .from(BUCKET)
+                .upload(path, bytes, {
+                  contentType: file.type,
+                  upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+            created.push(path);
+
+            const { error: mediaError } =
+              await supabase.from("cms_media").insert({
+                file_name: file.name,
+                bucket: BUCKET,
+                file_path: path,
+                mime_type: file.type,
+                file_size: file.size,
+                alt_text: ""
               });
 
-          if (uploadError) throw uploadError;
+            if (mediaError) {
+              throw new Error(
+                "File uploaded, but media record failed: " +
+                mediaError.message
+              );
+            }
 
-          const { error: mediaError } =
-            await supabase.from("cms_media").insert({
-              file_name: file.name,
+            pending.push({
+              type: file.type === "application/pdf"
+                ? "pdf"
+                : "image",
               bucket: BUCKET,
-              file_path: path,
-              mime_type: file.type,
-              file_size: file.size,
-              alt_text: ""
+              path,
+              name: file.name,
+              alt: file.name
             });
 
-          if (mediaError) {
-            throw new Error(
-              "File uploaded, but media record failed: " +
-              mediaError.message
-            );
           }
-
-          assets.push({
-            type: file.type === "application/pdf"
-              ? "pdf"
-              : "image",
-            bucket: BUCKET,
-            path,
-            name: file.name,
-            alt: file.name
-          });
-
-          uploaded++;
+          assets.push(...pending);
+          uploaded += pending.length;
           markDirty();
           renderAssets();
 
         } catch (error: any) {
+          if (created.length) {
+            await supabase.from("cms_media").delete().eq("bucket", BUCKET).in("file_path", created);
+            await supabase.storage.from(BUCKET).remove(created);
+          }
           failures.push(
-            `${file.name}: ${error.message || "Upload failed"}`
+            `${source.name}: ${error.message || "Upload failed"}`
           );
         }
       }
