@@ -132,7 +132,7 @@
 
     <div class="panel-heading">
       <h2>Set project thumbnail</h2>
-      <p>Maximum thumbnail size is 500 KB.</p>
+      <p>Large images are converted to WebP up to 500 KB when assigned.</p>
     </div>
 
     <div class="ml-dialog-body">
@@ -427,6 +427,7 @@
 
 
 <script>
+  import { optimizeImage } from "../lib/optimizeImage";
 
   import { getElement as get, setText as text } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
@@ -900,11 +901,8 @@
   assignButton.onclick = async () => {
     if (assigning || !selectedFile || !project.value) return;
 
-    if (!selectedFile.file_size || selectedFile.file_size > 500_000) {
-      text("ml-assign-error", "Choose a thumbnail up to 500 KB.");
-      get("ml-assign-error").hidden = false;
-      return;
-    }
+    const source = selectedFile;
+    let generatedPath = "";
     assigning = true;
     assignButton.disabled = true;
     project.disabled = true;
@@ -913,10 +911,25 @@
     get("ml-assign-error").hidden = true;
 
     try {
+      if (!source.file_size || source.file_size > 500_000) {
+        const storage = supabase.storage.from(BUCKET);
+        const { data, error } = await storage.download(source.file_path);
+        if (error || !data) throw error || new Error("Image unavailable.");
+        const [cover] = await optimizeImage(new File([data], source.file_name, { type: source.mime_type || data.type }), true);
+        const path = `media/${crypto.randomUUID()}.webp`;
+        const upload = await storage.upload(path, cover, { contentType: cover.type });
+        if (upload.error) throw upload.error;
+        generatedPath = path;
+        const record = await supabase.from("cms_media").insert({
+          bucket: BUCKET, file_path: path, file_name: cover.name,
+          mime_type: cover.type, file_size: cover.size, alt_text: ""
+        });
+        if (record.error) throw record.error;
+      }
       const { error } = await supabase
         .from("cms_projects")
         .update({
-          thumbnail_draft_path: selectedFile.file_path
+          thumbnail_draft_path: generatedPath || source.file_path
         })
         .eq("id", project.value)
         .eq("status", "draft")
@@ -930,6 +943,10 @@
       notify("Project thumbnail updated successfully.");
 
     } catch (error: any) {
+      if (generatedPath) {
+        await supabase.from("cms_media").delete().eq("bucket", BUCKET).eq("file_path", generatedPath);
+        await supabase.storage.from(BUCKET).remove([generatedPath]);
+      }
       text("ml-assign-error", error.message);
       get("ml-assign-error").hidden = false;
 
