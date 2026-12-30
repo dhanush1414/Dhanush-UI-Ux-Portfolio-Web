@@ -236,8 +236,8 @@ import FormSteps from './FormSteps.astro';
             <label>
               Project thumbnail
               <input id="pm-cover-file" type="file"
-                accept="image/jpeg,image/png,image/webp,image/avif,image/gif" />
-              <small>JPG, PNG, WebP, AVIF or GIF · Maximum 500 KB. A thumbnail is required for publishing.</small>
+                accept="image/*" />
+              <small>Choose an image up to 100 MB. Save draft creates a static WebP thumbnail up to 500 KB.</small>
             </label>
             <img id="pm-cover-preview" alt="Thumbnail preview" hidden />
             <p id="pm-cover-note" class="muted" role="status"></p>
@@ -690,6 +690,7 @@ import FormSteps from './FormSteps.astro';
 
 
 <script>
+  import { checkImage, optimizeImage } from "../lib/optimizeImage";
 
   import { getElement as get } from "../lib/adminDom";
   import { supabase } from "../lib/supabase";
@@ -734,25 +735,10 @@ import FormSteps from './FormSteps.astro';
   const coverFile = get<HTMLInputElement>("pm-cover-file");
   const coverPreview = get<HTMLImageElement>("pm-cover-preview");
   const coverNote = get("pm-cover-note");
-  const coverExtensions: Record<string, string> = {
-    "image/jpeg": "jpg",
-    "image/png": "png",
-    "image/webp": "webp",
-    "image/avif": "avif",
-    "image/gif": "gif"
-  };
   let coverObjectUrl = "";
   let coverPreviewVersion = 0;
   let assignedCoverPath: string | null = null;
 
-  function validateCover(file: File) {
-    if (!coverExtensions[file.type]) {
-      throw new Error("Choose a JPG, PNG, WebP, AVIF or GIF thumbnail.");
-    }
-    if (!file.size || file.size > 500_000) {
-      throw new Error("Thumbnail must be non-empty and no larger than 500 KB.");
-    }
-  }
 
   function isLocalCover(path: string) {
     const local = path.replace(/%20/g, " ");
@@ -776,7 +762,7 @@ import FormSteps from './FormSteps.astro';
     const file = coverFile.files?.[0];
     if (file) {
       try {
-        validateCover(file);
+        checkImage(file);
         coverObjectUrl = URL.createObjectURL(file);
         coverPreview.src = coverObjectUrl;
         coverPreview.hidden = false;
@@ -822,10 +808,11 @@ import FormSteps from './FormSteps.astro';
   field("thumbnail").addEventListener("input", () => void refreshCoverPreview());
   editor.addEventListener("close", resetCoverPreview);
 
-  async function uploadCover(file: File) {
-    validateCover(file);
+  async function uploadCover(source: File) {
+    coverNote.textContent = "Optimizing thumbnail…";
+    const [file] = await optimizeImage(source, true);
     const bucket = "portfolio-drafts";
-    const path = `media/${crypto.randomUUID()}.${coverExtensions[file.type]}`;
+    const path = `media/${crypto.randomUUID()}.webp`;
     const { error: uploadError } = await supabase.storage.from(bucket)
       .upload(path, await file.arrayBuffer(), { contentType: file.type, upsert: false });
     if (uploadError) throw uploadError;
